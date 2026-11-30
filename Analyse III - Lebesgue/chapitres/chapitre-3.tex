@@ -454,29 +454,22 @@ et donc ça entraîne bien
 \section{l'espace $\L1$}
 
 \begin{definition}
-	On définit l'espace $\L1$ comme
+	Soit $\mathcal L^1(\Rn)$ l'ensemble des fonctions $f : \Rn \to \C$ mesurable telle que
 	\[
-	\L1 := \big\{ f : \Rn \to \C ~\big|~ \int_{\Rn} |f(x)| \,  \mathrm dx < \infty \big\}
+	\int_{\Rn} |f(x)| \dx < + \infty
 	\]
+	Alors on définit l'espace $\L1$ comme
+	\[
+	\L1 = \mathcal L^(\Rn) / \sim 
+	\]
+	où $f \sim g$ si $f = g$ p.p.
 \end{definition}
 
 \begin{proposition}
-	Soit $\L1$ la collection de classe d'équivalence de fonctions intégrales sur $\Rn$, où $f \sim g$ pourvu que 
-	\[
-	f (x) = g(x)
-	\]
-	presque partout. Alors $\L1$ est un espace vectoriel normé muni de la norme $\nl1{\cdot}$.
+	Alors $\L1$ est un espace vectoriel normé muni de la norme $\nl1{\cdot}$.
 \end{proposition}
 
-\prf{On remarque que si $f \sim f'$ et $g \sim g'$ alors
-	\[
-	f + g \sim f' + g'
-	\]
-	Ainsi si $[f]$ note la classe d'équivalence de $f$, on peut donc définir $[f] + [g] := [f + g]$, parce que le coté droit ne dépend pas de représentant $f,g$. En plus on peut poser
-	\[
-	\nl1{[f]} := \nl1f
-	\]
-	parce que le côté droit ne change pas si $f$ est remplacé par un autre représentant de la même classe d'équivalence. Et finalement on a bien
+\prf{En effet, on a bien
 	\[
 	\nl1{f + g} = \int_{\Rn} |f+g| \dx \leqslant \int_{\Rn} |f| \dx + \int_{\Rn} |g| \dx = \nl1f + \nl1g
 	\]
@@ -488,7 +481,7 @@ et donc ça entraîne bien
 }
 
 
-\begin{theoreme}[Complétude]
+\begin{theoreme}[Complétude] \label{thm: Completude de L1}
 	L'espace $\L1$, muni de la norme $\nl1\cdot$ est complet, et donc forme un espace de Banach.
 \end{theoreme}
 
@@ -545,7 +538,7 @@ et donc ça entraîne bien
 
 \subsection{Sous-espace dense dans $\L1$}
 
-\begin{proposition}
+\begin{proposition} \label{prop: Sous-espace dense dans L1}
 	Les espaces de fonctions suivants sont denses dans $\L1$ : 
 	\begin{enumerate}
 		\item Les fonctions simples,
@@ -637,8 +630,197 @@ et donc ça entraîne bien
 
 \subsection{Applications; propriétés d'invariance et de continuité}
 
+\begin{theoreme} \label{thm: Invariance de l'intégrale de Lebesgue par isométrie}
+	Soit $T : \Rn \to \Rn$ une isométrie de $\Rn$. Alors si on pose
+	\[
+	\phi_T(x) := \phi(Tx)
+	\]
+	pour tout fonction $\phi : \Rn \to \C$, on que si $\phi$ est intégrable, alors $\phi_T$ l'est aussi et 
+	\[
+	\int_{\Rn} \phi_T(x) \dx = \int_{\Rn} \phi(x) \dx
+	\]
+	En particulier, on a $\nl1{\phi_T} = \nl1\phi$ et donc $T$ induit une isométrie de $\L1$.
+\end{theoreme}
+\prf{Il suffit de traiter le cas réel, et en écrivant $\phi = \phi_+ - \phi_-$, on réduit au cas de $\phi$ non-négative. Supposons que le théorème soit vrai pour les fonctions mesurables, bornées et de support compacte, alors on écrit
+	\[
+	\phi = \lim_{k \to \infty} \phi_k, \quad \text{où} \quad \phi_k(x) = \chi_{|x|< k} \min\{k, \phi(x)\},
+	\]
+	On a que $\phi_{k, T}$ est une suite de fonction croissante, de support compacte et, mesurable et avec $\int_{\Rn} \phi_{k, T}(x) \dx = \int_{\Rn} \phi_k(x) \dx$ par hypothèse. Et donc par le \autoref{thm: Convergence monotone}, on a que
+	\[
+	\phi_T = \lim_{k \to \infty} \phi_{k,T}
+	\]
+	est mesurable et non-négative, et
+	\[
+	\int_{\Rn} \phi_T(x) \dx = \lim_{k \to \infty} \int_{\Rn} \phi_{k, T}(x) \dx = \lim_{k \to \infty} \int_{\Rn} \phi_k(x) \dx = \int_{\Rn} \phi(x) \dx
+	\]
+	Il reste donc à montrer que le théorème est vrai pour $\phi$ mesurable, borné et de support compacte. Par la \autoref{prop: Sous-espace dense dans L1}, il existe une suite de fonction $\{ \psi_k\}_{k \geqslant 1} \subset C^0_c(\Rn)$ telle que
+	\[
+	\lim_{k \to \infty} \nl1{\psi_k - \phi} = 0
+	\]
+	Si $|\phi| \leqslant M$, on peut modifier les $\psi_k$ si nécessaire pour avoir $|\psi_k| \leqslant M$ pour tout $k$, et d'avoir les support dans un boule fixe. En choisissant une sous-suite des $\psi_k$ comme dans la preuve du \autoref{thm: Completude de L1}, on peut supposer que $\psi_k \to \phi$ p.p Mais comme l'intégrale de Lebesgue coïncide avec celle de Riemann pour des fonctions continues de support compacte, et que l'intégrale de Riemann est invariant sous $T$, on a que 
+	\[
+	\phi_T = \lim_{k \to \infty} \psi_{k, T}
+	\]
+	p.p et donc mesurable, borné et de support compact, et
+	\[
+	\int_{\Rn} \phi_T(x) \dx = \lim_{k \to \infty} \int_{\Rn} \psi_{k, T}(x) \dx = \lim_{k \to \infty} \int_{\Rn} \psi_k(x) \dx = \int_{\Rn} \phi(x) \dx.
+	\]
+	où on a utilisé le \autoref{thm: Convergece bornée}.
+}
+
 
 \lecture{23 novembre}
 
-\section{Fubini}
- 	
+\section{Fubini et Tonelli}
+
+\subsection{Fubini}
+Soit $f$ une fonction intégrale sur $\Rn$ avec $n = n_1 + n_2$, on pose
+\[
+f(x) = f(x_1, x_2), \quad x_1 \in \R^{n_1}, x_2 \in \R^{n_2}
+\]
+On se demande dans quel cas on peut écrire
+\[
+\int_{\Rn} f(x) \dx = \int_{\R^{n_1}} \int_{\R^{n_2}} f(x_1, x_2) \, \mathrm dx_2 \mathrm d x_1
+\]
+
+\begin{lemme} \label{lem: invariance de Fubini par linéarité}
+	Si $\{f_k\}_{k=1}^N$ est une collection finie de fonctions satisfaisant la conclusion de Fubini, alors toute combinaison linéaire des $f_k$ la satisfait aussi.
+\end{lemme}
+
+\prf{Soit $\mathcal E_k \subset \R^{n_1}$ l'ensemble de mesure nulle tel que si $x_1 \in E_k^c$ la fonction $x_2 \mapsto f_{k_1, x_1} (x_2)$ satisfait les conclusions de Fubini. Alors 
+	\[
+	\mathcal E := \bigcup_{k=1}^N \mathcal E_k
+	\]
+	est de mesure nulle, et si
+	\[
+	x_1 \in E^c \et f := \sum_{k=1}^N \alpha_k f_k
+	\]
+	avec $\alpha_j \in \R$, alors $f_{x_1}(x_2) = f(x_1, x_2)$ est intégrable, la fonction
+	\[
+	x_1 \mapsto \int_{\R^{n_2}} f_{x_1}(x_2) \, \mathrm d x_2 = \sum_{k=1}^N \alpha_k \int_{\R^{n_2}} f_{k, x_1}(x_2) \, \mathrm d x_2
+	\]
+	est intégrable, et on a l'égalité
+	\begin{align*}
+		\int_{\mathbb{R}^{n_1}} \left( \int_{\mathbb{R}^{n_2}} f_{x_1}(x_2)\,dx_2 \right)\,dx_1
+		&= \sum_{k=1}^{N} \alpha_k \int_{\mathbb{R}^{n_1}} \left( \int_{\mathbb{R}^{n_2}} f_{k,x_1}(x_2)\,dx_2 \right)\,dx_1 \\
+		&= \sum_{k=1}^{N} \alpha_k \int_{\mathbb{R}^{n}} f_k(x)\,dx \\
+		&= \int_{\mathbb{R}^{n}} f(x)\,dx.
+	\end{align*}
+}
+
+\begin{lemme}
+	Si $\{f_k\}_{k=1}^N$ est une collection monotone finie de fonctions satisfaisant la conclusion de Fubini telle que $f_k \to f$, où $f$ est intégrable sur $\Rn$. Alors $f$ satisfait les conclusions de Fubini.
+\end{lemme}
+
+\begin{theoreme} \label{thm: Théorème de Fubini}
+	Soit $n = n_1 + n_2$, et $f(x) = f(x_1, x_2) : \R^{n_1 + n_2} \to [-\infty, \infty]$ une fonction intégrable. Alors on a les conclusions suivantes
+	\begin{enumerate}
+		\item La fonction $f_{x_1} (x_2) := f(x_1, x_2)$ est intégrable sur $\R^{n_2}$ pour presque tout $x_1 \in \R^{n_1}$,
+		\item La fonction $x_1 \mapsto \int_{\R^{n_2}} f_{x_1}(x_2) \, \mathrm dx_2$ est intégrable sur $\R^{n_1}$,
+		\item On a l'identité
+		\[
+		\int_{\Rn} f(x) \dx = \int_{\R^{n_1}} \int_{\R^{n_2}} f(x_1, x_2) \, \mathrm dx_2 \mathrm d x_1
+		\]
+		\item On a le même conclusion si on change $x_1$ et $x_2$.
+	\end{enumerate}
+\end{theoreme}
+
+
+\subsection{Tonelli}
+
+\begin{theoreme} \label{thm: Tonelli}
+	Soit $f: \Rn = \R^{n_1 + n_2} \to [0, \infty]$ une fonction mesurable, alors
+		\begin{enumerate}
+		\item La fonction $f_{x_1} (x_2) := f(x_1, x_2)$ est mesurable sur $\R^{n_2}$ pour presque tout $x_1 \in \R^{n_1}$,
+		\item La fonction $x_1 \mapsto \int_{\R^{n_2}} f_{x_1}(x_2) \, \mathrm dx_2$ est mesurable,
+		\item On a l'identité
+		\[
+		\int_{\Rn} f(x) \dx = \int_{\R^{n_1}} \int_{\R^{n_2}} f(x_1, x_2) \, \mathrm dx_2 \mathrm d x_1
+		\]
+		où les deux côtés peuvent prendre la valeur $+\infty$.
+	\end{enumerate}
+\end{theoreme}
+
+\prf{Pour $k \geqslant 1$, on pose
+	\[
+	f_k(x) := \chi_{|x| < k} \min\{f(x), k\}
+	\]
+	il suit que $f_k$ est mesurable, borné et de support de mesure finie, et donc intégrable. D'après le \autoref{thm: Théorème de Fubini}, il existe un ensemble $E_k \subset \R^{n_1}$ de mesure nulle, tel que les conclusions de Fubini s'appliquent. Si on pose
+	\[
+	E := \bigcup_{k \geqslant 1} E_k
+	\]
+	alors $f_{k, x_1}(x_2)$ est intégrable pour tout $x_1 \in E^c$, pour tout $k \geqslant 1$, et on  a
+	\[
+	\int_{\Rn} f_k(x) \dx = \int_{\R^{n_1}} \int_{\R^{n_2}} f_{k, x_1}(x_2) \, \mathrm dx_2 \mathrm d x_1
+	\]
+	En plus, on a que $f_{x_1}(x_2) = \lim_{k \to \infty} f_{k,x_1}(x_2)$ est mesurable pour tout $x_1 \in E^c$. Par le \autoref{thm: Convergence monotone} et la non-négativité des fonctions $f_k$, on a que
+	\[
+	\lim_{k \to \infty} \int_{\R^{n_2}} f_{k, x_1}(x_2) \, \mathrm dx_2 = \int_{\R^{n_2}} f_{x_1}(x_2) \, \mathrm dx_2, \quad \forall x_1 \in E^c
+	\]
+	et donc la fonction $x_1 \mapsto \int_{\R^{n_2}} f_{x_1}(x_2) \, \mathrm dx_2$ est mesurable. Et finalement par le \autoref{thm: Convergence monotone}, on a que
+	\[
+	\lim_{k \to \infty} \int_{\R^{n_1}} \int_{\R^{n_2}} f_{k, x_1}(x_2) \, \mathrm dx_2 \mathrm d x_1 = \int_{\R^{n_1}} \int_{\R^{n_2}} f_{x_1}(x_2) \, \mathrm dx_2 \mathrm d x_1
+	\]
+	et finalement par une dernière utilisation du \autoref{thm: Convergence monotone} on a que
+	\[
+	\lim_{k \to \infty} \int_{\Rn} f_k(x) \dx = \int_{\Rn} f(x) \dx
+	\]
+}
+
+\subsection{Une application}
+
+\begin{proposition}
+	Soient $f,g : \Rn \to ]- \infty, \infty[$ deux fonctions en $\L1$. Alors la fonction
+	\[
+	(f * g)(x) := \int_{\Rn} f(x-y) g(y) \dy
+	\]
+	est intégrable, avec 
+	\[
+	\int_{\Rn} (f*g)(x) \dx = \left( \int_{\Rn} f(x) \dx \right)\left( \int_{\Rn} g(x) \dx \right)
+	\]
+	Enfin, on a
+	\[
+	\nl1{f * g} \leqslant \nl1f \nl1g
+	\]
+\end{proposition}
+
+\prf{La fonction qui envoie $(x,y) \in \R^n \times \Rn$ en $g(y)$ est mesurable, ainsi que la fonction qui envoie $(x,y) \in \Rn \times \Rn$ en $f(x-y)$. Et donc d'après le \autoref{lem : somme et produit de fonctions mesurables}, les fonctions
+	\[
+	(x,y) \mapsto f(x-y) g(y) \et (x,y) \mapsto |f(x-y) g(y)|
+	\]
+	sont mesurable, et donc d'après le \autoref{thm: Tonelli} on a
+	\begin{align*}
+		\int_{\Rn \times \Rn} |f(x-y) g(y)| \dx\dy &= \int_{\Rn} \int_{\Rn} |f(x-y) g(y)| \dx \dy \\ &= \int_{\Rn} |g(y)| \left( \int_{\Rn} |f(x-y)| \dx \right) \dy \\ &= \nl1g \nl1f
+	\end{align*}
+	où on a utilisé \autoref{thm: Invariance de l'intégrale de Lebesgue par isométrie}. Il suit que la fonction $(x,y) \mapsto f(x-y) g(y)$ est intégrable, et la \autoref{thm: Théorème de Fubini} donne la conclusion.
+}
+
+\section{L'espace $\L2$.} 
+ 
+\begin{definition}
+	Soit $\mathcal L^2(\Rn)$ l'ensemble des fonctions $f : \Rn \to \C$ mesurable telle que
+	\[
+	\int_{\Rn} |f(x)|^2 \dx < + \infty
+	\]
+	Alors on définit l'espace $\L2$ comme
+	\[
+	\L2 = \mathcal L^2(\Rn) / \sim 
+	\]
+	où $f \sim g$ si $f = g$ p.p.
+\end{definition}
+
+\begin{lemme}
+	L'ensemble $\L2$ est un $\C$-espace vectoriel
+\end{lemme}
+
+\prf{Ceci découle du fait que pour tout $\alpha, \beta \in \C$, on a
+	\[
+	|\alpha f + \beta g|^2 \leqslant 2 [|\alpha|^2 |f|^2 + |\beta|^2 |g|^2]
+	\]
+}
+
+\begin{theoreme}
+	L'espace $\L2$, muni de la norme $\nl2\cdot$ est une espace de Hilbert.
+\end{theoreme}
+
+\prf{
