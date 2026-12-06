@@ -3,7 +3,62 @@
 
 \section{Espace de Hausdorff}
 
+\begin{definition}
+	Un espace topologique $(X, \T)$ est de \textbf{Hausdorff} si pour tout $x, x' \in X$ avec $x \neq x'$, il existe $U, U' \in \T$ tels que
+	\[
+	x \in U \et x \in U' \qquad \text{avec} \quad U \cap U = \emptyset
+	\]
+\end{definition}
 
+
+\begin{lemme}
+	Soient $(X, \T)$ un espace de Hausdorff et $Y \subset X$. Si
+	\[
+	\# Y < \infty
+	\]
+	alors alors $Y$ est fermé par rapport à $\T$.
+\end{lemme}
+
+\prf{Il suffit de montrer que pour tout $y \in Y$, le singleton $\{y\}$ est fermé. Comme $(X, \T)$ est un espace de Hausdorff, on sait que pour tout $x \in X \backslash \{y\}$, il existe $U_x$ et $U_y$ tels que
+	\[
+	x \in U_x \et y \in U_y \qquad \text{avec} \quad U_x \cap U_y = \emptyset
+	\]
+	On a alors
+	\[
+	\bigcup_{x \in X  \backslash \{y\}} U_x = X \backslash \{y\}
+	\]
+	ce qui montre bien que $X \backslash \{y\}$ est ouvert et donc que $\{y\}$ est fermé.
+}
+
+\begin{corollaire}
+	Si $(X, \T)$ est un espace de Hausdorff et $\# < \infty$. Alors
+	\[
+	\T = \Tdis
+	\]
+\end{corollaire}
+
+
+\begin{definition}
+	Soit $(X, \T)$ est un espace topologique. Une suite d'éléments $(x_n)_{n \in \N}$ d'élément de $X$ \textbf{converge} vers $x \in X$ 
+	\[
+	\forall U  \in \T, x \in U, \,  \exists N_U \in \N, \, \forall n \geqslant N_U, \quad x_n \in U
+	\]
+\end{definition}
+
+\begin{proposition}
+	Soit $(X, \T)$ un espace de Hausdorff. Si une suite $(x_n)_{n \in \N}$ converge, alors la limite est unique.
+\end{proposition}
+
+\prf{Soit $(x_n)_{n \in \N}$ une suite dans $X$ convergente. Par l'absurde, soit $x,y \in X$ deux limites distinctes de cette suite, par définition de la convergence, pour tout $U, V \in \T$ tel que $x \in U$ et $y \in V$, il existerait $M, N \in \N$ tels que
+	\[
+	x_m \in U \et x_n \in V
+	\]
+	pour tout $m \geqslant M$ et $n \geqslant N$. Par conséquent, pour tout $n \geqslant \max\{M, N\}$, on aurait
+	\[
+	x_n \in U \cap V \implies U \cap V \neq \emptyset
+	\]
+	Ce qui contredit le fait que $(X, \T)$ est un espace de Hausdorff.
+}
 \begin{proposition}
 	Soit $(X, \T)$ est un espace de Hausdorff, si $A \subset X$ est compact, alors il est fermé.
 \end{proposition}
@@ -14,7 +69,7 @@
 	\]
 	Mais comme $A \subset\bigcup_{a \in A} U_a$ et $A$ est compact, alors
 	\[
-	\exists a_1, \ldots, a_n \in A, \quad A \bigcup_{i=1}^n U_{a_i}
+	\exists a_1, \ldots, a_n \in A, \quad A  \subset \bigcup_{i=1}^n U_{a_i}
 	\]
 	Ainsi on pose
 	\[
@@ -51,3 +106,114 @@
 \begin{proposition}
 	Si $(X, \T)$ est compact et est de Hausdorff, alors il est régulier.
 \end{proposition}
+
+\prf{Soient $x \in X$ et $A \subset X \backslash \{x\}$ un fermé par rapport à $\T$. Puisque $(X, \T)$ est compact, on sait que $(A, \T_A)$ est aussi compact par le \autoref{thm: sous-ensemble fermé d'un compact et image d'un compact par une application continue}. Puisque $(X, \T)$ est de Hausdorff, pour tout $a \in A$, il existe $U_a, V_a \in \T$ tels que
+	\[
+	a \in U_a \et x \in V_a \qquad \text{avec} \quad  U_a \cap V_a = \emptyset
+	\]
+On observe que $A \subset \bigcup_{a \in A} U_a \in \T$. Mais $(A, \T_A)$ est compact, donc il existe $a_1, \ldots, a_n \in A$ tels que
+\[
+A \subset \bigcup_{i=1}^n U_{a_i} =: U \in \T
+\]
+Si on pose $V = \bigcap_{i=1}^n V_{a_i} \in \T$ et $x \in V$, alors
+\[
+U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_i}\right) = \bigcup_{i=1}^n \left( U_{a_i} \cap \bigcap_{j=1}^n V_{a_j}\right) \subset \bigcup_{i=1}^n U_{a_i} \cap V_{a_i} = \emptyset
+\]
+}
+
+
+\begin{theoreme} \label{thm: Caractérisastion de la régularité}
+	Soit $(X, \T)$ un espace topologique tel que tout singleton est fermé. Alors
+	\[
+	(X, \T) \text{ est régulier} \iff \forall x \in U \in \T, \exists V \in \T, \quad x \in V \subset \overline V \subset U
+	\]
+\end{theoreme}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\textwidth]{"images/caractérisation espace régulier.png"}
+\end{figure}
+
+\prf{\begin{enumerate}
+		\item[$"\implies :"$] Posons $A = X \backslash U$ un fermé par rapport à $\T$. Si $x \in U$, alors $x \not \in A$. Par la régularité de $(X, \T)$ on sait qu'il existe $V, W \in \T$ tels que
+		\[
+		x \in V \et A \subset W \qquad \text{avec} \quad V \cap W = \emptyset
+		\]
+		Comme $X \backslash U \subset W$, on sait que $X \backslash W \subset U$ et qu'il s'agit d'un fermé par rapport à $\T$. Par ailleurs, puisque $V \cap W = \emptyset$, on a que $V \subset X \backslash W$ et donc
+		\[
+		V \subset \overline V \subset X \backslash W \subset U
+		\]
+		\item[$"\impliedby :"$] Soient $x \in X$ et $A \subset X \backslash \{x\}$ un fermé par rapport à $\T$. Puisque $X \backslash \{x\}$, on sait que $x \in X \backslash A$. Par ailleurs, $X \backslash A \in \T$, et donc par hypothèse il existe $V \in \T$ tel que $x \in V$ et $\overline V \subset X \backslash A$, donc
+		\[
+		A \subset X \backslash \overline V \et X \backslash \overline V \in \T
+		\]
+		Or $V \subset \overline V$ et donc $V \cap (X \backslash \overline V) = \emptyset$. Ce qui montre bien la régularité de $(X, \T)$.
+	\end{enumerate}
+}
+
+\begin{proposition}
+	On a les affirmations suivantes :
+	\begin{enumerate}
+		\item Tout sous-espace d'un espace topologique régulier est régulier ;
+		\item Tout produit d'espace topologique réguliers est régulier.
+	\end{enumerate}
+\end{proposition}
+
+\prf{
+\begin{enumerate}
+	\item Soient $(X, \T)$ un espace régulier et $Y \subset X$. Soit $y \in Y$ et soit $A \subset Y \backslash \{y\}$ un fermé par rapport à $\T_Y$. Alors il existe un fermé $B \subset X$ par rapport à $\T$ tel que
+	\[
+	A = B \cap Y
+	\]
+	Par régularité de $(X, \T)$, on sait qu'il existe $U,V \in \T$ tels que
+	\[
+	y \in U \et B \subset V \qquad \text{avec} U \cap V = \emptyset
+	\]
+	Par conséquent, on a aussi
+	\[
+	y \in U \cap Y \in \T_Y \et A = B \cap Y \subset V \cap Y \in \T_Y
+	\]
+	et leur intersection vaut
+	\[
+	(U \cap Y) \cap (V \cap Y) \subset (U \cap V) = \emptyset
+	\]
+	On a donc trouvé une séparation de $y$ et de $A$.
+	\item Soient
+	\[
+	\bm x \in \prod_{i \in I} X_i \et U \in \underset{i \in I}* \T_i
+	\]
+	tel que $\bm x \in U$. Alors il existe un élément de base $B = \prod_{i \in I} U_i$ tel que
+	\[
+	\bm x \in \prod_{i \in I} U_i \subset U
+	\]
+	Or on sait que $\#\{i \mid U_i \neq X_i\} < \infty$, et donc on peut écrire
+	\[
+	\{i \mid U_i \neq X_i\} = \{i_1, \ldots, i_n\}
+	\]
+	Alors on sait que $x_{i_k} \in U_{i_k} \in \T_{i_k}$ pour tout $k$. Par la régularité de $(X_{i_k}, \T_{i_k})$, il existe $V_{i_k} \in \T_{i_k}$ tel que
+	\[
+	x_{i_k} \in V_{i_k} \subset \overline{V_{i_k}} \subset U_{i_k}.
+	\]
+	Alors
+	\[
+	\bm x \in \prod_{i \in I} \subset \overline{\prod_{i \in I} V_i} \subset \prod_{i \in I} \overline V_i \subset \prod_{i \in I} U_i
+	\]
+	où 
+	\[
+	V_i = \begin{cases}
+		V_{i_k} & i = i_k, \quad \forall 1 \leqslant k \leqslant n \\
+		X_i & i \neq i_k, \quad \forall k 
+	\end{cases}
+	\]
+	Et donc par le \autoref{thm: Caractérisastion de la régularité}, on conclut bien que l'espace produit est aussi régulier.
+\end{enumerate}
+}
+
+\subsection{Espaces normaux}
+
+\begin{definition}
+	Soit $(X, \T)$ un espace topologique tel que tout singleton est fermé. Alors $(X, \T)$ est un \textbf{espace normal} si pour tous $A, B \subset X$ fermés et disjoints, il existe $U,V \in \T$ tels que
+	\[
+	A \subset U \et B \subset V \qquad \text{avec} \quad U \cap V = \emptyset
+	\]
+\end{definition}

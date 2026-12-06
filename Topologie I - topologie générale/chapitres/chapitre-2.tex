@@ -551,12 +551,11 @@ ce qui montre bien que $f$ est continue.
 	\]
 \end{definition}
 
-\begin{theoreme}
+\begin{theoreme} \label{thm: sous-ensemble fermé d'un compact et image d'un compact par une application continue}
 	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques et $Y \subset X$. Si $(X, \T)$ est compact alors
 	\begin{enumerate}
 		\item Si $Y$ est fermé par rapport à $\T$, alors $(Y, \T_Y)$ est aussi compact,
 		\item Si $f : (X, \T) \to (X', \T')$ est continue, alors $(\Ima f, \T_{\Ima f})$ est aussi compact.
-		\item 
 	\end{enumerate}
 \end{theoreme}	
 
@@ -595,7 +594,7 @@ ce qui montre bien que $f$ est continue.
 	\]
 \end{definition}
 
-\begin{theoreme}
+\begin{theoreme} \label{thm: Caractérisation de la compacité par les PIF}
 	Soit $(X, \T)$ un espace topologique, alors $(X, \T)$ est compact si et seulement si, si $\mathcal C \subset \mathcal P(X)$ vérifie la PIF et $C$ fermée par rapport à $\T$ pour tout $C \in \mathcal C$, alors
 	\[
 	\bigcap_{C \in \mathcal C} C \neq \emptyset
@@ -1111,4 +1110,100 @@ Et donc
 X \times X' = \left( \bigcup_{j=1}^m U_{i_j}\right) \times X' = \bigcup_{i=1}^m U_{i_j} \times X' \subset \bigcup_{j=1}^m 	\widetilde W_{x_j} = \bigcup_{j=1}^m \bigcup_{k=1}^{N_{x_j}} W_{i_{x_j}, k}
 \]
 et ainsi $X \times X'$ admet bien un recouvrement fini.
+}
+
+
+\subsection{Preuve dans le cas infini}
+
+\begin{lemme}[Lemme de Zorn] \label{lem: Lemme de Zorn}
+	Soit $(A, <)$ un ensemble muni d'un ordre partiel strict. Si tout sous-ensemble totalement ordonné de $A$ admet une borne supérieure dans $A$, alors $A$ admet un élément maximal, c'est-à-dire qu'il existe $M \in A$ tel qu'il existe un $M \in A$ 
+	\[
+	M \not < a
+	\]
+	pour tout $a \in A$.
+\end{lemme}
+
+\begin{lemme} \label{lem: Existence d'un sous-ensemble maximal vérifiant la PIF}
+	Soient $X$ un ensemble et $\mathcal A \subset \mathcal P(X)$ un ensemble de sous-ensembles. Si $\mathcal A$ vérifie la \pif, alors il existe $\mathcal D \subset \mathcal P(X)$ tel que
+	\begin{enumerate}
+		\item $\mathcal A \subset \mathcal D$,
+		\item $\mathcal D$ satisfait la \pif,
+		\item Si $\mathcal D \subsetneq \mathcal E \subset \mathcal P(X)$ alors $\mathcal E$ ne vérifie pas la \pif.
+	\end{enumerate}
+\end{lemme}
+
+\prf{Soit $\mathcal A \subset \mathcal P(X)$ vérifiant la $\PIF$. On considère alors l'ensemble
+	\[
+	\mathbb A = \{ \mathcal B \subset \mathcal P(X) \mid \mathcal A \subset \mathcal B \et \mathcal B \text{ vérifie la $\PIF$.}\}
+	\] 
+	Ainsi si $\mathbb B \subset \mathbb A$ est un sous-ensemble, alors il admet une borne supérieure. En effet si on pose
+	\[
+	\mathcal C = \bigcup_{\mathcal B \subset \mathbb B} \mathcal B
+	\]
+	alors $\mathcal C$ contient $\mathcal A$ par construction. De plus il est facile de voir que $C$ vérifie la $\PIF$. Par conséquent, $\mathcal C \in \mathbb A$ et pour tout $\mathcal B \in \mathbb B$, on a $\mathcal B \subset \mathcal C$, il s'agit donc d'une borné supérieur de $\mathbb B$. Et donc par le \autoref{lem: Lemme de Zorn} sur l'ensemble partiellement ordonné $(\mathbb A, \subsetneq)$, on sait que $\mathbb A$ admet un élément maximal, c'est-à-dire qu'il existe $\mathcal D$ contenant $\mathcal A$ maximal par rapport à la $\PIF$.	
+}
+
+\begin{lemme} \label{lem: caractérisation de la maximalité par rapport à la PIF}
+	Soient $X$ un ensemble et $\mathcal D \subset \mathcal P(X)$ maximal par rapport à la \pif. Alors
+	\begin{enumerate}
+		\item Si $D_1, \ldots, D_n \in \mathcal D$, alors $\bigcap_{i=1}^n D_i \in \mathcal D$,
+		
+		\item Si $A \in \mathcal P(X)$ et $A \cap D$ pour tout $D \in \mathcal D$, alors $A \in \mathcal D$.
+	\end{enumerate}
+\end{lemme}
+
+\prf{
+	\begin{enumerate}
+		\item On a que
+		\[
+		\mathcal D \cup \Bigg\{  \bigcap_{i=1}^n D_i \Bigg\}
+		\]
+		satisfait aussi la $\PIF$, car toute intersection finie d'éléments de cet ensemble reste non vide puisque qu'elle soit une intersection d'éléments de $\mathcal D$, soit l'intersection d'un ensemble de $\mathcal D$ avec $\bigcap_{i=1}^n D_i$, ce qui est non-vide, parce que $\mathcal D$ satisfait la $\PIF$. Et comme $D$ est maximal alors on a nécessairement
+		\[
+		\bigcap_{i=1}^n D_i \in \mathcal D
+		\]
+		\item On a que
+		\[
+		\mathcal D \cup \{A\}
+		\]
+		satisfait aussi la $\PIF$, car $\mathcal D$ vérifie la $\PIF$ et $A \cap D$ pour tout $D \in \mathcal D$. Et comme $D$ est maximal, alors on a 
+		\[
+		\mathcal D \cup \{A\} = \mathcal D
+		\]
+		d'où $A \in \mathcal D$.
+	\end{enumerate}
+}
+
+
+\begin{theoreme}[Théorème de Tychonoff] \label{thm: Théorème de Tychonoff}
+	Tout produit d'espaces compacts est compact.
+\end{theoreme}
+
+\prf{On considère $X = \prod_{i \in I} X_i$ où chaque $(X_i, \T_i)$ est un espace topologique compact. On veut montrer que $(X, \T)$ est aussi compact. Par le \autoref{thm: Caractérisation de la compacité par les PIF}, il suffit de montrer que pour tout $\mathcal A \subset \mathcal P(X)$ satisfaisant la $\PIF$, on a 
+	\[
+	\bigcap_{A \in \mathcal A} A \neq \emptyset
+	\]
+Supposons donc que $\mathcal A \subset \mathcal P(X)$ satisfait la $\PIF$. Alors par le \autoref{lem: Existence d'un sous-ensemble maximal vérifiant la PIF}, il existe un sous-ensemble $\mathcal D \subset \mathcal P(X)$ qui est maximal par rapport à la $\PIF$ tel que $\mathcal A  \subset \mathcal D$. Si on pose
+\[
+\mathcal D_i = \{\pr_i(D) \mid D \in \mathcal D\} \subset \mathcal P(X_i)
+\]
+alors chacun des $\mathcal D_i$ vérifient la $\PIF$, et comme $X_i$ est compact, alors l'intersection
+\[
+\bigcap_{D \in \mathcal D} \overline{\pr_i(D)} \neq \emptyset
+\]
+Soient $x_i \in \bigcap_{D \in \mathcal D} \overline{\pr_i(D)}$, on pose $\bm x = (x_i)_{i \in I} \in X$. 
+
+Soit $B \in \underset{i \in I}* \T_i$ un élément de la base qui contient $\bm x$, on peut écrire
+\[
+B = \bigcap_{k=1}^n \pr_{i_k}^{-1}(U_k) \where  U_k \in \T_{i_k}
+\]
+Alors comme $\bm x \in \pr^{-1}_{i_k}(U_k)$, on a $x_{i_k} \in U_k$ pour tout $k$. Mais cela implique que
+\[
+U_k \cap \pr_{i_k} (D) \neq \emptyset \implies \pr_{i_k}^{-1}(U_k) \cap D \neq \emptyset, \quad \forall D \in \mathcal D
+\]
+et donc $\pr_{i_k}^{-1}(U_k) \in \mathcal D$ par le \autoref{lem: caractérisation de la maximalité par rapport à la PIF}. Dans ce cas, toujours par le \autoref{lem: caractérisation de la maximalité par rapport à la PIF}, on en déduit que $B = \bigcap_{k=1}^n \pr_{i_k}^{-1}(U_k) \in \mathcal D$, donc on conclut que
+\[
+B \cap D \neq \emptyset, \quad \forall D \in \mathcal D
+\]
+ce qui montre bien que $\bm x \in \bigcap_{D \in \mathcal D} \overline D$.
 }
