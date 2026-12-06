@@ -17,30 +17,30 @@
 	le \textbf{gradient} de $g$. Dans ce cas, on dit que $\bm f$ dérive d'un champ scalaire $\bm f$.
 \end{definition}
 
-\section{Intégrale de chemin}
+\section{Intégrale de chemin et connexité}
  
- \begin{definition}[chemin et reparamétrisation] \label{def: Chemin et reparamétrisation}
+ \begin{definition}[chemin et reparamétrisation] \label{def: Chemin}
  	Un \textbf{chemin} est une application continue
  	\[
  	\gamma : I := [s,t] \to U
  	\]
- 	$C^1$ par morceaux, on dira que $\gamma$ est un \textbf{lacet} si $\gamma(s) = \gamma(t)$. De plus si on considère un difféomorphisme $\varphi : [\tilde s, \tilde t] \to [s,t]$ tel que $\varphi' > 0$. Alors on appelle
- 	\[
- 	\tilde \gamma := \gamma \circ \varphi : [\tilde s, \tilde t] \to U
- 	\]
- 	une \textbf{reparamétrisation} de $\gamma$.
+ 	$C^1$ par morceaux, on dira que $\gamma$ est un \textbf{lacet} si $\gamma(s) = \gamma(t)$..
  \end{definition}
  
- \subsection{Intégrale curviligne}
+ \subsection{Intégrale curviligne d'un champ scalaire le long d'un chemin}
 
  \begin{definition}[Intégrale curviligne] \label{def: Intégrale curviligne}
- 	Soit $f \in C^0$ un champ scalaire, et soit $\gamma : I \to U$ un chemin, alors on définit l'\textbf{intégrale curviligne} de $f$ le long de $\gamma$ par
+ 	Soit $U \subset \Rn$ un domaine, $f \in C^0(U, \R)$ un champ scalaire, et soit $\gamma : [0,1] \to U$ un chemin, alors on définit l'\textbf{intégrale curviligne} de $f$ le long de $\gamma$ par
  	\[
  	\int_\gamma f  \, \mathrm ds = \int_I f(\gamma(t)) \, \norme{\gamma'(t)} \, \mathrm dt
  	\]
  	où $\norme{\gamma'(t)} = \sqrt{\sum_{i=1}^n \gamma_i'(t)^2}$.
  \end{definition}
  
+ 
+ \begin{definition}[Reparamétrisation] \label{def: Reparamétrisation}
+ 	Soit $\gamma : [s,t] \to \Rn$ un chemin et soit $\varphi : [\tilde s, \tilde t] \to [s,t]$ un difféomorphisme de classe $C^1$ tel que $\varphi' > 0$. Alors on dit que $\tilde \gamma = \gamma \circ \varphi : [\tilde s, \tilde t] \to U$ est une \textbf{reparamétrisation} de $\gamma$.
+ \end{definition}
  
  \begin{theoreme}[Invariance par reparamétrisation] \label{thm: Invariance par reparamétrisation}
  	Soit $U \subset \Rn$ un domaine, $f \in C^0$ un champ scalaire, $\gamma : [s,t] \to U$ un chemin et $\tilde \gamma : [\tilde s, \tilde s] \to U$ une reparamétrisation, alors
@@ -49,7 +49,8 @@
  	\]
  	autrement dit $\int_\gamma f \, \mathrm ds$ est \textbf{invariant par reparamétrisation}.
 \end{theoreme}
-\prf{En utilisant les mêmes notations que dans la \autoref{def: Chemin et reparamétrisation}, on a
+
+\prf{En utilisant les mêmes notations que dans la \autoref{def: Reparamétrisation}, on a
 	\begin{align*}
 		\int_{\tilde \gamma} f \, \mathrm ds = \int_{\gamma \circ \varphi} f \, \mathrm ds &= \int_{\tilde I} f(\gamma \circ \varphi(t)) \, \norme{(\gamma \circ \varphi)'(t)} \, \mathrm dt = \int_{\tilde I} f(\gamma (\varphi(t))) \, \norme{\varphi'(t) \gamma'(\varphi(t))} \, \mathrm dt \\
 		&= \int_{\tilde I} f(\gamma(\varphi(t))) \, \norme{\gamma'(\varphi(t))} \, \varphi'(t) \, \mathrm dt = \int_{\varphi(\tilde s)}^{\varphi(\tilde t)} f(\gamma(y)) \, \norme{\gamma'(y)} \, \mathrm dy \\
@@ -58,16 +59,29 @@
 	d'où le résultat.
 }
 
-\subsection{Circulation d'un champ vectoriel}
+\subsection{Circulation d'un champ vectoriel le long d'un chemin}
 
 \begin{definition}[Circulation] \label{def: Circulation}
-	Soit $U \subset \Rn$ un domaine et $\bm f \in C^0$ un champ vectoriel et $\gamma : I \to U$ un chemin, alors on définit la \textbf{circulation} du champ vectoriel le long de $\gamma$ comme
+	Soit $U \subset \Rn$ un domaine et $\bm f \in C^0$ un champ vectoriel et $\gamma : [0,1] \to U$ un chemin, alors on définit la \textbf{circulation} du champ vectoriel le long de $\gamma$ comme
 	\[
-	\int_{\gamma} \bm f \cdot \mathrm d \bm s = \int_I \bm f(\gamma(t)) \cdot \bm \gamma'(t) \, \mathrm dt
+	\int_{\gamma} \bm f \cdot \mathrm d \bm s = \int_0^1 \bm f(\gamma(t)) \cdot \bm \gamma'(t) \, \mathrm dt
 	\]
 	où $\cdot$ désigne le produit scalaire euclidien.
 \end{definition}
+	
+\begin{proposition}
+	La \autoref{def: Circulation} est invariant par reparamétrisation.
+\end{proposition}
 
+\prf{Soit $\bm f \in C^0(U, \Rn)$ un champ vectoriel et $\gamma : [a,b] \to U$ un chemin. De plus soit $\phi : [c,d] \to [a,b]$ un difféomorphisme de classe $C^1$ tel que $\phi' > 0$ et soit $\tilde \gamma = \gamma \circ \phi$, alors
+	\[
+	\int_{\tilde \gamma} \bm f \cdot \ds = \int_c^f \bm f(\tilde \gamma(u)) \cdot  \tilde \gamma'(u) \du = \int_c^d \bm f(\gamma(\phi(u))) \cdot \gamma'(\phi(u)) \phi'(u) \du
+	\]
+	Or on sait que $\phi(c) = a$ et $\phi(d) = b$ puisque $\phi' > 0$ et donc
+	\[
+	\int_{\tilde \gamma} \bm f \cdot \ds = \int_{\phi^{-1}(a)}^{\phi^{-1}(b)} \bm f(\gamma(\phi(u))) \cdot \gamma'(\phi(u)) \phi'(u) \du = \int_a^b \bm f(\gamma(t)) \cdot \gamma'(t) \idt = \int_\gamma \bm f \cdot \ds
+	\]
+}
 \begin{definition}[Concaténation de chemin] \label{def: Concaténation de chemin}
 	Soit $U \subset \Rn$ un domaine et soient $\gamma_1 : [a,b] \to U$ et $\gamma_1 : [b, c] \to U$ deux chemins tels que $\gamma_1(b) = \gamma_2(b)$, alors on définit la \textbf{concaténation} $\gamma_1 \oplus \gamma_2$ par 
 	\[
@@ -93,7 +107,7 @@
 
 On se demande s'il existe des champs vectoriels $\bm f$ tels que $\int_\gamma \bm f \cdot \mathrm d \bm s$ ne dépend que du point initial et du point final de $\gamma$.
 
-\begin{lemme}
+\begin{lemme}\label{lem: Équivalence entre l'invariance de la circulation sur un chemin et circulation nulle sur une lacet}
 	Soit $U \subset \Rn$ un domaine, $\bm f \in C^0$ un champ vectoriel. Alors $\bm f$ à la propriétés que $\int_\gamma \bm f \cdot \, \mathrm d \bm s$ ne dépend que des extrémités des chemins si et seulement si $\int_\gamma \bm f \cdot \, \mathrm d \bm s  = 0$ pour chaque lacet $\gamma : I \to U$.
 \end{lemme}
 
@@ -115,7 +129,7 @@ On se demande s'il existe des champs vectoriels $\bm f$ tels que $\int_\gamma \b
 
 
 \lecture{10 septembre}
-\begin{theoreme} \label{thm: caractérisation de dérive}
+\begin{theoreme}[Existence d'un potentiel scalaire] \label{thm: caractérisation de dérive}
 	Soit $U \subset \Rn$ un domaine, et $\bm f \in C^k(U)$ un champ vectoriel, alors $\int_\gamma \bm f\cdot \, \mathrm d \bm s = 0$ pour tout lacet $\gamma$ si et seulement si $\bm f$ dérive d'un potentiel.
 \end{theoreme}
 
@@ -134,7 +148,7 @@ On se demande s'il existe des champs vectoriels $\bm f$ tels que $\int_\gamma \b
 		\[
 		g(x) = \int_\gamma \bm f \cdot \mathrm d \bm s
 		\]
-		où $\gamma$ est un chemin arbitraire en $U$ qui relie $p$ à $x$. D'après  les hypothèse, alors $g$ est bien défini. Il est facile de voir que $g$ est de classe $C^0$. De plus
+		où $\gamma$ est un chemin arbitraire en $U$ qui relie $p$ à $x$. D'après  les hypothèse et le \autoref{lem: Équivalence entre l'invariance de la circulation sur un chemin et circulation nulle sur une lacet}, alors $g$ est bien défini. Il est facile de voir que $g$ est de classe $C^0$. De plus
 		\[
 		\frac{\partial g}{\partial x_j} (x) = \lim_{h \to 0} \frac{g(x + h e_j) - g(x)}{h} 
 		\]
@@ -143,7 +157,7 @@ On se demande s'il existe des champs vectoriels $\bm f$ tels que $\int_\gamma \b
 			\centering
 			\includegraphics[width=0.25\textwidth]{"images/concaténation.png"}	
 		\end{figure}
-		ce qui est bien valable car $\int_\gamma \bm f \cdot \mathrm d \bm s$ ne dépend que des extrémités. Ainsi
+		ce qui est bien valable car $\int_\gamma \bm f \cdot \mathrm d \bm s$ ne dépend que des extrémités d'après le \autoref{lem: Équivalence entre l'invariance de la circulation sur un chemin et circulation nulle sur une lacet}. Ainsi
 		\[
 		g(x +he_j) = \int_{\gamma \oplus \gamma_1} \bm f \cdot \mathrm d \bm s = \int_\gamma \bm f \cdot \mathrm d \bm s + \int_{\gamma_1} \bm f \cdot \mathrm d \bm s
 		\]

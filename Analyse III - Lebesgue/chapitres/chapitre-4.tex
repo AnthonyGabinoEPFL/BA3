@@ -73,21 +73,21 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\]
 	De plus on a l'inégalité,
 	\[
-	\norme{\{\hat f(n)\}_{n \in \Z}}_{l^\infty} := \sup_{n \in \Z} |\hat f(n)| \leqslant \nf f
+	\norme{\{\hat f(n)\}_{n \in \Z}}_{l^\infty} := \sup_{n \in \Z} |\hat f(n)| \leqslant \nf f 1
 	\]
 \end{proposition}
 
 \prf{Premièrement on remarque que
 	\[
-	|\hat f(n)| = \left| \int_0^1 f(x) e^{2 \pi inx} \dx \right| \leqslant \int_0^1 |f(x)| \dx = \nf f.
+	|\hat f(n)| = \left| \int_0^1 f(x) e^{2 \pi inx} \dx \right| \leqslant \int_0^1 |f(x)| \dx = \nf f 1.
 	\]
 	Étant donné $\varepsilon > 0$, soit $g \in C^1(\To)$ tel que 
 	\[
-	\nf{f -g} < \frac\varepsilon2
+	\nf{f -g}{1} < \frac\varepsilon2
 	\]
 	Ensuite, par intégration par partie on remarque que
 	\[
-	|\hat g(n)| = \left| \frac{1}{2\pi i n} \int_0^1 g'(x) e^{-2\pi inx} \dx\right| \leqslant \frac1{2 \pi |n|}\nf{g'}, \quad n \neq 0
+	|\hat g(n)| = \left| \frac{1}{2\pi i n} \int_0^1 g'(x) e^{-2\pi inx} \dx\right| \leqslant \frac1{2 \pi |n|}\nf{g'}1, \quad n \neq 0
 	\]
 	Donc on conclut que	$|\hat g(n)| < \frac\varepsilon2$ pour $|n| > N_\varepsilon$. Enfin, on peut conclure avec
 	\[
@@ -165,11 +165,11 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 
 \subsection{Approximation de l'identité}
 
-\begin{definition}
+\begin{definition}[Approximation de l'identité] \label{def: Approximation de l'identité}
 	Soit $\{\phi_N\}_{N \geqslant 1} \subset L^1(\T)$ une collection de fonctions mesurables prenant des valeurs réelles. On l'appelle \textbf{approximation de l'identité}, pourvu que l'on ait les propriétés suivantes
 	\begin{enumerate}
 		\item On a $\int_0^1 \phi_N(x) \dx = 1$,
-		\item On a $\sup_N \nf{\phi_N} < \infty$,
+		\item On a $\sup_N \nf{\phi_N}1 <\infty$,
 		\item Si on identifie $\To = [-\frac12, \frac12]/\sim$, on a
 		\[
 		\lim_{N \to \infty} \int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} |\phi_N(x)| \dx = 0
@@ -177,3 +177,255 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 		pour tout $\delta > 0$.
 	\end{enumerate}
 \end{definition}
+
+\begin{proposition} \label{prop: convergence par approximation de l'identité}
+	Soit ${\phi_N}_{N \geqslant 1}$ une approximation de l'identité sur $\To$. Alors on a les propriétés suivantes
+	\begin{enumerate}
+		\item Si $f \in C^0(\To)$, on a que
+		\[
+		\lim_{N \to \infty} \nf{\phi_N * f - f}\infty = 0
+		\]
+		où $\nf g \infty := \sup_{x \in \To} |g(x)|$.
+		\item Si $f \in L^p(\To)$ avec $p \in \{1,2\}$ alors on a que 
+		\[
+		\lim_{N \to \infty} \nf{\phi_N * f - f}p = 0
+		\]
+	\end{enumerate}
+\end{proposition}
+
+\prf{Dans l'ordre on a 
+	\begin{enumerate}
+		\item On pose $\To = [-\frac12, \frac12]/\sim$. Et donc par la \autoref{def: Approximation de l'identité}, on a que
+		\[
+		(\phi_N * f - f) = \int_{-\frac12}^{\frac12} \phi_N(y) f(x -y) \dy - f(x) = \int_{-\frac12}^{\frac12} \phi_N(y) [f(x-y) - f(x)] \dy.
+		\]
+		Soit $\varepsilon > 0$, or comme $f$ est un fonction continue sur le compact $\To$, alors elle est uniformément continue et donc il existe $\delta > 0$ tel que
+		\[
+		\max_{x \in \To} |f(x -y) - f(x)| < \frac\varepsilon{2M}
+		\]
+		si $|y| < \delta$, et où $M := \sup_N \nf{\phi_N}1$. Enfin, soit $N_* \in \N$ suffisamment grand tel que
+		\[
+		\int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} |\phi_N(x)| \dx < \frac\varepsilon{4 \nf f \infty+1}
+		\]
+		pour tout $N \geqslant N_*$. Or on peut écrire
+		\[
+		|(\phi_N * f - f)|  \leqslant \underbrace{\bigg|\int_{-\delta}^{\delta} \phi_N(y) [f(x-y) - f(x)] \dy\bigg|}_{:= I} + \underbrace{\bigg|\int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} \phi_N(y) [f(x-y) - f(x)] \dy\bigg|}_{:= J}
+		\]
+		Et donc par ce qui précède on a pour $I$,
+		\[
+		I =  \bigg|\int_{-\delta}^{\delta} \phi_N(y) [f(x-y) - f(x)] \dy\bigg| \leqslant \sup_N \nf{\phi_N}1 \max_{y \in [-\delta, \delta]} |f(x-y) - f(x)| < \frac\varepsilon2
+		\]
+		et pour $J$ on a
+		\[
+		J = \bigg|\int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} \phi_N(y) [f(x-y) - f(x)] \dy\bigg| \leqslant 2 \nl f \infty \int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} |\phi_N(y)| \dy < \frac\varepsilon2
+		\]
+		pour vu que $N \geqslant N_*$. Ce qui conclut bien que
+		\[
+		\forall N  \geqslant N_3, \, \forall x \in \To, \quad |\phi_N * f(x) - f(x)| < \varepsilon
+		\]
+		\item Soit $f \in L^1(\To)$, étant donné $\varepsilon > 0$, par la \autoref{prop: Sous-espace dense dans L1} il existe $g \in C^0(\To)$ tel que
+		\[
+		\nf{f-g}1 < \frac{\varepsilon}{3(M+1)}
+		\]
+		Mais par le point 1., on a que
+		\[
+		\nf{\phi_N * g - g}1 \leqslant \nf{\phi_N * g - g}\infty < \frac\varepsilon3
+		\]
+		pour $N$ suffisamment grand. De plus comme $\nf\cdot1$ est une norme d'algèbre d'après la \autoref{prop: norme d'algèbre sur L1} on a
+		\[
+		\nf{\phi_N *(f-g)}1 \leqslant \nf{\phi_N}1 \nf{f-g}1 < \frac\varepsilon3
+		\]
+		et donc on peut conclure que
+		\[
+		\nf{\phi_N * f - f}1 \leqslant \nf{\phi_N * g -g}1 + \nf{\phi_N * (f-g)}1 + \nf{f-g}1 < \varepsilon
+		\]
+		pour $N$ suffisamment grand. La preuve pour $L^2(\To)$ est similaire.
+	\end{enumerate}
+}
+
+\subsection{Le noyau de Fejér}
+
+\begin{definition}
+	La moyenne des $N$ premier somme partielles de Fourier est notée par
+	\[
+	\sigma_Nf := \frac1N \sum_{n=0}^{N-1} S_nf
+	\]
+	On appelle la suite $\{\sigma_Nf\}_{N\geqslant 1}$ les \textbf{moyennes de Césaro} des $\{S_n f\}_{N \geqslant 0}$. Or on remarque que
+	\[
+	S_nf(x) = \sum_{|k| \leqslant n} \hat f(k) e^{2\pi ikx} = \sum_{|k| \leqslant n} \int_{-\frac12}^{\frac12} e^{2\pi i k(x-y)} f(y) \dy
+	\]
+	ce qui nous donne
+	\[
+	\sigma_Nf = K_N * f
+	\]
+	où le \textbf{noyau de Fejér} $K_N(x)$ est donné par
+	\[
+	K_N(x) = \sum_{|n| \leqslant N-1} \left(1 - \frac{|n|}{N}\right) e^{2 \pi i nx}
+	\]
+\end{definition}
+
+\begin{lemme} \label{lem: formule alternative du noyau de frejer}
+	La formule suivantes est valable pour tout $N \geqslant 1$
+	\[
+	K_N(x) = \frac1N \left(\sum_{|n| \leqslant N-1} e^{\pi i n x}\right)^2 = \frac1N \left( \frac{\sin \pi Nx}{\sin \pi x}\right)^2
+	\]
+\end{lemme}
+
+\begin{proposition} \label{prop: les noyau de frejet est une appoximation de l'indentité}
+	La famille de fonction $\{K_N\}_{N \geqslant 1}$ constitue une approximation de l'identité. Il suit alors que par la \autoref{prop: convergence par approximation de l'identité} que
+	\begin{enumerate}
+		\item Si $f \in C^0(\To)$, on a que
+		\[
+		\lim_{N \to \infty} \nf{K_N * f - f}\infty = 0
+		\].
+		\item Si $f \in L^p(\To)$ avec $p \in \{1,2\}$ alors on a que 
+		\[
+		\lim_{N \to \infty} \nf{K_N * f - f}p = 0
+		\]
+	\end{enumerate}
+\end{proposition}
+
+\prf{il faut vérifier les propriétés de la \autoref{def: Approximation de l'identité}, ainsi
+	\begin{enumerate}
+		\item On a 
+		\begin{align*}
+		\int_0^1 K_N(x) \dx &= \int_0^1 \sum_{|n| \leqslant N-1} \left(1 - \frac{|n|}{N}\right) e^{2 \pi i nx} \dx = \sum_{|n|\leqslant N-1} \left(1 - \frac{|n|}{N}\right) \int_0^1 e^{2 \pi i nx} \dx \\
+		&= 1 +  \sum_{|n|\leqslant N-1, n \neq 0} \left(1 - \frac{|n|}{N}\right) \underbrace{\left. \left[ \frac1{2 \pi in}e^{2\pi inx} \right.\right|_0^1}_{=0} = 1
+		\end{align*}
+		
+		\item Mais d'après le \autoref{lem: formule alternative du noyau de frejer} $K_N \geqslant 0$, alors
+		\[
+		\nf{K_N}1 = \int_0^1 |K_N(x)| \dx = \int_0^1 K_N(x) \dx = 1
+		\]
+		pour tout $N \geqslant 1$, et donc $\sup_N \nf{K_N}1 =1$.
+		
+		\item Pour $\delta > 0$, on remarque
+		\[
+		\frac1N \left( \frac{\sin \pi Nx}{\sin \pi x}\right)^2 \leqslant \frac1{N \sin^2\pi \delta}
+		\]
+		pour $|x| \in [\delta, \frac12]$, et donc il suit que
+		\[
+		\int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} |K_N(y)| \dy \frac1{N \sin^2\pi \delta}
+		\]
+		ce qui converge bien vers $0$ lorsque $N \to \infty$.
+	\end{enumerate}
+	Tandis que les deux dernières affirmations sont une conséquence immédiate de la \autoref{prop: convergence par approximation de l'identité}.
+}
+
+\begin{corollaire} \label{cor: densité des polynômes trigonométriques}
+	Les polynômes trigonométriques sont denses dans $L^p(\To)$ pour $p \in \{1,2\}$.
+\end{corollaire}
+
+\prf{En vu du fait que
+	\[
+	K_N * f  = \sigma_N f = \frac1N \sum_{n=0}^{N-1} S_nf
+	\]
+	est un polynôme trigonométrique. Et par la \autoref{prop: les noyau de frejet est une appoximation de l'indentité} on conclut bien que
+	\[
+	\lim_{N \to \infty} \nf{K_N * f - f}p = 0
+	\]
+}
+
+\begin{definition}
+	On définit l'ensemble
+	\[
+	l^2 = \{\{c_n\}_{n \in \Z} \mid \sum_{n \in \Z} |c_n|^2 < \infty\}
+	\]
+	dont on munit le produit hermitien
+	\[
+	\langle \{c_n\}, \{d_n\} \rangle = \sum_{n\in\Z} c_n \overline{d_n}
+	\]
+\end{definition}
+
+\begin{theoreme}
+Soit $f \in L^2(\To)$. Alors
+\[
+\lim_{N\to\infty} \nf{S_N f - f}2 = 0
+\]
+et l'application $\mathcal F : L^2(\To) \to l^2$
+\[
+f \mapsto \{\hat f(n)\}_{n\in\Z}
+\]
+est un isomorphisme d'espaces de Hilbert.
+\end{theoreme}
+	
+\prf{La convergence suit directement de la densité des polynôme trigonométrique \autoref{cor: densité des polynômes trigonométriques} et de la proposition, ainsi que du fait
+	\[
+	\nf f 2^2 = \nll{ \{\hat f(n)\}_{n \in \Z}}^2
+	\]
+	Puisque on sait que
+	\[
+	\langle f,g \rangle = \frac14 \big[ \nf{f+g}2^2 - \nf{f-g}2^2 + i \nf{f+ig}2^2 - i \nf{f-g}2^2\big] 
+	\]
+	qui est d'ailleurs valable par rapport à n'importe quelle produit hermitien d'un espace de Hilbert complexe arbitraire, et donc on en déduit bien que pour $f,g \in L^2(\To)$	
+	\begin{align*}
+		\int_0^1 f(x)\overline{g(x)}\dx
+		&= \langle f, g \rangle \\
+		&= \frac14 \big[ \nf{f+g}2^2 - \nf{f-g}2^2 + i\,\nf{f+ig}2^2 - i\,\nf{f-ig}2^2 \big] \\
+		&= \frac14 \big[ \nll{\{\hat f(n)+\hat g(n)\}_{n\in\Z}}^2 - \nll{\{\hat f(n)-\hat g(n)\}_{n\in\Z}}^2 \\
+		&\qquad + i\,\nll{\{\hat f(n)+i\hat g(n)\}_{n\in\Z}}^2 - i\,\nll{\{\hat f(n)-i\hat g(n)\}_{n\in\Z}}^2 \big] \\
+		&= \langle \{\hat f(n)\}_{n\in\Z}, \{\hat g(n)\}_{n\in\Z} \rangle = \sum_{n \in \Z} \hat f(n) \overline{\hat g(n)}
+	\end{align*}
+	Ainsi la transformée de Fourier envoie $L^2(\To)$ sur un sous-espace de $l^2$ de manière isométrique. Pour montrer que l'image est tout $l^2$, soit 
+	\[
+	\{c_n\}_{n \in \Z} \in l^2
+	\]
+	On définit alors la suite de fonction $\{g_k\}_{k \geqslant 1} := \{ \sum_{|n| \leqslant k} c_n e^{2 \pi i nx}\}_{n \geqslant 1}$ forme une suite de Cauchy en $L^2(\To)$, et donc converge vers $g \in L^2(\To)$, et on a 
+	\[
+	\forall n \in \Z, \quad \hat g(n) = \lim_{k \to \infty} \hat g_k(n) = c_n
+	\]
+	il suit que $\{c_n\}_{n \in \Z}$ est l'image de la transformée de Fourier.
+}
+
+\begin{corollaire}
+	Par la proposition on a l'identité
+	\[
+	\nf f2^2 = \sum_{n \in \Z} |\hat f(n)|^2
+	\]
+	qu'on appelle la \textbf{relation de Parseval}.
+\end{corollaire}
+
+\begin{exemple}
+	Soit $f(x) = x$, interprété comme une fonction sur le tore $\To$, cette fonction est bien en $L^2(\To)$. Explicitement ses coefficients de Fourier sont pour $n \neq 0$
+	\[
+	\hat f(n) = \int_0^1 x e^{-2 \pi i nx} \dx = \Big[ - x \frac{e^{-2 \pi i nx}}{2 \pi i n}\Big|^1_0 + \int_0^1 \frac{e^{-2 \pi i nx}}{2 \pi i n} \dx = - \frac1{2 \pi in},
+	\]
+	et 
+	\[
+	\hat f(0) = \int_0^1 x \dx = \frac12.
+	\]
+	Ensuite par Parseval on a 
+	\[
+	\frac14 + \sum_{n \in \Z, n \neq 0} \frac1{4\pi^2n^2} = \int_0^1 x^2 \dx = \frac13
+	\]
+	Il suit que
+	\[
+	 \frac1{12} = \sum_{n \geqslant 1} \frac{1}{2 \pi^2 n^2} \implies \sum_{n \geqslant 1} \frac1{n^2} = \frac{\pi^2}{6}
+	\]
+\end{exemple}
+
+\subsection{Régularité de fonctions et coefficients de Fourier}
+
+\begin{proposition}
+	Soit $f \in C^m$, $m \geqslant 1$. Alors on a
+	\[
+	\widehat{f^{(m)}(n)} = (2 \pi i n)^m \hat f(n)
+	\]
+	Et donc en particulier, il suit que
+	\[
+	|\hat f(n)| \leqslant C_m |n|^{-m}, \quad n \neq 0
+	\]	
+	pour un constante adéquate $C_m$.
+\end{proposition}
+
+\prf{En intégrant par partie $m$ fois on obtient
+	\begin{align*}
+	\widehat{f^{(m)}(n)} & = \int_0^1 f^{(m)}(x) e^{-2\pi i nx} \dx \\
+						& = (-1)^m \int_0^1 f(x) \frac{\partial^m}{\partial x^m} e^{-2 \pi i nx} \dx = (2 \pi in )^m \int_0^1 f(x) e^{-2 \pi i nx} \dx = (2 \pi i n)^m \hat f(n)
+	\end{align*}
+	Mais par la \autoref{prop: Riemann-Lebesgue}, on en déduit que
+	\[
+	|\hat f(n)| \leqslant (2 \pi |n|)^{-m} \nf{f^{(m)}}1
+	\]
+	et on a montré l'inégalité souhaité avec $C_m = (2\pi)^{-m}\nf{f^{(m)}}1$.
+}

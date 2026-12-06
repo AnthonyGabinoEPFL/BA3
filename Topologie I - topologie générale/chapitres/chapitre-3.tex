@@ -1,0 +1,53 @@
+\chapter{Notions de séparabilité}
+
+
+\section{Espace de Hausdorff}
+
+
+\begin{proposition}
+	Soit $(X, \T)$ est un espace de Hausdorff, si $A \subset X$ est compact, alors il est fermé.
+\end{proposition}
+
+\prf{On doit montrer que $A^c\in \T$, ainsi soit $x \in X^c$, puisque $(X, \T)$ est un espace de Hausdorff, alors pour tout $a \in A$, il existe $U_a, V_a \in \T$ tel que
+	\[
+	a \in U_a, x \in V_a, \quad U_a \cap V_a = \emptyset
+	\]
+	Mais comme $A \subset\bigcup_{a \in A} U_a$ et $A$ est compact, alors
+	\[
+	\exists a_1, \ldots, a_n \in A, \quad A \bigcup_{i=1}^n U_{a_i}
+	\]
+	Ainsi on pose
+	\[
+	V = \bigcup_{i=1}^n V_{a_i} \in \T
+	\]
+	par ailleurs $x \in V$, et finalement $V \cap A = \emptyset$ car
+	\[
+	V \cap A \subset V \cap \bigcup_{i=1}^n U_{a_i} = \bigcup_{i=1}^n V \cap U_{a_i} \subset \bigcup_{i=1}^n V_{a_i} \cap U_{a_i} = \emptyset
+	\]
+}
+
+\begin{proposition}
+	Soit $f : (X, \T) \to (X, \T')$ une application continue et bijective. Si $(X, \T)$ est compact et $(X', \T')$ est de Hausdorff, alors $f$ est un homéomorphisme.
+\end{proposition}
+
+\prf{Soit 
+	\[
+	g :  X' \to X
+	\]
+	l'inverse de $f$. Soit $C \subset X$ un fermé par rapport à $\T$, or $g^{-1}(C) = f(C)$. Mais on sait que $C$ est compact, de plus comme $f$ est continue alors $f(C)$ est aussi compact, et donc finalement $f(C)$ est bien fermé.
+}
+
+
+\section{Espaces réguliers}
+
+\begin{definition}
+	Un espace topologique $(X, \T)$ est dit \textbf{régulier} si pour tout $x \in X$ et tout $A$ fermé tel que $x \not \in A$, il existe $U, V \in \T$ tels que
+	\[
+	x \in U \et A \subset V
+	\]
+	avec $U \cap V = \emptyset$, et tout singleton est fermé.
+\end{definition}
+
+\begin{proposition}
+	Si $(X, \T)$ est compact et est de Hausdorff, alors il est régulier.
+\end{proposition}

@@ -21,15 +21,31 @@
 %	Implémentation des environnements
 %========================================
 
+%création de l'environnements pour les définitions
+\newtheoremstyle{coloreddef}
+{\topsep}                 % espace au-dessus
+{\topsep}                 % espace en dessous
+{\normalfont}             % police du corps (inchangée)
+{0pt}                     % indentation
+{\bfseries\color{bordeaux!85}} % police du titre : gras + couleur
+{.}                       % ponctuation après le titre
+{5pt plus 1pt minus 1pt}  % espace après le titre
+{}                        % spécification du titre (défaut)
+
+
+
 %déclaration des environnements
 \theoremstyle{plain}
 \newtheorem{theoreme}{Théorème}[chapter]
 \newtheorem{lemme}[theoreme]{Lemme}
 \newtheorem{proposition}[theoreme]{Proposition}
 
+\theoremstyle{coloreddef}
+\newtheorem{definition}[theoreme]{Définition}
+
 
 \theoremstyle{definition}
-\newtheorem{definition}[theoreme]{Définition}
+
 \newtheorem{exemple}[theoreme]{Exemple}
 \newtheorem{remarque}[theoreme]{Remarque}
 \newtheorem{corollaire}[theoreme]{Corollaire}
@@ -38,9 +54,7 @@
 \tcolorboxenvironment{theoreme}{
 	enhanced, colback=bordeaux!15, colframe=bordeaux, arc=0pt, boxrule=0.8pt,leftrule=3pt, before skip=10pt, after skip=10pt
 }
-\tcolorboxenvironment{definition}{
-	blanker, left=8pt, top=2pt, bottom=2pt, borderline west={2pt}{0pt}{bordeaux}, before skip=8pt, after skip=8pt 
-}
+
 
 
 %définition des noms pour les autoref

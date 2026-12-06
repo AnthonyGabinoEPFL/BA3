@@ -238,7 +238,7 @@ Soit $(X, \T)$ un espace topologique, soit $\mathcal C \subset \T$, alors $\math
 	\end{enumerate}	
 \end{definition}
 
-\begin{lemme}
+\begin{lemme} \label{lem: Base engendré par une sous-base de topologie}
 	Étant donné une sous-base de topologie sur $X$, alors la collection
 	\[
 	\B_\SB = \{ S_1 \cap \ldots  \cap S_n \mid S_i \in \SB, \, n \geqslant 1\}
@@ -692,7 +692,7 @@ ce qui montre bien que $f$ est continue.
 \end{proposition}
 
 
-\section{Produit finis d'espaces topologiques}
+\subsection{Produit finis d'espaces topologiques}
 
 \begin{definition}
 	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. La \textbf{topologie produit} sur $X_1 \times X_2$ est la plus petite topologie $\T$ telle que les projections
@@ -760,7 +760,7 @@ ce qui montre bien que $f$ est continue.
 	Ainsi tout produit $U \times V$ appartient à la base $\mathcal B_*$ engendrée par la sous-base $\mathcal S_*$. Et donc le corollaire suit.
 }
 
-\begin{corollaire}
+\begin{corollaire} \label{cor: Base d'un espace produit engendré par les bases respectives}
 	Soient $\mathcal B_1$ et $\mathcal B_2$ des bases de $\T_1$ et $\T_2$ respectivement. Alors
 	\[
 	\mathcal B_\star = \{ B_1 \times B_2 \mid B_i \in \mathcal B_i, \, \forall i =1,2\}
@@ -778,7 +778,7 @@ ce qui montre bien que $f$ est continue.
 }
 
 
-\begin{theoreme}
+\begin{theoreme} \label{thm: Propriété universelle de la topologie produit}
 	Soient $(X_1,\T_1)$ et $(X_2, \T_2)$ des espaces topologiques. Soit encore $\T$ une topologie sur $X_1 \times X_2$. Alors $\T = \T_1 * \T_2$ si et seulement si
 	\begin{enumerate}
 		\item Les projections
@@ -836,7 +836,7 @@ Supposons que la topologie $\T$ sur $X_1 \times X_2$ est $\T = \T_1 * \T_2$ et m
 		\end{enumerate}
 }
 
-\section{Produits cartésiens quelconques}
+\subsection{Produits cartésiens quelconques}
 
 
 \begin{definition}
@@ -904,3 +904,211 @@ En d'autre terme on a le diagramme commutatif suivant ;
 	\]
 	pour tout $i \in I$.
 \end{definition}
+
+\begin{remarque}
+	On a des propriétés familières aux produits	cartésiens finis,
+	\begin{enumerate}
+		\item Soit des sous-ensembles $A_i \subset X_i$ pour tout $i \in I$, alors on peut voir le produit cartésien $\prod_{i \in I} A_i$ comme un sous-ensemble de $\prod_{i \in I} X_i$, c'est-à-dire
+		\[
+		\prod_{i \in I} A_i = \Big\{ f : I \to \bigcup_{i \in I} A_i  \bmid  f(i) \in A_i \Big\} \subset \prod_{i \in I} X_i
+		\]
+		
+		\item Pour tout $A_i \subset X_i$ on a
+		\[
+		\pr^{-1}_i (A_i) = \prod_{j \in I} A_j \where A_j = \begin{cases}
+			A_i & j = i \\ X_i & j \neq i
+		\end{cases}
+		\]
+		\item Pour tout $\{A_i, B_i \subset X_i \mid i \in I\}$, on a 
+		\[
+		\Bigg(\prod_{i \in I} A_i \Bigg) \cap \Bigg(\prod_{i \in I} B_i\Bigg) = \prod_{i \in I} (A_i \cap B_i)
+		\]		
+	\end{enumerate}
+\end{remarque}
+
+\begin{theoreme} \label{thm: Propriétés universelle des produits cartésiens}
+	Soient $\mathcal X = \{X_i \mid i \in I\}$ une collection d'ensemble et $Y$ un ensemble. Alors pour tout
+	\[
+	\{g_i : Y \to X_i \mid i \in I\}
+	\]
+	il existe une unique application
+	\[
+	g : Y \to \prod_{i \in I} X_i
+	\]
+	telle que $\pr_i \circ g = g_i$ pour tout $i \in I$.
+\end{theoreme}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzcd}
+		Y && {\prod_{i \in I} X_i} \\
+		& {X_j}
+		\arrow["{\exists! g}"{description}, color=bordeaux, from=1-1, to=1-3]
+		\arrow["{g_j}", from=1-1, to=2-2]
+		\arrow["{\mathrm{pr}_j}", from=1-3, to=2-2]
+	\end{tikzcd}
+	\caption*{Diagramme commutatif du \autoref{thm: Propriétés universelle des produits cartésiens}.}
+\end{figure}
+
+\prf{Comme on peut avoir $\pr_j \circ g = g_j$ pour tuot $j \in I$, on doit avoir
+	\[
+	g_j(y) = \pr_j (g(y)) = (g(y))(j)
+	\]
+	pour tout $y \in Y$ où
+	\[
+	\begin{array}{cccc}
+		g(y) : & I & \to & \bigcup_{i \in I} X_i \\
+				& j & \mapsto & g_j(y)
+	\end{array}
+	\]
+	Cette application est clairement définie. De plus, il s'agit de la seule application qui vérifie $\pr_j \circ g = g_j$ pour tout $j \in I$.
+}
+
+\subsection{Produis quelconques d'espaces topologiques}
+
+\begin{definition}
+	Soit $\{ (X_i, \T_i) \mid i \in I\}$ une collection d'espaces topologiques. La \textbf{topologie produit} sur $\prod_{i \in I} X_i$ est le plus petite topologie $\T$ telle que les projections
+	\[
+	\pr_j : \left( \prod_{i \in I} X_i, \T \right) \to (X_i, \T_i)
+	\]
+	soient continues, pour tout $j \in I$. On la note $\underset{i \in I}* \T_i$.
+\end{definition}
+
+\begin{lemme} \label{lem: Sous-base de l'espace produit infini}
+	Pour tout collection d'espaces topologiques $\{ (X_i, \T_i) \mid i \in I\}$, la topologie produit associé $\underset{i \in I}* \T_i$ est celle dont une sous-base est
+	\[
+	\mathcal S_* =  \{ \pr_i^{-1} (U_i) \mid U_i \in \T_i \et i \in I\}
+	\]
+\end{lemme}
+
+\prf{La preuve est très semblable au cas du produit fini du \autoref{lem: Sous base du l'espace produit}.}
+
+\begin{proposition}
+	Pour toute collection d'espace topologiques $\{(X_i, \T_i) \mid i \in I\}$, la topologie produit associée $\underset{i \in I}* \T_i$ est celle dont une base est
+	\[
+	\mathcal B_* = \Big\{ \prod_{i \in I} V_i \bmid V_i \in \T_i \et \# \{ i \mid V_i \neq X_i\} < \infty \Big\}
+	\]
+\end{proposition}
+
+\prf{Par le \autoref{lem: Base engendré par une sous-base de topologie} ainsi que le \autoref{lem: Sous-base de l'espace produit infini} alors il suffit de calculer toutes les intersections \textbf{finies} des éléments de 
+	\[
+	\mathcal S_* =  \{ \pr_i^{-1} (U_i) \mid U_i \in \T_i \et i \in I\}
+	\]
+	Or de manière générale on a 
+	\[
+	\pr_{j_1}^{-1} (U_{j_1}) \cap \pr_{j_2}^{-1}(U_{j_2}) \cap \ldots \cap \pr_{j_k}^{-1} (U_{j_k}) = \prod_{i \in I} V_i
+	\]
+	et donc si tous les $j_k$ sont différents, alors
+	\[
+	V_i = \begin{cases}
+		U_{j_i} & \text{si } i = j_i \text{ pour un } 1 \le i \le k,\\
+		X_i & \text{sinon.}
+	\end{cases}
+	\]
+	avec $\# \{ i \mid V_i \neq X_i\} < \infty$. Donc une base de $\underset{i \in I}* \T_i$ est bien donnée par
+	\[
+	\mathcal B_* = \Big\{ \prod_{i \in I} V_i \bmid V_i \in \T_i \et \# \{ i \mid V_i \neq X_i\} < \infty \Big\}
+	\]
+	comme souhaité.
+}
+
+\begin{corollaire}
+	Si $\mathcal B_i$ est une base de topologie de $\T_i$ pour tout $i \in I$, alors
+	\[
+	\mathcal B_* = \Big\{ \prod_{i \in I} \mid B_i \in \mathcal B_i \cup \{X_i\} \et \# \{i \mid B_i \neq X_i \} < \infty  \Big\}
+	\]
+\end{corollaire}
+
+\prf{La preuve est sembles au cas du produit fini du \autoref{cor: Base d'un espace produit engendré par les bases respectives}.}
+
+
+\begin{theoreme}
+	Soit $\{(X_i, \T_i) \mid i \in I\}$ une collection d'espaces topologiques. Soit $\T'$ une topologie sur $\prod_{i \in I} X_i$. Alors $\T' = \underset{i \in I} * \T$ si et seulement si
+	\begin{enumerate}
+		\item Les projections
+		\[
+		\pr_j : \left( \prod_{i \in I}X_i, \T'\right) \to (X_i, \T_i)
+		\]
+		sont continues pour tout $j \in I$, et 
+		\item Pour tout
+		\[
+		\{f_i : Y \to X_i \mid i \in I\}
+		\]
+		On a 
+		\[
+		f_i : Y \to X_i
+		\]
+		est continue pour tout $i \in I$ si et seulement si
+		\[
+		(f_i)_{i \in I} : (Y, \T) \to \left( \prod_{i \in I} X_i, \T' \right)
+		\]
+		est continue.
+	\end{enumerate}
+\end{theoreme}
+
+\prf{La preuve est presque identique au cas fini du \autoref{thm: Propriété universelle de la topologie produit}.}
+
+
+\section{Théorème de Tychonoff}
+
+\subsection{Preuve dans le cas fini}
+
+\begin{lemme} \label{lem: Lemme du tube}
+	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques avec $(X', \T')$ compact. Soit $W \in \T * \T'$. S'il existe un $x_0 \in X$ tel que $\{x_0\} \times X' \subset W$, alors il existe $U \in \T$ tel que $x_0 \in U$ et $U \times X' \subset W$.
+\end{lemme}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{"images/lemme du tube.png"}
+	\caption*{Illustration volée dans le polycopié du cours}
+\end{figure}
+
+\prf{Pour tout $x' \in X'$, puisque $(x_0, x') \in W$, il existe un élément de la base de $\T * \T'$ qui contient $(x_0, x')$ et qui est contenu dans $W$. Autrement dit, il existe $U_{x'} \in \T$ et $V_{x'} \in \T'$ tel que $(x_0, x') \in U_{x'} \times V_{x'} \subset W$.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.3\textwidth]{"images/lemme du tube 2.png"}
+\end{figure}
+
+Mais comme la collection $\{V_{x'} \mid x' \in X'\}$ est un recouvrement d'ouvert de $(X', \T')$ qui est compact par hypothèse, alors il sait qu'il existe $x_1', \ldots, x_n'$ tel que
+\[
+X' = \bigcup_{i=1}^n x_i'
+\]
+Posons $U = \bigcap_{i=1}^n U_{x'_i} \in \mathcal{T}$. Alors comme $x_0 \in U_{x'}$
+pour tout $x' \in X'$, on sait que $x_0 \in U$. Pour montrer que $U \times X' \subset W$,
+on observe que si
+\[
+(y,y') \in U \times X' = \bigcap_{i=1}^n U_{x'_i} \times \bigcup_{i=1}^n V_{x'_i}
+\]
+alors $y \in U_{x'_i}$, $\forall\, 1 \le i \le n$ et il existe $j$ tel que
+$y' \in V_{x'_j}$ avec $1 \le j \le n$. En particulier, ceci implique que
+$(y,y') \in U_{x'_j} \times V_{x'_j} \subset W$.
+}
+
+
+\begin{proposition}
+	Tout produit fini d'espace topologiques compacts est compact.
+\end{proposition}
+
+\prf{
+Soient $(X,\mathcal{T})$ et $(X',\mathcal{T}')$ des espaces topologiques compacts et
+considérons un recouvrement ouvert $\bigcup_{i\in I} W_i$ du produit $X\times X'$.
+Pour tout $x\in X$, l'ensemble $\{x\}\times X'$ est homéomorphe à $X'$, donc compact :
+il existe $i_{x,1},\dots,i_{x,N_x}\in I$ tels que
+\[
+\{x\}\times X' \subset \bigcup_{k=1}^{N_x} W_{i_{x,k}} =: \widetilde{W}_x .
+\]
+Par le \autoref{lem: Lemme du tube}, il existe $U_x \in \T$ tel que
+\[
+\{x\} \times X' \subset U_x \times X' \subset \widetilde W_x.
+\]
+Mais comme $(X, \T)$ est compact et qu'on a $\bigcup_{x \in X} U_x = X$, on sait qu'il existe $U_{x_1}, \ldots U_{x_m}$ tels que
+\[
+X = \bigcup_{j=1}^m U_{i_j}
+\]
+Et donc
+\[
+X \times X' = \left( \bigcup_{j=1}^m U_{i_j}\right) \times X' = \bigcup_{i=1}^m U_{i_j} \times X' \subset \bigcup_{j=1}^m 	\widetilde W_{x_j} = \bigcup_{j=1}^m \bigcup_{k=1}^{N_{x_j}} W_{i_{x_j}, k}
+\]
+et ainsi $X \times X'$ admet bien un recouvrement fini.
+}
