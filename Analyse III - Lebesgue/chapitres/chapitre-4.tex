@@ -126,7 +126,7 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\]
 \end{remarque}
 
-\begin{theoreme}
+\begin{theoreme}\label{thm: Convergence de la série de Fourier pour les fonctions C1}
 	Soit $f \in C^1(\To)$, alors on a convergence
 	\[
 	\lim_{N \to \infty} S_N f(x) = f(x), \quad \forall x \in \To
@@ -429,3 +429,53 @@ est un isomorphisme d'espaces de Hilbert.
 	\]
 	et on a montré l'inégalité souhaité avec $C_m = (2\pi)^{-m}\nf{f^{(m)}}1$.
 }
+
+\section{Applications de Fourier : équation différentielles partielles sur $\To$.}
+
+\begin{definition} \label{def: Problème de Cauchy de la chaleur}
+	Le problème de Cauchy consiste à résoudre
+	\[
+	u_t = k u_{xx}, \quad \forall t \geqslant 0, \, x \in \To
+	\]
+	avec la condition initiale à temps $t = 0$ : 
+	\[
+	\forall x \in \To, \quad u(0,x) = u_0(x)
+	\]
+	où la fonction $u_0$ est prescrite.
+\end{definition}
+
+
+\begin{theoreme}
+	Soit $u_0 \in C^1(\To)$ et $k > 0$. Alors la fonction
+	\[
+	u(t,x) = \sum_{n \in \Z} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx}
+	\]
+	définit une solution du problème de Cauchy de la \autoref{def: Problème de Cauchy de la chaleur} au sens suivant
+	\[
+	u \in C^0([0, \infty[ \times \To) \cap C^\infty(]0, \infty[ \times \To) \et u_t = k u_{xx}, \quad \forall t > 0
+	\]
+\end{theoreme}
+
+\prf{Soit $t_0 > 0$. Pour tous $j, l \in \N$, $n \in \Z$ et $(t,x) \in [t_0, \infty[ \times \To$, on a
+	\[
+	\left|\partial_t^j \partial_x^l \left(\widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx}\right)\right|
+	\leqslant (4\pi^2 k)^j (2\pi)^l \, |n|^{2j+l} e^{-4 \pi^2 k n^2 t_0} \nf{u_0}1 =: M_n^{(j,l)},
+	\]
+	car $|\widehat{u_0}(n)| \leqslant \nf{u_0}1$. Comme $\sum_{n \in \Z} M_n^{(j,l)} < \infty$, le théorème de convergence dominée montre que toutes les séries dérivées convergent normalement sur $[t_0, \infty[ \times \To$. Par le théorème de dérivation terme à terme, et puisque $t_0 > 0$ est arbitraire, on obtient $u \in C^\infty(]0, \infty[ \times \To)$, et on peut dériver sous le signe somme. Enfin, chaque terme vérifie l'équation, puisque
+	\[
+	\partial_t \left(e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx}\right) = -4\pi^2 k n^2 \, e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} = k \, \partial_{xx} \left(e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx}\right),
+	\]
+	donc $u_t = k u_{xx}$ pour tout $t > 0$. Il reste à montrer que $u \in C^0(]0, \infty[ \times \To)$, plus précisément on doit montrer que
+	\[
+	\forall x \in \To, \quad \lim_{t \to 0^+} u(t,x) = u_0(x)
+	\]
+	Par le \autoref{thm: Convergence de la série de Fourier pour les fonctions C1} on peut écrire
+	\[
+	u(t,x) =\sum_{n \in \Z} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} - \sum_{n \in \Z} \widehat{u_0}(n) e^{2 \pi i nx}
+	\]
+	Et donc en décomposant la somme on a
+	\begin{align*}
+	u(t,x) - u_0 &= \sum_{|n| \leqslant \sqrt t^{-1}}\widehat{u_0}(n) \big[ e^{-4 \pi^2 k n^2 t} - 1 \big] e^{2 \pi i nx} + \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} - \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{2 \pi i nx} \\ &=: I_1 + I_2 + I_3
+	\end{align*}
+}
+
