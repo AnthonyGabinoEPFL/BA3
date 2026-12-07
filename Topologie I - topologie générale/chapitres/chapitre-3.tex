@@ -327,8 +327,28 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 	\]
 \end{lemme}
 
-\prf{Pour $n = 0$, on pose $U_0 = X \backslash B$. Alors par caractérisation de la normalité, il existe un ouvert $U_1 \in \T$ tel que
-	\[
-	A \subset U_1 \subset \overline U_1 \subset U_0
-	\]
+\prf{
+	\begin{enumerate}
+		\item[$"n = 0"$ : ] On pose $U_0 = X \backslash B$. Alors par caractérisation de la normalité, il existe un ouvert $U_1 \in \T$ tel que
+		\[
+		A \subset U_1 \subset \overline U_1 \subset U_0
+		\]
+		\item[$"n + 1"$ : ] Supposons qu'il existe $\{U_1, \ldots, U_n\} \subset \T$ qui vérifient l'hypothèse de récurrence. Soient
+		\[
+		q_k =\max\{ q_i \mid q_i < q_{n+1}\} \et q_l = \max\{q_j \mid q_{n+1} < q_j\}
+		\]
+		Alors $q_k < q_l$ et donc par hypothèse de récurrence, on a $\overline U_k \subset U_l$. Par caractérisation de la normalité, il existe $U_{n+1} \in \T$ tel que
+		\[
+		\overline U_k \subset U_{n+1} \subset \overline U_{n+1} \subset U_l.
+		\]
+	\end{enumerate} 
 }
+
+\begin{lemme}
+	On définit l'application $f : X \to [0,1]$ par
+	\[
+	f(x) = \begin{cases}
+		1 & x \in B \\ \inf \{q_i \mid x \in U_i\} &  x \in X \backslash B	
+	\end{cases}
+	\]
+\end{lemme}

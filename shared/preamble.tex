@@ -75,16 +75,17 @@
 
 
 \pagestyle{fancy}
-\fancyhf{}  % efface tout
-% Numéro de page en coin extérieur bas
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{Chapitre \thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\fancyhead[LE]{\textsc{\leftmark}}
+\fancyhead[RO]{\textsc{\rightmark}}
+
 
 \fancyfoot[LE]{\thepage}  % Left Even  → page de gauche
 \fancyfoot[RO]{\thepage}  % Right Odd  → page de droite
 
-%\fancyhead[RE, LO]{\small\textit{\matiere}}
-\fancyhead[RO, LE]{\leftmark}
-\renewcommand{\headrulewidth}{1pt}
-
+\renewcommand{\headrulewidth}{0pt}
 
 %configuration de l'indentation des listes
 \setlist{leftmargin=1.5\leftmargini}
