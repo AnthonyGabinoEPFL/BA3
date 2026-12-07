@@ -16,17 +16,17 @@
 \begin{exemple}
 	Tout ensemble $X$ possède les topologies suivantes
 	\begin{enumerate}
-		\item La \textbf{topologie grossière} définit par
+		\item La \textbf{topologie grossière} définie par
 		\[
 		\Tgr = \{ \emptyset, X\}
 		\]
-		\item La \textbf{topologie discrète} définit par
+		\item La \textbf{topologie discrète} définie par
 		\[
 		\Tdis = \mathcal P(X)
 		\]
 		\
 	
-	 \item Mais il existe un topologie moins intuitive qu'on appelle \textbf{topologie du complément fini} que l'on définit par
+	 \item Mais il existe une topologie moins intuitive qu'on appelle \textbf{topologie du complément fini} que l'on définit par
 	\[
 	\Tcomp = \{ U \in \mathcal P(X) \mid \# U^c < \infty\} \cup \{\emptyset\}
 	\]
@@ -40,7 +40,7 @@
 		\]
 		donc
 		\[
-		\bigg(\bigcup_{U \in \mathcal A} U \bigg)^c = \#\bigcap_{U \in \mathcal A} U^c \leqslant \# V^c < \infty
+		\#\bigg(\bigcup_{U \in \mathcal A} U \bigg)^c = \#\bigcap_{U \in \mathcal A} U^c \leqslant \# V^c < \infty
 		\]
 		où $V \in \mathcal A$ quelconque. 
 		
@@ -60,7 +60,7 @@
 \end{exemple}
 
 \begin{definition}
-	Soit $\T, \T'$ des topologies sir $X$. Si $\T \subset \T'$, alors on dit que $\T'$ est plus \textbf{fine} que $\T$. Mais aucune des topologies n'est incluses dans l'autre alors on dira qu'elles sont \textbf{incomparable}.
+	Soient $\T, \T'$ des topologies sur $X$. Si $\T \subset \T'$, alors on dit que $\T'$ est plus \textbf{fine} que $\T$. Si aucune des topologies n'est incluse dans l'autre, alors on dira qu'elles sont \textbf{incomparables}.
 \end{definition}
 
 \subsection{Les bases topologiques}
@@ -80,14 +80,14 @@
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.75\textwidth]{"images/base topologique.png"}
-	\caption{Illustration honteusement volé dans le polycopié du cours}
+	\caption{Illustration honteusement volée dans le polycopié du cours}
 	\label{fig: Illustration d'une base topologique}
 \end{figure}
 
 \begin{definition} \label{def: Topologie engendrée}
 	Soit $\B$ une base de topologie sur $X$, alors on définit la \textbf{topologie engendrée} par $\B$ comme
 	\[
-	\T_\B = \left\{ \bigcup_{\mathcal V \in \mathcal A} V \mid A \subset \B \right\}
+	\T_\B = \left\{ \bigcup_{V \in \mathcal A} V \mid \mathcal A \subset \B \right\}
 	\]
 \end{definition}
 
@@ -95,7 +95,7 @@
 	$\T_\B$ est bien une topologie sur $X$.
 \end{lemme}
 
-\prf{On doit vérifié que $\TB$ vérifie les trois conditions requises pour être une topologie.
+\prf{On doit vérifier que $\TB$ vérifie les trois conditions requises pour être une topologie.
 	\begin{enumerate}
 		\item[\TU :] Par définition d'une base on a en particulier pour $\mathcal A = \mathcal B$
 		\[
@@ -105,7 +105,7 @@
 		
 		\item[\TD :] Soit $\{U_\alpha \mid \alpha \in I\} \subset \T_\B$, alors par définition de $\T_\B$ pour tout $\alpha \in I$ il existe $\mathcal A_\alpha \subset \B$ tel que $U_\alpha = \bigcup_{V \in \mathcal A_\alpha} V$, d'où
 		\[
-		\bigcup_{\alpha \in I} U_\alpha = \bigcup_{\alpha \in I} \bigcup_{V \in \mathcal A_\alpha} V = \bigcup_{V \subset \bigcup_{\alpha \in I} \mathcal A_\alpha} V \in \T_\B
+		\bigcup_{\alpha \in I} U_\alpha = \bigcup_{\alpha \in I} \bigcup_{V \in \mathcal A_\alpha} V = \bigcup_{V \in \bigcup_{\alpha \in I} \mathcal A_\alpha} V \in \T_\B
 		\]
 		
 		\item[\TT :] Finalement, soit $\{U_1, \ldots, U_n\} \subset \T_\B$, alors par définition de $\T_\B$ pour tout $i$ il existe $\mathcal A_i \subset \B$ tel que $U_i = \bigcup_{V \in \mathcal A_i} V$ ainsi
@@ -122,7 +122,7 @@
 		\]
 		Or
 		\[
-		U_1 \cap U_2 = \bigcup_{V \in A_1} V \cap \bigcup_{V' \in A_2} V' = \bigcup_{V \in \mathcal A_1, \, V \in \mathcal A_2} (V \cap V')
+		U_1 \cap U_2 = \bigcup_{V \in \mathcal A_1} V \cap \bigcup_{V' \in \mathcal A_2} V' = \bigcup_{V \in \mathcal A_1, \, V' \in \mathcal A_2} (V \cap V')
 		\]
 		or par définition de la base on a
 		\[
@@ -130,7 +130,7 @@
 		\]
 		d'où 
 		\[
-		U_1 \cap U_2 = \bigcup_{V \in \mathcal A_1, \, V \in \mathcal A_2}\bigcap_{x \in V \cap V'} V_x \in \T_\B
+		U_1 \cap U_2 = \bigcup_{V \in \mathcal A_1, \, V' \in \mathcal A_2}\bigcap_{x \in V \cap V'} V_x \in \T_\B
 		\]
 	\end{enumerate}
 	Ainsi la topologie engendrée $\TB$ est bien une topologie.
@@ -143,7 +143,7 @@
 	\]
 \end{theoreme}
 
-\prf{Soit $U = \bigcup_{V\in \mathcal A} V \in \T_\B$, alors pour tout $x \in U$ il existe $v \in \mathcal A \subset B$ tel que $x \in V$. Ainsi $\T_\B \subset \T'$.
+\prf{Soit $U = \bigcup_{V\in \mathcal A} V \in \T_\B$, alors pour tout $x \in U$ il existe $V \in \mathcal A \subset \B$ tel que $x \in V$. Ainsi $\T_\B \subset \T'$.
 	
 	Réciproquement, soit $U \in \T'$, alors pour tout $x \in U$, il existe $V_x$ tel que $x \in V_x \subset U$ et donc par conséquent $U = \bigcup_{x \in U} V_x \in \T_\B$.
 }
@@ -174,7 +174,7 @@
 	\]
 	alors $B_d(x,r) \subset B_d(x_1, r_1) \cap B_d(x_2, r_2)$ car si $y \in B_d(x,r)$ alors $d(x,y) < r$ et donc
 	\[
-	d(x_i, y) \leqslant d(x_1, x) + d(x,y)  < d(x_i, x) + (r_i - d(x_i, x)) < r
+	d(x_i, y) \leqslant d(x_i, x) + d(x,y)  < d(x_i, x) + (r_i - d(x_i, x)) = r_i
 	\]
 	pour $i =1,2$. 
 \end{enumerate}
@@ -182,7 +182,7 @@ Ainsi on pose $\mathcal T_d = \mathcal T_{\mathcal B_d}$ la \textbf{topologie m�
 }
 
 \begin{lemme}[Comparaison de bases] \label{lem: Comparaison de bases}
-	Soit $X$ un ensemble, soient $\B_1, \B_2$ des bases topologies sur $X$. Alors
+	Soit $X$ un ensemble, soient $\B_1, \B_2$ des bases de topologie sur $X$. Alors
 	\[
 	\T_{\B_1} \subset \T_{\B_2} \iff \forall B_1 \in \B_1, \, \forall x \in B_1, \, \exists B_2 \in \mathcal B_2, \quad x \in B_2 \subset B_1
 	\]
@@ -192,7 +192,7 @@ Ainsi on pose $\mathcal T_d = \mathcal T_{\mathcal B_d}$ la \textbf{topologie m�
 	\begin{enumerate}
 		\item[$\implies$ :] Puisque $\mathcal B_1 \subset \T_{\B_1} \subset \T_{\B_2}$, alors pour tout $B_1 \in \B_1$, on a que pour tout $x \in B_1$, il existe $B_2 \in \B_2$ tel que $x \in B_2 \subset B_1$.
 		
-		\item[$\impliedby$ :] Réciproquement, alors par hypothèse on a $B_1 \in \T_{\B_2}$ pour tout $B_1 \in \B_1$. Autrement dit, $\B_1 \subset \T_{\B_2}$. Soit $U \in \T_{\B_1}$, alors par la \autoref{def: Topologie engendrée}, il existe une collection $\{B_i\} \subset \B_1$ telle que $U = \bigcup_{i \in I} B_i$. Or on sait que $B_i \in \T_{\B_2}$ pour tout $i \in I$. Puisque $\T_{B_2}$ est une topologie, alors
+		\item[$\impliedby$ :] Réciproquement, par hypothèse on a $B_1 \in \T_{\B_2}$ pour tout $B_1 \in \B_1$. Autrement dit, $\B_1 \subset \T_{\B_2}$. Soit $U \in \T_{\B_1}$, alors par la \autoref{def: Topologie engendrée}, il existe une collection $\{B_i\} \subset \B_1$ telle que $U = \bigcup_{i \in I} B_i$. Or on sait que $B_i \in \T_{\B_2}$ pour tout $i \in I$. Puisque $\T_{\B_2}$ est une topologie, alors
 		\[
 		U = \bigcup_{i \in I} B_i \in \T_{\B_2}
 		\]
@@ -208,23 +208,23 @@ Soit $(X, \T)$ un espace topologique, soit $\mathcal C \subset \T$, alors $\math
 
 \prf{
 	\begin{enumerate}
-		\item[$\implies$ :] Soit $\mathcal C$ une base de topologie, et $\T_{\mathcal C} = \T = \T_\T$, et donc en particulier $\T_\T \subset \T_\C$, d'où par le \autoref{lem: Comparaison de bases},
+		\item[$\implies$ :] Soit $\mathcal C$ une base de topologie, et $\T_{\mathcal C} = \T = \T_\T$, et donc en particulier $\T_\T \subset \T_{\mathcal C}$, d'où par le \autoref{lem: Comparaison de bases},
 		\[
-		\forall U \in \T, \, \forall x \in U, \, \exists C \in \C, \quad x \in C \subset U
+		\forall U \in \T, \, \forall x \in U, \, \exists C \in \mathcal C, \quad x \in C \subset U
 		\]
 		
-		\item[$\impliedby$ :] On doit montrer que $\C$ engendre $\T$, il faut donc vérifier les deux axiomes
+		\item[$\impliedby$ :] On doit montrer que $\mathcal C$ engendre $\T$, il faut donc vérifier les deux axiomes
 		\begin{enumerate}
-			\item[\BU :] par hypothèse sur $\C$, en particulier pour $X \in \T$, 
+			\item[\BU :] par hypothèse sur $\mathcal C$, en particulier pour $X \in \T$, 
 			\[
-			\forall x \in X, \, \exists C \in \C, \quad x \in C \subset X
+			\forall x \in X, \, \exists C \in \mathcal C, \quad x \in C \subset X
 			\]
 			d'où le recouvrement.
-			\item[\BD :] Soit $C_1, C_2 \in \C$ et soit $x \in C_1 \cap C_2$, mais comme $C_1$ et $C_2$ sont des ouverts, alors $C_1 \cap C_2$ est aussi un ouvert, et donc par hypothèse on a pour $x \in C_1 \cap C_2$, et on en déduit qu'il existe $C_3 \in \C$ tel que
+			\item[\BD :] Soient $C_1, C_2 \in \mathcal C$ et soit $x \in C_1 \cap C_2$, mais comme $C_1$ et $C_2$ sont des ouverts, alors $C_1 \cap C_2$ est aussi un ouvert, et donc par hypothèse on a pour $x \in C_1 \cap C_2$, et on en déduit qu'il existe $C_3 \in \mathcal C$ tel que
 			\[
 			x \in C_3 \subset C_1 \cap C_2
 			\]
-			Il nous à montrer que $\T \subset \T_\C$. Les hypothèses sur $\C$ implique, par le \autoref{lem: Comparaison de bases} que $\T = \T_\T \subset \T_\C$.
+			Il nous reste à montrer que $\T \subset \T_{\mathcal C}$. Les hypothèses sur $\mathcal C$ impliquent, par le \autoref{lem: Comparaison de bases} que $\T = \T_\T \subset \T_{\mathcal C}$.
 		\end{enumerate}
 	\end{enumerate}
 }
@@ -248,7 +248,7 @@ Soit $(X, \T)$ un espace topologique, soit $\mathcal C \subset \T$, alors $\math
 
 \prf{On doit montrer que $\B_\SB$ vérifie bien les axiomes d'une base
 	\begin{enumerate}
-		\item[\BU :] Comme $\SB$ est une sous-base, elle vérifie \SU = \BU. Comme $\SB \subset \BS$, on peut conclure que $\BS$ vérigie \BU.
+		\item[\BU :] Comme $\SB$ est une sous-base, elle vérifie \SU = \BU. Comme $\SB \subset \BS$, on peut conclure que $\BS$ vérifie \BU.
 		
 		\item[\BD :] Soient $B = \bigcap_{i=1}^m S_i$ et $\tilde B = \bigcap_{j=1}^n \tilde S_j$ deux éléments de $\BS$. Alors leur intersection
 		\[
@@ -260,7 +260,7 @@ Soit $(X, \T)$ un espace topologique, soit $\mathcal C \subset \T$, alors $\math
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.5\textwidth]{"images/diagramme topologique.png"}
-	\caption{Illustration honteusement volé dans le polycopié du cours}
+	\caption{Illustration honteusement volée dans le polycopié du cours}
 	\label{fig: Diagramme topologique}
 \end{figure}
 
@@ -274,7 +274,7 @@ Soit $(X, \T)$ un espace topologique, soit $\mathcal C \subset \T$, alors $\math
 \begin{exemple}
 	On a
 	\begin{enumerate}
-	 \item Par si on considère la topologie grossière $(X, \T_{gr})$ alors les seuls fermés sont $X$ et $\emptyset$ donc $\emptyset$ et $X$ sont à la fois ouvert et fermé. 
+	 \item Si on considère la topologie grossière $(X, \T_{gr})$ alors les seuls fermés sont $X$ et $\emptyset$ donc $\emptyset$ et $X$ sont à la fois ouverts et fermés. 
 	
 	Mais plus généralement, pour tout espace topologique $\T$ sur $X$ alors $\emptyset$ et $X$ sont ouverts et fermés.
 	
@@ -286,8 +286,8 @@ Soit $(X, \T)$ un espace topologique, soit $\mathcal C \subset \T$, alors $\math
 	Soit $(X, \T)$ un espace topologique, alors
 	\begin{enumerate}
 		\item $\emptyset, \, X$ sont fermés par rapport à $\T$
-		\item Toute intersection de fermés est fermé.
-		\item Toute réunion finie de fermés est fermé.
+		\item Toute intersection de fermés est fermée.
+		\item Toute réunion finie de fermés est fermée.
 	\end{enumerate}
 \end{proposition}
 
@@ -324,7 +324,7 @@ Donc $\bigcup A_i$ est bien fermé
 	\[
 	\Int A \subset A \subset \overline A 
 	\]
-	avec des égalités si et seulement $A$ est respectivement ouvert ou fermé.
+	avec des égalités si et seulement si $A$ est respectivement ouvert ou fermé.
 \end{remarque}
 
 
@@ -335,11 +335,11 @@ Donc $\bigcup A_i$ est bien fermé
 	\]
 \end{theoreme}
 
-\prf{Soit $x \in \overline A$, alors pour tout fermé $C$ tel que $A \subset C$ alors $x \in C$. De plus soit $V \in \B$ tel que $x \in \B$, si on suppose que $A \cap B = \emptyset$, alors on aurait
+\prf{Soit $x \in \overline A$, alors pour tout fermé $C$ tel que $A \subset C$ alors $x \in C$. De plus soit $B \in \B$ tel que $x \in B$, si on suppose que $A \cap B = \emptyset$, alors on aurait
 	\[
 	(A \cap B)^c = \emptyset^c = X
 	\]
-	or $(A \cap B)^c = A^c \cup B^c$. Mais comme $A \subset X$ et $A \cap A^c = \emptyset$, on en déduit que $A \subset B^c$ et donc on devrait avoir $x \in B^c$ ce qui contradictoire. Par conséquent, on a bien $A \cap B \neq \emptyset$.
+	or $(A \cap B)^c = A^c \cup B^c$. Mais comme $A \subset X$ et $A \cap A^c = \emptyset$, on en déduit que $A \subset B^c$ et donc on devrait avoir $x \in B^c$ ce qui est contradictoire. Par conséquent, on a bien $A \cap B \neq \emptyset$.
 }
 
 \section{Les applications continues}
@@ -347,11 +347,11 @@ Donc $\bigcup A_i$ est bien fermé
 \subsection{Définitions et propriétés}
 
 \begin{definition}[Continuité globale] \label{def: Continuité globale}
-	Soit $(X, \T)$ et $(X', \T')$ des espaces topologiques. Une application
+	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques. Une application
 	\[
-	f : X \to X
+	f : X \to X'
 	\]
-	est \textbf{continue par rapport} à $\T$ et $\T'$ si pour tout $U' \in \T$, on a $f^{-1}(U') \in \T'$. On écrira alors
+	est \textbf{continue par rapport} à $\T$ et $\T'$ si pour tout $U' \in \T'$, on a $f^{-1}(U') \in \T$. On écrira alors
 	\[
 	\text{"$f :(X, \T) \to (X', \T')$ est continue"}
 	\]
@@ -359,16 +359,16 @@ Donc $\bigcup A_i$ est bien fermé
 Tout comme la continuité standard, il est possible d'énoncer une version locale de cette définition
 
 \begin{definition}[Continuité locale] \label{def: Continuité locale}
-	Soit $(X, \T)$ et $(X', \T')$ des espaces topologiques. Une application $f : X \to X$ est \textbf{continue en $x$ par rapport} à $\T$ et $\T'$ si pour tout $U	' \in \T'$ tel que $f(x) \in U'$, il existe $U \in \T$ tel que $x \in U \subset f^{-1}(U')$.
+	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques. Une application $f : X \to X'$ est \textbf{continue en $x$ par rapport} à $\T$ et $\T'$ si pour tout $U' \in \T'$ tel que $f(x) \in U'$, il existe $U \in \T$ tel que $x \in U \subset f^{-1}(U')$.
 \end{definition}
 
 \begin{lemme}
-	Sous les conditions des \autoref{def: Continuité globale} et \autoref{def: Continuité locale}, une application $f : (X, \T) \to (X', \T')$ est continue si et seulement si $f$ est continue en tout $x \in X$.
+	Sous les conditions de la \autoref{def: Continuité globale} et de la \autoref{def: Continuité locale}, une application $f : (X, \T) \to (X', \T')$ est continue si et seulement si $f$ est continue en tout $x \in X$.
 \end{lemme}
 
 \prf{
 	\begin{enumerate}
-		\item[$"\implies :"$] Soient $x \in X$ et $U' \in \T'$ tel que $f(x) \in U'$. Comme $f : (X, \T) \to (X', \T')$ est continue par hypothèse, on a $f^{-1} \in \T$, et donc on peut poser $U = f^{-1}(U')$ et on aura $x \in U = f^{-1}(U')$, ce qui montre la continuité locale.
+		\item[$"\implies :"$] Soient $x \in X$ et $U' \in \T'$ tels que $f(x) \in U'$. Comme $f : (X, \T) \to (X', \T')$ est continue par hypothèse, on a $f^{-1}(U') \in \T$, et donc on peut poser $U = f^{-1}(U')$ et on aura $x \in U = f^{-1}(U')$, ce qui montre la continuité locale.
 		
 		\item[$"\impliedby :"$] Soit $U' \in \T'$, alors pour $x \in f^{-1}(U')$ on a par hypothèse, il existe $U_x \in \T$ tel que $x \in U_x \subset f^{-1}(U')$. Par conséquent, $f^{-1}(U') = \bigcup_{x \in f^{-1}(U')} U_x \in \T$ par \TD.
 	\end{enumerate}
@@ -376,7 +376,7 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 
 \subsection{Caractérisation de la continuité par les sous-bases}
 \begin{lemme} \label{lem: Caractérisation de la continuité par les sous-bases}
-	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques. Soit $\mathcal S'$ une sous-bases de $\T'$. Alors une application $f : X \to X'$ est continue par rapport à $\T$ et $\T'$ si et seulement si $f^{-1}(S') \in \T$ pour tout $S' \in \mathcal S'$.
+	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques. Soit $\mathcal S'$ une sous-base de $\T'$. Alors une application $f : X \to X'$ est continue par rapport à $\T$ et $\T'$ si et seulement si $f^{-1}(S') \in \T$ pour tout $S' \in \mathcal S'$.
 \end{lemme}
 
 \prf{
@@ -385,13 +385,13 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 		
 		\item[$"\impliedby :"$] Soit $U' \in \T'$, on se rappelle que $\T' = \T_{\mathcal B_{\mathcal S'}}$ et que
 		\[
-		\mathcal B_{\mathcal S'} = \Bigg\{\bigcap_{i=1}^n S_i' \in \mathcal S' \mid S_i' \in \mathcal S'\Bigg\}
+		\mathcal B_{\mathcal S'} = \Bigg\{\bigcap_{i=1}^n S_i' \mid S_i' \in \mathcal S'\Bigg\}
 		\]
 		et 
 		\[
-		\T_{\mathcal B_{\mathcal S'}} = \Bigg\{ \bigcup_{i \in I} B_i' \mid B_i \in \mathcal B_{\mathcal S'}\Bigg\}
+		\T_{\mathcal B_{\mathcal S'}} = \Bigg\{ \bigcup_{i \in I} B_i' \mid B_i' \in \mathcal B_{\mathcal S'}\Bigg\}
 		\]
-		Comme $U' \in \T' = \T_{\mathcal B_{\mathcal S}}$ il existe une famille $\{B_i\} \subset \mathcal B$ telle que
+		Comme $U' \in \T' = \T_{\mathcal B_{\mathcal S'}}$ il existe une famille $\{B_i\} \subset \mathcal B_{\mathcal S'}$ telle que
 		\[
 		U' = \bigcup_{i \in I} B_i
 		\]
@@ -408,7 +408,7 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 }
 
 \begin{lemme}
-	Soient $(X, d)$ et $(X', d')$ des espaces métriques. Une application $f : (X, d) \to (X', d')$ est continue dans le sens de la métrique si et seulement si l'application $f : (X, \T_d) \to (X, \T_{d'})$ est continue dans le sens topologique.
+	Soient $(X, d)$ et $(X', d')$ des espaces métriques. Une application $f : (X, d) \to (X', d')$ est continue dans le sens de la métrique si et seulement si l'application $f : (X, \T_d) \to (X', \T_{d'})$ est continue dans le sens topologique.
 \end{lemme}
 
 \subsection{Caractérisation de la continuité par les fermés}
@@ -417,16 +417,16 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 	\begin{enumerate}
 		\item $f : (X, \T) \to (X', \T')$ est continue,
 		\item $f(\overline A) \subset \overline{f(A)}$ pour tout $A \subset X$,
-		\item Pour tout fermé $C' \subset X'$ par rapport à $\T'$, sa préimage $f^{-1} (C')$ est fermé par rapport à $\T$.
+		\item Pour tout fermé $C' \subset X'$ par rapport à $\T'$, sa préimage $f^{-1} (C')$ est fermée par rapport à $\T$.
 	\end{enumerate}
 \end{theoreme}
 \prf{On va raisonner cycliquement, 
 	\begin{enumerate}
-		\item[$1. \implies 2.$ : ] Supposons que $f$ soient continue, soit $y \in f(\overline A)$. Alors il existe $x \in \overline A$ tel que $y = f(x)$. Par caractérisation de l'adhérence, pour tout $U \in \T$ tel que $x \in U$, on a
+		\item[$1. \implies 2.$ : ] Supposons que $f$ soit continue, soit $y \in f(\overline A)$. Alors il existe $x \in \overline A$ tel que $y = f(x)$. Par caractérisation de l'adhérence, pour tout $U \in \T$ tel que $x \in U$, on a
 		\begin{equation} \label{eq: adhérence}
 		U \cap A \neq \emptyset
 		\end{equation}
-		Or par continuité de $f$, si $U' \in \T'$, alors $f^{-1}(U') \in \T$. De plus comme $f(x) = y$, on sait que $x \in f^{-1} (u')$ pour un certain $U' \in \T$. Mais par \eqref{eq: adhérence}, on a $A \cap f^{-1}(U') \neq \emptyset$, et donc en appliquant $f$ on a
+		Or par continuité de $f$, si $U' \in \T'$, alors $f^{-1}(U') \in \T$. De plus comme $f(x) = y$, on sait que $x \in f^{-1} (U')$ pour un certain $U' \in \T'$. Mais par \eqref{eq: adhérence}, on a $A \cap f^{-1}(U') \neq \emptyset$, et donc en appliquant $f$ on a
 		\[
 		\emptyset \neq f(A \cap f^{-1}(U')) = f(A) \cap f(f^{-1}(U')) \subset f(A) \cap U'
 		\]
@@ -438,18 +438,18 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 		\]
 		Donc $f^{-1}(A') \subset \overline{f^{-1}(A')}$, donc $f^{-1}(A')$ est fermé par rapport à $\T$.
 		
-		\item[$3. \implies 1.$ : ] Soit $U'$ un ouvert. On pose $C' =  X' \backslash U'$, il donc fermé par hypothèse par rapport à $\T'$. De plus on sait que $f^{-1}(C')$ est fermé par rapport à $\T$, et donc
+		\item[$3. \implies 1.$ : ] Soit $U'$ un ouvert. On pose $C' =  X' \backslash U'$, il est donc fermé par hypothèse par rapport à $\T'$. De plus on sait que $f^{-1}(C')$ est fermé par rapport à $\T$, et donc
 		\[
 		f^{-1}(C') = f^{-1}(X' \backslash U') = X \backslash f^{-1}(U') \implies f^{-1}(U') =  X \backslash f^{-1}(C')
 		\]
-		dont $f^{-1}(U') \in \T$ puisque $f^{-1}(C')$ est fermé.
+		donc $f^{-1}(U') \in \T$ puisque $f^{-1}(C')$ est fermé.
 	\end{enumerate}
 	Ainsi les 3 affirmations sont bien équivalentes.
 }
 \subsection{Homéomorphisme}
 
 \begin{definition}[Homéomorphisme]
-	Soient $(X, \T)$ et $(X', \T')$ deux espaces topologiques. Une applications continue $h : (X, \T) \to (X', \T')$ est un \textbf{homéomorphisme} si elle admet une réciproque continue $k : (X', \T') \to (X, \T)$. 
+	Soient $(X, \T)$ et $(X', \T')$ deux espaces topologiques. Une application continue $h : (X, \T) \to (X', \T')$ est un \textbf{homéomorphisme} si elle admet une réciproque continue $k : (X', \T') \to (X, \T)$. 
 	
 	Ainsi on dira que
 \end{definition}
@@ -462,12 +462,12 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 	\]
 \end{definition}
 \begin{lemme}
-	Soit $f(X, \T) \to (X', \T')$ une application continue entre espaces topologiques. Alors pour des sous-ensembles $Y \subset X$ et $Z \subset X'$ tel que $\Ima f \subset Z$, on a
+	Soit $f : (X, \T) \to (X', \T')$ une application continue entre espaces topologiques. Alors pour des sous-ensembles $Y \subset X$ et $Z \subset X'$ tels que $\Ima f \subset Z$, on a
 	\begin{enumerate}
 		\item La restriction $f_{\mid_Y} : (Y, \T_Y) \to (X', \T')$
 		\item La co-restriction $f_{\mid^Z} : (X, \T) \to (Z, \T_{Z}')$
 	\end{enumerate}
-	sont tout deux continues.
+	sont toutes deux continues.
 \end{lemme}
 \begin{figure}[H]
 	\centering
@@ -495,21 +495,21 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 \end{figure}
 \prf{
 	\begin{enumerate}
-		\item On sait que $f_{\mid_Y} = f \circ \imath$, mais puisque $f$ et $\imath$ sont tout deux continues, leur composée l'est aussi. En effet,
+		\item On sait que $f_{\mid_Y} = f \circ \imath$, mais puisque $f$ et $\imath$ sont toutes deux continues, leur composée l'est aussi. En effet,
 		\[
 		\forall U \in \T, \quad \imath^{-1}(U) = U \cap Y \in \T_Y
 		\]
-		dont $\imath$ est bien continue.
+		donc $\imath$ est bien continue.
 		\item On sait que $\mathcal T_Z' = \{U' \cap Z \mid U' \in \T'\}$. Comme $f$ est continue, on a toujours $f^{-1} (U') \in \T$. Mais comme $\Ima f \subset Z$, on a $f^{-1}(U'\cap Z) = f^{-1}(U')$. Ainsi
 		\[
 		f_{\mid^Z}^{-1} (U'\cap Z) = f^{-1} (U'\cap Z) = f^{-1}(U') \in \T
 		\]
-		ce qui montre bien que le co-restriction $f_{\mid^Z}$ est continue.		
+		ce qui montre bien que la co-restriction $f_{\mid^Z}$ est continue.		
 	\end{enumerate}	
 }
 
 \begin{theoreme}[Théorème de recollement]
-	Soient $(X, \T)$ et $(X', \T)$ des espaces topologiques et $f : X \to X'$ une application. S'il existe une famille d'ouvert $\{U_i \mid i \in I\} \subset \T$ qui recouvre $X$ et que chaque restriction
+	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques et $f : X \to X'$ une application. S'il existe une famille d'ouverts $\{U_i \mid i \in I\} \subset \T$ qui recouvre $X$ et que chaque restriction
 	\[
 	f_{\mid_{U_i}} : (U_i, \T_{U_i}) \to (X', \T')
 	\]
@@ -527,7 +527,7 @@ ce qui montre bien que $f$ est continue.
 }
 
 \begin{proposition}[Théorème de recollement avec des fermés]
-	Soient $(X, \T)$ et $(X', \T)$ des espaces topologiques et $f : X \to X'$ une application. S'il existe une famille de fermé $\{C_1, \ldots, C_n\}$ qui recouvre $X$ et que chaque restriction
+	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques et $f : X \to X'$ une application. S'il existe une famille de fermés $\{C_1, \ldots, C_n\}$ qui recouvre $X$ et que chaque restriction
 	\[
 	f_{\mid_{C_i}} : (C_i, \T_{C_i}) \to (X', \T')
 	\]
@@ -547,7 +547,7 @@ ce qui montre bien que $f$ est continue.
 \begin{definition}
 	Soit $(X, \T)$ un espace topologique et $Y \subset X$, alors on dit que $(Y, \T_Y)$ est \textbf{compact} si et seulement si
 	\[
-	\forall \mathcal U \subset \T, ~ Y \subset \bigcup_{U \in \mathcal U}, ~\exists U_1, \ldots, U_n \in \mathcal U, \quad Y \subset \bigcup_{i=1}^n U_i
+	\forall \mathcal U \subset \T, ~ Y \subset \bigcup_{U \in \mathcal U} U, ~\exists U_1, \ldots, U_n \in \mathcal U, \quad Y \subset \bigcup_{i=1}^n U_i
 	\]
 \end{definition}
 
@@ -563,15 +563,15 @@ ce qui montre bien que $f$ est continue.
 \begin{enumerate}
 	\item Soit $(X, \T)$ un espace topologique compact, et soit $Y \subset X$ un fermé. Puisque $Y$ est fermé, alors $Y^c \in \T$, par ailleurs
 	\[
-	X = Y \backslash Y^c = \bigcup_{U \in \mathcal U} U \cup Y^c
+	X = Y \cup Y^c = \bigcup_{U \in \mathcal U} U \cup Y^c
 	\]
-	dont $\mathcal U \cup Y^c$ est un recouvrement d'ouvert de $X$, ainsi par compacité de $(X, \T)$, il existe $U_1, \ldots, U_n \in \mathcal U$ tel que
+	donc $\mathcal U \cup Y^c$ est un recouvrement d'ouverts de $X$, ainsi par compacité de $(X, \T)$, il existe $U_1, \ldots, U_n \in \mathcal U$ tels que
 	\[
 	X = \bigcup_{i=1}^n U_i \cup Y^c
 	\]
 	Puisque $Y \subset X$ et $Y \cap Y^c = \emptyset$, on sait alors que $Y \subset \bigcup_{i=1}^n U_i$, d'où la compacité de $(Y, \T_Y)$.
 	
-	\item Soit $f :  (X, \T) \to (X', \T')$ une application continue où $(X, \T)$ un compact. Ainsi soit $\mathcal U' \subset \T'$ tel que 
+	\item Soit $f :  (X, \T) \to (X', \T')$ une application continue où $(X, \T)$ est compact. Ainsi soit $\mathcal U' \subset \T'$ tel que 
 	\[
 	\Ima f \subset \bigcup_{U' \in \mathcal U'} U'
 	\]
@@ -579,7 +579,7 @@ ce qui montre bien que $f$ est continue.
 	\[
 	X = \bigcup_{U \in \mathcal U} U
 	\]
-	et donc par compacité de $(X, \T)$, il existe $U_1 = f^{-1} (U_1'), \ldots, U_n = f^{U_n'}$ tel que $X = \bigcup_{i=1}^n U_i$ donc comme $f(f^{-1}(U_i')) \subset U_i'$ on obtient bien que
+	et donc par compacité de $(X, \T)$, il existe $U_1 = f^{-1} (U_1'), \ldots, U_n = f^{-1}(U_n')$ tels que $X = \bigcup_{i=1}^n U_i$ donc comme $f(f^{-1}(U_i')) \subset U_i'$ on obtient bien que
 	\[
 	\Ima f = \bigcup_{i=1}^n f(U_i) \subset \bigcup_{i=1}^n U_i'
 	\]
@@ -595,7 +595,7 @@ ce qui montre bien que $f$ est continue.
 \end{definition}
 
 \begin{theoreme} \label{thm: Caractérisation de la compacité par les PIF}
-	Soit $(X, \T)$ un espace topologique, alors $(X, \T)$ est compact si et seulement si, si $\mathcal C \subset \mathcal P(X)$ vérifie la PIF et $C$ fermée par rapport à $\T$ pour tout $C \in \mathcal C$, alors
+	Soit $(X, \T)$ un espace topologique, alors $(X, \T)$ est compact si et seulement si, si $\mathcal C \subset \mathcal P(X)$ vérifie la PIF et $C$ fermé par rapport à $\T$ pour tout $C \in \mathcal C$, alors
 	\[
 	\bigcap_{C \in \mathcal C} C \neq \emptyset
 	\]
@@ -606,7 +606,7 @@ ce qui montre bien que $f$ est continue.
 		\[
 		\bigcap_{C \in \mathcal C} C = \emptyset \implies X = \left(\bigcap_{C \in \mathcal C} C\right)^c = \bigcup_{C \in \mathcal C} C^c
 		\]
-		donc $\{ C^c \mid C \in \mathcal C\}$ est un recouvrement ouvert de $(X, \T)$. Et donc par compacité de $(X, \T)$, il existe $C_1, \ldots, C_n \in \mathcal C$ tel que
+		donc $\{ C^c \mid C \in \mathcal C\}$ est un recouvrement ouvert de $(X, \T)$. Et donc par compacité de $(X, \T)$, il existe $C_1, \ldots, C_n \in \mathcal C$ tels que
 		\[
 		X = \bigcup_{i=1}^n C_i^c
 		\]
@@ -624,7 +624,7 @@ ce qui montre bien que $f$ est continue.
 		\[
 		\bigcap_{C \in \mathcal C} C = \bigcap_{U \in \mathcal U} U^c = \left(\bigcup_{U \in \mathcal U} U \right)^c = \emptyset
 		\]
-		Par conséquent, la collection $\mathcal C$ doit vérifier la PIF, donc il existes $U_1, \ldots, U_n$ tel que $\bigcap_{i=1}^n U_i^c = \emptyset$. D'où
+		Par conséquent, la collection $\mathcal C$ doit vérifier la PIF, donc il existe $U_1, \ldots, U_n$ tels que $\bigcap_{i=1}^n U_i^c = \emptyset$. D'où
 		\[
 		X = \emptyset^c = \left(\bigcap_{i=1}^n U_i^c\right)^c = \bigcup_{i=1}^n U_i
 		\]
@@ -639,14 +639,14 @@ ce qui montre bien que $f$ est continue.
 	Soit $X_1$ et $X_2$ des ensembles. Alors on définit les \textbf{projections} comme
 	\[
 	\begin{array}{cccc}
-		\pr_1 : & X_1 \times X_2 & \to X_1 \\
+		\pr_1 : & X_1 \times X_2 & \to & X_1 \\
 		        & (x_1, x_2) & \mapsto & x_1 
 	\end{array}
 	\quad 
 	\et 
 	\quad 
 	\begin{array}{cccc}
-		\pr_2 : & X_1 \times X_2 & \to X_2 \\
+		\pr_2 : & X_1 \times X_2 & \to & X_2 \\
 		& (x_1, x_2) & \mapsto & x_2 
 	\end{array}
 	\]
@@ -691,7 +691,7 @@ ce qui montre bien que $f$ est continue.
 \end{proposition}
 
 
-\subsection{Produit finis d'espaces topologiques}
+\subsection{Produits finis d'espaces topologiques}
 
 \begin{definition}
 	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. La \textbf{topologie produit} sur $X_1 \times X_2$ est la plus petite topologie $\T$ telle que les projections
@@ -704,7 +704,7 @@ ce qui montre bien que $f$ est continue.
 
 \lecture{9 novembre}
 \begin{lemme} \label{lem: Sous base du l'espace produit}
-	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. Alors $\T_1 * \T_2$ est la topologie engendré par la sous-base
+	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. Alors $\T_1 * \T_2$ est la topologie engendrée par la sous-base
 	\[
 	\mathcal S_* = \{ U_1 \times X_2 \mid U_1 \in \T_1\} \cup \{X_1 \times U_2 \mid U_2 \in \T_2\}
 	\]
@@ -732,15 +732,15 @@ ce qui montre bien que $f$ est continue.
 }
 
 \begin{proposition}
-	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. Alors une base de $\T_1 * \T_*$ est donné par
+	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. Alors une base de $\T_1 * \T_2$ est donnée par
 	\[
 	\mathcal B_* = \{U_1 \times U_2 \mid U_1 \in \T_1, \, U_2 \in \T_2\}
 	\]
 \end{proposition}
 
-\prf{Comme on connait une sous-base $\mathcal S_*$ de la topologie produit $\T_1*\T_2$, alors pour obtenir une base il suffit de prendre toutes intersections de tous ces éléments. Ainsi soit
+\prf{Comme on connaît une sous-base $\mathcal S_*$ de la topologie produit $\T_1*\T_2$, alors pour obtenir une base il suffit de prendre toutes les intersections de tous ces éléments. Ainsi soit
 	\[
-	U_1 \times X_2, U_2 \times X_2, \ldots U_k \times X_2 \et X_1 \times V_1, X_1 \times V_2, \ldots , X_1 \times V_l
+	U_1 \times X_2, U_2 \times X_2, \ldots, U_k \times X_2 \et X_1 \times V_1, X_1 \times V_2, \ldots , X_1 \times V_l
 	\]
 	où $U_i \in \T_1$ et $V_j \in \T_2$. Comme
 	\begin{align*}
@@ -756,7 +756,7 @@ ce qui montre bien que $f$ est continue.
 	\[
 	(U \times X_2) \cap (X_1 \times V) = U \times V
 	\]
-	Ainsi tout produit $U \times V$ appartient à la base $\mathcal B_*$ engendrée par la sous-base $\mathcal S_*$. Et donc le corollaire suit.
+	Ainsi tout produit $U \times V$ appartient à la base $\mathcal B_*$ engendrée par la sous-base $\mathcal S_*$. Et donc la proposition suit.
 }
 
 \begin{corollaire} \label{cor: Base d'un espace produit engendré par les bases respectives}
@@ -782,10 +782,10 @@ ce qui montre bien que $f$ est continue.
 	\begin{enumerate}
 		\item Les projections
 		\[
-		\pr_i : (X_1 \times X_2, \T) \to (X_i, \T)
+		\pr_i : (X_1 \times X_2, \T) \to (X_i, \T_i)
 		\]
 		sont continues $\forall i =1,2$ ; et
-		\item Pour tout espace topologique $(Y, \T')$ et pour tout $h : Y \to X_1 \times X_2$ est continue si et seulement si les applications
+		\item Pour tout espace topologique $(Y, \T')$ et pour tout $h : Y \to X_1 \times X_2$, $h$ est continue si et seulement si les applications
 		\[
 		\pr_i \circ h : (Y, \T') \to (X_i, \T_i)
 		\]
@@ -814,11 +814,11 @@ Supposons que la topologie $\T$ sur $X_1 \times X_2$ est $\T = \T_1 * \T_2$ et m
 				\[
 				\pr_i \circ h : (Y, \T') \to (X_i, \T_i)
 				\]
-				soit continues. On considère la sous-base $\mathcal S_*$ de $\T_1 * \T_2$ du \autoref{lem: Sous base du l'espace produit}. Or on sait que
+				soient continues. On considère la sous-base $\mathcal S_*$ de $\T_1 * \T_2$ du \autoref{lem: Sous base du l'espace produit}. Or on sait que
 				\[
-				\pr^{-1}(U_1) = U_1 \times X_2 \et \pr_2^{-1}(U_2) = X_1 \times U_1
+				\pr_1^{-1}(U_1) = U_1 \times X_2 \et \pr_2^{-1}(U_2) = X_1 \times U_2
 				\]
-				Ainsi pour $U_1 \subset X_1$
+				Ainsi pour $U_1 \in \T_1$
 				\[
 				h^{-1}(U_1 \times X_2) = h^{-1}(\pr_1^{-1}(U_1)) = (\pr_1 \circ h)^{-1} (U_1) \in \T'
 				\]
@@ -860,7 +860,7 @@ Supposons que la topologie $\T$ sur $X_1 \times X_2$ est $\T = \T_1 * \T_2$ et m
 	\]
 	telle que $\ev_i \circ \varphi = \pr_i$ pour tout $i \in \entiers$.
 \end{lemme}
-En d'autre terme on a le diagramme commutatif suivant ; 
+En d'autres termes, on a le diagramme commutatif suivant : 
 \begin{figure}[H]
 	\centering
 	\begin{tikzcd}
@@ -872,7 +872,7 @@ En d'autre terme on a le diagramme commutatif suivant ;
 	\end{tikzcd}
 \end{figure}
 
-\prf{Comme on veut que $\ev_i \circ \varphi = \pr_i$, on doit définit l'application $\varphi$ telle que pour tout $(x_1, \ldots, x_n) \in X_1 \times \ldots \times X_n$ on ait
+\prf{Comme on veut que $\ev_i \circ \varphi = \pr_i$, on doit définir l'application $\varphi$ telle que pour tout $(x_1, \ldots, x_n) \in X_1 \times \ldots \times X_n$ on ait
 	\[
 	\ev_i \circ \varphi (x_1, \ldots, x_n) = \pr_i(x_1, \ldots, x_n) = x_i
 	\]
@@ -884,20 +884,20 @@ En d'autre terme on a le diagramme commutatif suivant ;
 	\] 
 	Pour voir que c'est une bijection, on observe que l'application
 	\[
-	\begin{array}{cccc} \psi :& \Pi(X_1, \ldots, X_n) & \to & X_1 \times \ldots X_n \\ & f & \mapsto & (f(1), \ldots, f(n)) \end{array}
+	\begin{array}{cccc} \psi :& \Pi(X_1, \ldots, X_n) & \to & X_1 \times \ldots \times X_n \\ & f & \mapsto & (f(1), \ldots, f(n)) \end{array}
 	\]
 	est un inverse de $\varphi$.
 }
 
 \begin{definition}
-	Soit $\mathcal X = \{X_i \mid i \in I\}$ une collection d'ensemble. Alors le \textbf{produit cartésien} de la collection $\mathcal X$ est
+	Soit $\mathcal X = \{X_i \mid i \in I\}$ une collection d'ensembles. Alors le \textbf{produit cartésien} de la collection $\mathcal X$ est
 	\[
 	\prod_{i \in I} X_i = \Big\{f : I \to \bigcup_{i \in I}X_i ~\big | ~f(i) \in X_i \Big\}
 	\]
 	Et les \textbf{projections} sont
 	\[
 	\begin{array}{cccc}
-		\pr_i : & \prod_{j=1} X_j & \to & X_i \\
+		\pr_i : & \prod_{j \in I} X_j & \to & X_i \\
 				&	f & \mapsto & f(i)
 	\end{array}
 	\]
@@ -907,7 +907,7 @@ En d'autre terme on a le diagramme commutatif suivant ;
 \begin{remarque}
 	On a des propriétés familières aux produits	cartésiens finis,
 	\begin{enumerate}
-		\item Soit des sous-ensembles $A_i \subset X_i$ pour tout $i \in I$, alors on peut voir le produit cartésien $\prod_{i \in I} A_i$ comme un sous-ensemble de $\prod_{i \in I} X_i$, c'est-à-dire
+		\item Soient des sous-ensembles $A_i \subset X_i$ pour tout $i \in I$, alors on peut voir le produit cartésien $\prod_{i \in I} A_i$ comme un sous-ensemble de $\prod_{i \in I} X_i$, c'est-à-dire
 		\[
 		\prod_{i \in I} A_i = \Big\{ f : I \to \bigcup_{i \in I} A_i  \bmid  f(i) \in A_i \Big\} \subset \prod_{i \in I} X_i
 		\]
@@ -915,7 +915,7 @@ En d'autre terme on a le diagramme commutatif suivant ;
 		\item Pour tout $A_i \subset X_i$ on a
 		\[
 		\pr^{-1}_i (A_i) = \prod_{j \in I} A_j \where A_j = \begin{cases}
-			A_i & j = i \\ X_i & j \neq i
+			A_i & j = i \\ X_j & j \neq i
 		\end{cases}
 		\]
 		\item Pour tout $\{A_i, B_i \subset X_i \mid i \in I\}$, on a 
@@ -926,7 +926,7 @@ En d'autre terme on a le diagramme commutatif suivant ;
 \end{remarque}
 
 \begin{theoreme} \label{thm: Propriétés universelle des produits cartésiens}
-	Soient $\mathcal X = \{X_i \mid i \in I\}$ une collection d'ensemble et $Y$ un ensemble. Alors pour tout
+	Soient $\mathcal X = \{X_i \mid i \in I\}$ une collection d'ensembles et $Y$ un ensemble. Alors pour tout
 	\[
 	\{g_i : Y \to X_i \mid i \in I\}
 	\]
@@ -949,7 +949,7 @@ En d'autre terme on a le diagramme commutatif suivant ;
 	\caption*{Diagramme commutatif du \autoref{thm: Propriétés universelle des produits cartésiens}.}
 \end{figure}
 
-\prf{Comme on peut avoir $\pr_j \circ g = g_j$ pour tuot $j \in I$, on doit avoir
+\prf{Comme on veut avoir $\pr_j \circ g = g_j$ pour tout $j \in I$, on doit avoir
 	\[
 	g_j(y) = \pr_j (g(y)) = (g(y))(j)
 	\]
@@ -963,18 +963,18 @@ En d'autre terme on a le diagramme commutatif suivant ;
 	Cette application est clairement définie. De plus, il s'agit de la seule application qui vérifie $\pr_j \circ g = g_j$ pour tout $j \in I$.
 }
 
-\subsection{Produis quelconques d'espaces topologiques}
+\subsection{Produits quelconques d'espaces topologiques}
 
 \begin{definition}
-	Soit $\{ (X_i, \T_i) \mid i \in I\}$ une collection d'espaces topologiques. La \textbf{topologie produit} sur $\prod_{i \in I} X_i$ est le plus petite topologie $\T$ telle que les projections
+	Soit $\{ (X_i, \T_i) \mid i \in I\}$ une collection d'espaces topologiques. La \textbf{topologie produit} sur $\prod_{i \in I} X_i$ est la plus petite topologie $\T$ telle que les projections
 	\[
-	\pr_j : \left( \prod_{i \in I} X_i, \T \right) \to (X_i, \T_i)
+	\pr_j : \left( \prod_{i \in I} X_i, \T \right) \to (X_j, \T_j)
 	\]
 	soient continues, pour tout $j \in I$. On la note $\underset{i \in I}* \T_i$.
 \end{definition}
 
 \begin{lemme} \label{lem: Sous-base de l'espace produit infini}
-	Pour tout collection d'espaces topologiques $\{ (X_i, \T_i) \mid i \in I\}$, la topologie produit associé $\underset{i \in I}* \T_i$ est celle dont une sous-base est
+	Pour toute collection d'espaces topologiques $\{ (X_i, \T_i) \mid i \in I\}$, la topologie produit associée $\underset{i \in I}* \T_i$ est celle dont une sous-base est
 	\[
 	\mathcal S_* =  \{ \pr_i^{-1} (U_i) \mid U_i \in \T_i \et i \in I\}
 	\]
@@ -983,13 +983,13 @@ En d'autre terme on a le diagramme commutatif suivant ;
 \prf{La preuve est très semblable au cas du produit fini du \autoref{lem: Sous base du l'espace produit}.}
 
 \begin{proposition}
-	Pour toute collection d'espace topologiques $\{(X_i, \T_i) \mid i \in I\}$, la topologie produit associée $\underset{i \in I}* \T_i$ est celle dont une base est
+	Pour toute collection d'espaces topologiques $\{(X_i, \T_i) \mid i \in I\}$, la topologie produit associée $\underset{i \in I}* \T_i$ est celle dont une base est
 	\[
 	\mathcal B_* = \Big\{ \prod_{i \in I} V_i \bmid V_i \in \T_i \et \# \{ i \mid V_i \neq X_i\} < \infty \Big\}
 	\]
 \end{proposition}
 
-\prf{Par le \autoref{lem: Base engendré par une sous-base de topologie} ainsi que le \autoref{lem: Sous-base de l'espace produit infini} alors il suffit de calculer toutes les intersections \textbf{finies} des éléments de 
+\prf{Par le \autoref{lem: Base engendré par une sous-base de topologie} ainsi que le \autoref{lem: Sous-base de l'espace produit infini}, il suffit de calculer toutes les intersections \textbf{finies} des éléments de 
 	\[
 	\mathcal S_* =  \{ \pr_i^{-1} (U_i) \mid U_i \in \T_i \et i \in I\}
 	\]
@@ -1000,7 +1000,7 @@ En d'autre terme on a le diagramme commutatif suivant ;
 	et donc si tous les $j_k$ sont différents, alors
 	\[
 	V_i = \begin{cases}
-		U_{j_i} & \text{si } i = j_i \text{ pour un } 1 \le i \le k,\\
+		U_{j_l} & \text{si } i = j_l \text{ pour un } 1 \le l \le k,\\
 		X_i & \text{sinon.}
 	\end{cases}
 	\]
@@ -1014,19 +1014,19 @@ En d'autre terme on a le diagramme commutatif suivant ;
 \begin{corollaire}
 	Si $\mathcal B_i$ est une base de topologie de $\T_i$ pour tout $i \in I$, alors
 	\[
-	\mathcal B_* = \Big\{ \prod_{i \in I} \mid B_i \in \mathcal B_i \cup \{X_i\} \et \# \{i \mid B_i \neq X_i \} < \infty  \Big\}
+	\mathcal B_* = \Big\{ \prod_{i \in I} B_i \mid B_i \in \mathcal B_i \cup \{X_i\} \et \# \{i \mid B_i \neq X_i \} < \infty  \Big\}
 	\]
 \end{corollaire}
 
-\prf{La preuve est sembles au cas du produit fini du \autoref{cor: Base d'un espace produit engendré par les bases respectives}.}
+\prf{La preuve est semblable au cas du produit fini du \autoref{cor: Base d'un espace produit engendré par les bases respectives}.}
 
 
 \begin{theoreme}
-	Soit $\{(X_i, \T_i) \mid i \in I\}$ une collection d'espaces topologiques. Soit $\T'$ une topologie sur $\prod_{i \in I} X_i$. Alors $\T' = \underset{i \in I} * \T$ si et seulement si
+	Soit $\{(X_i, \T_i) \mid i \in I\}$ une collection d'espaces topologiques. Soit $\T'$ une topologie sur $\prod_{i \in I} X_i$. Alors $\T' = \underset{i \in I} * \T_i$ si et seulement si
 	\begin{enumerate}
 		\item Les projections
 		\[
-		\pr_j : \left( \prod_{i \in I}X_i, \T'\right) \to (X_i, \T_i)
+		\pr_j : \left( \prod_{i \in I}X_i, \T'\right) \to (X_j, \T_j)
 		\]
 		sont continues pour tout $j \in I$, et 
 		\item Pour tout
@@ -1062,16 +1062,16 @@ En d'autre terme on a le diagramme commutatif suivant ;
 	\caption*{Illustration volée dans le polycopié du cours}
 \end{figure}
 
-\prf{Pour tout $x' \in X'$, puisque $(x_0, x') \in W$, il existe un élément de la base de $\T * \T'$ qui contient $(x_0, x')$ et qui est contenu dans $W$. Autrement dit, il existe $U_{x'} \in \T$ et $V_{x'} \in \T'$ tel que $(x_0, x') \in U_{x'} \times V_{x'} \subset W$.
+\prf{Pour tout $x' \in X'$, puisque $(x_0, x') \in W$, il existe un élément de la base de $\T * \T'$ qui contient $(x_0, x')$ et qui est contenu dans $W$. Autrement dit, il existe $U_{x'} \in \T$ et $V_{x'} \in \T'$ tels que $(x_0, x') \in U_{x'} \times V_{x'} \subset W$.
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.3\textwidth]{"images/lemme du tube 2.png"}
 \end{figure}
 
-Mais comme la collection $\{V_{x'} \mid x' \in X'\}$ est un recouvrement d'ouvert de $(X', \T')$ qui est compact par hypothèse, alors il sait qu'il existe $x_1', \ldots, x_n'$ tel que
+Mais comme la collection $\{V_{x'} \mid x' \in X'\}$ est un recouvrement d'ouverts de $(X', \T')$ qui est compact par hypothèse, on sait qu'il existe $x_1', \ldots, x_n'$ tels que
 \[
-X' = \bigcup_{i=1}^n x_i'
+X' = \bigcup_{i=1}^n V_{x_i'}
 \]
 Posons $U = \bigcap_{i=1}^n U_{x'_i} \in \mathcal{T}$. Alors comme $x_0 \in U_{x'}$
 pour tout $x' \in X'$, on sait que $x_0 \in U$. Pour montrer que $U \times X' \subset W$,
@@ -1086,7 +1086,7 @@ $(y,y') \in U_{x'_j} \times V_{x'_j} \subset W$.
 
 
 \begin{proposition}
-	Tout produit fini d'espace topologiques compacts est compact.
+	Tout produit fini d'espaces topologiques compacts est compact.
 \end{proposition}
 
 \prf{
@@ -1101,13 +1101,13 @@ Par le \autoref{lem: Lemme du tube}, il existe $U_x \in \T$ tel que
 \[
 \{x\} \times X' \subset U_x \times X' \subset \widetilde W_x.
 \]
-Mais comme $(X, \T)$ est compact et qu'on a $\bigcup_{x \in X} U_x = X$, on sait qu'il existe $U_{x_1}, \ldots U_{x_m}$ tels que
+Mais comme $(X, \T)$ est compact et qu'on a $\bigcup_{x \in X} U_x = X$, on sait qu'il existe $U_{x_1}, \ldots, U_{x_m}$ tels que
 \[
-X = \bigcup_{j=1}^m U_{i_j}
+X = \bigcup_{j=1}^m U_{x_j}
 \]
 Et donc
 \[
-X \times X' = \left( \bigcup_{j=1}^m U_{i_j}\right) \times X' = \bigcup_{i=1}^m U_{i_j} \times X' \subset \bigcup_{j=1}^m 	\widetilde W_{x_j} = \bigcup_{j=1}^m \bigcup_{k=1}^{N_{x_j}} W_{i_{x_j}, k}
+X \times X' = \left( \bigcup_{j=1}^m U_{x_j}\right) \times X' = \bigcup_{j=1}^m U_{x_j} \times X' \subset \bigcup_{j=1}^m 	\widetilde W_{x_j} = \bigcup_{j=1}^m \bigcup_{k=1}^{N_{x_j}} W_{i_{x_j, k}}
 \]
 et ainsi $X \times X'$ admet bien un recouvrement fini.
 }
@@ -1116,7 +1116,7 @@ et ainsi $X \times X'$ admet bien un recouvrement fini.
 \subsection{Preuve dans le cas infini}
 
 \begin{lemme}[Lemme de Zorn] \label{lem: Lemme de Zorn}
-	Soit $(A, <)$ un ensemble muni d'un ordre partiel strict. Si tout sous-ensemble totalement ordonné de $A$ admet une borne supérieure dans $A$, alors $A$ admet un élément maximal, c'est-à-dire qu'il existe $M \in A$ tel qu'il existe un $M \in A$ 
+	Soit $(A, <)$ un ensemble muni d'un ordre partiel strict. Si tout sous-ensemble totalement ordonné de $A$ admet une borne supérieure dans $A$, alors $A$ admet un élément maximal, c'est-à-dire qu'il existe $M \in A$ tel que
 	\[
 	M \not < a
 	\]
@@ -1138,9 +1138,9 @@ et ainsi $X \times X'$ admet bien un recouvrement fini.
 	\] 
 	Ainsi si $\mathbb B \subset \mathbb A$ est un sous-ensemble, alors il admet une borne supérieure. En effet si on pose
 	\[
-	\mathcal C = \bigcup_{\mathcal B \subset \mathbb B} \mathcal B
+	\mathcal C = \bigcup_{\mathcal B \in \mathbb B} \mathcal B
 	\]
-	alors $\mathcal C$ contient $\mathcal A$ par construction. De plus il est facile de voir que $C$ vérifie la $\PIF$. Par conséquent, $\mathcal C \in \mathbb A$ et pour tout $\mathcal B \in \mathbb B$, on a $\mathcal B \subset \mathcal C$, il s'agit donc d'une borné supérieur de $\mathbb B$. Et donc par le \autoref{lem: Lemme de Zorn} sur l'ensemble partiellement ordonné $(\mathbb A, \subsetneq)$, on sait que $\mathbb A$ admet un élément maximal, c'est-à-dire qu'il existe $\mathcal D$ contenant $\mathcal A$ maximal par rapport à la $\PIF$.	
+	alors $\mathcal C$ contient $\mathcal A$ par construction. De plus il est facile de voir que $\mathcal C$ vérifie la $\PIF$. Par conséquent, $\mathcal C \in \mathbb A$ et pour tout $\mathcal B \in \mathbb B$, on a $\mathcal B \subset \mathcal C$, il s'agit donc d'une borne supérieure de $\mathbb B$. Et donc par le \autoref{lem: Lemme de Zorn} sur l'ensemble partiellement ordonné $(\mathbb A, \subsetneq)$, on sait que $\mathbb A$ admet un élément maximal, c'est-à-dire qu'il existe $\mathcal D$ contenant $\mathcal A$ maximal par rapport à la $\PIF$.	
 }
 
 \begin{lemme} \label{lem: caractérisation de la maximalité par rapport à la PIF}
@@ -1148,7 +1148,7 @@ et ainsi $X \times X'$ admet bien un recouvrement fini.
 	\begin{enumerate}
 		\item Si $D_1, \ldots, D_n \in \mathcal D$, alors $\bigcap_{i=1}^n D_i \in \mathcal D$,
 		
-		\item Si $A \in \mathcal P(X)$ et $A \cap D$ pour tout $D \in \mathcal D$, alors $A \in \mathcal D$.
+		\item Si $A \in \mathcal P(X)$ et $A \cap D \neq \emptyset$ pour tout $D \in \mathcal D$, alors $A \in \mathcal D$.
 	\end{enumerate}
 \end{lemme}
 
@@ -1158,7 +1158,7 @@ et ainsi $X \times X'$ admet bien un recouvrement fini.
 		\[
 		\mathcal D \cup \Bigg\{  \bigcap_{i=1}^n D_i \Bigg\}
 		\]
-		satisfait aussi la $\PIF$, car toute intersection finie d'éléments de cet ensemble reste non vide puisque qu'elle soit une intersection d'éléments de $\mathcal D$, soit l'intersection d'un ensemble de $\mathcal D$ avec $\bigcap_{i=1}^n D_i$, ce qui est non-vide, parce que $\mathcal D$ satisfait la $\PIF$. Et comme $D$ est maximal alors on a nécessairement
+		satisfait aussi la $\PIF$, car toute intersection finie d'éléments de cet ensemble reste non vide puisqu'il s'agit soit d'une intersection d'éléments de $\mathcal D$, soit de l'intersection d'un ensemble de $\mathcal D$ avec $\bigcap_{i=1}^n D_i$, ce qui est non vide, parce que $\mathcal D$ satisfait la $\PIF$. Et comme $\mathcal D$ est maximal alors on a nécessairement
 		\[
 		\bigcap_{i=1}^n D_i \in \mathcal D
 		\]
@@ -1166,7 +1166,7 @@ et ainsi $X \times X'$ admet bien un recouvrement fini.
 		\[
 		\mathcal D \cup \{A\}
 		\]
-		satisfait aussi la $\PIF$, car $\mathcal D$ vérifie la $\PIF$ et $A \cap D$ pour tout $D \in \mathcal D$. Et comme $D$ est maximal, alors on a 
+		satisfait aussi la $\PIF$, car $\mathcal D$ vérifie la $\PIF$ et $A \cap D \neq \emptyset$ pour tout $D \in \mathcal D$. Et comme $\mathcal D$ est maximal, alors on a 
 		\[
 		\mathcal D \cup \{A\} = \mathcal D
 		\]
@@ -1187,11 +1187,11 @@ Supposons donc que $\mathcal A \subset \mathcal P(X)$ satisfait la $\PIF$. Alors
 \[
 \mathcal D_i = \{\pr_i(D) \mid D \in \mathcal D\} \subset \mathcal P(X_i)
 \]
-alors chacun des $\mathcal D_i$ vérifient la $\PIF$, et comme $X_i$ est compact, alors l'intersection
+alors chacun des $\mathcal D_i$ vérifie la $\PIF$, et comme $X_i$ est compact, alors l'intersection
 \[
 \bigcap_{D \in \mathcal D} \overline{\pr_i(D)} \neq \emptyset
 \]
-Soient $x_i \in \bigcap_{D \in \mathcal D} \overline{\pr_i(D)}$, on pose $\bm x = (x_i)_{i \in I} \in X$. 
+Soit $x_i \in \bigcap_{D \in \mathcal D} \overline{\pr_i(D)}$, on pose $\bm x = (x_i)_{i \in I} \in X$. 
 
 Soit $B \in \underset{i \in I}* \T_i$ un élément de la base qui contient $\bm x$, on peut écrire
 \[

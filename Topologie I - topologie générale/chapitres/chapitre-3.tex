@@ -6,7 +6,7 @@
 \begin{definition}
 	Un espace topologique $(X, \T)$ est de \textbf{Hausdorff} si pour tout $x, x' \in X$ avec $x \neq x'$, il existe $U, U' \in \T$ tels que
 	\[
-	x \in U \et x \in U' \qquad \text{avec} \quad U \cap U = \emptyset
+	x \in U \et x' \in U' \qquad \text{avec} \quad U \cap U' = \emptyset
 	\]
 \end{definition}
 
@@ -16,7 +16,7 @@
 	\[
 	\# Y < \infty
 	\]
-	alors alors $Y$ est fermé par rapport à $\T$.
+	alors $Y$ est fermé par rapport à $\T$.
 \end{lemme}
 
 \prf{Il suffit de montrer que pour tout $y \in Y$, le singleton $\{y\}$ est fermé. Comme $(X, \T)$ est un espace de Hausdorff, on sait que pour tout $x \in X \backslash \{y\}$, il existe $U_x$ et $U_y$ tels que
@@ -31,7 +31,7 @@
 }
 
 \begin{corollaire}
-	Si $(X, \T)$ est un espace de Hausdorff et $\# < \infty$. Alors
+	Si $(X, \T)$ est un espace de Hausdorff et $\# X < \infty$, alors
 	\[
 	\T = \Tdis
 	\]
@@ -39,7 +39,7 @@
 
 
 \begin{definition}
-	Soit $(X, \T)$ est un espace topologique. Une suite d'éléments $(x_n)_{n \in \N}$ d'élément de $X$ \textbf{converge} vers $x \in X$ 
+	Soit $(X, \T)$ un espace topologique. Une suite $(x_n)_{n \in \N}$ d'éléments de $X$ \textbf{converge} vers $x \in X$ si
 	\[
 	\forall U  \in \T, x \in U, \,  \exists N_U \in \N, \, \forall n \geqslant N_U, \quad x_n \in U
 	\]
@@ -49,7 +49,7 @@
 	Soit $(X, \T)$ un espace de Hausdorff. Si une suite $(x_n)_{n \in \N}$ converge, alors la limite est unique.
 \end{proposition}
 
-\prf{Soit $(x_n)_{n \in \N}$ une suite dans $X$ convergente. Par l'absurde, soit $x,y \in X$ deux limites distinctes de cette suite, par définition de la convergence, pour tout $U, V \in \T$ tel que $x \in U$ et $y \in V$, il existerait $M, N \in \N$ tels que
+\prf{Soit $(x_n)_{n \in \N}$ une suite dans $X$ convergente. Par l'absurde, soient $x,y \in X$ deux limites distinctes de cette suite, par définition de la convergence, pour tous $U, V \in \T$ tels que $x \in U$ et $y \in V$, il existerait $M, N \in \N$ tels que
 	\[
 	x_m \in U \et x_n \in V
 	\]
@@ -60,10 +60,10 @@
 	Ce qui contredit le fait que $(X, \T)$ est un espace de Hausdorff.
 }
 \begin{proposition}
-	Soit $(X, \T)$ est un espace de Hausdorff, si $A \subset X$ est compact, alors il est fermé.
+	Soit $(X, \T)$ un espace de Hausdorff, si $A \subset X$ est compact, alors il est fermé.
 \end{proposition}
 
-\prf{On doit montrer que $A^c\in \T$, ainsi soit $x \in X^c$, puisque $(X, \T)$ est un espace de Hausdorff, alors pour tout $a \in A$, il existe $U_a, V_a \in \T$ tel que
+\prf{On doit montrer que $A^c\in \T$, ainsi soit $x \in A^c$, puisque $(X, \T)$ est un espace de Hausdorff, alors pour tout $a \in A$, il existe $U_a, V_a \in \T$ tels que
 	\[
 	a \in U_a, x \in V_a, \quad U_a \cap V_a = \emptyset
 	\]
@@ -82,7 +82,7 @@
 }
 
 \begin{proposition}
-	Soit $f : (X, \T) \to (X, \T')$ une application continue et bijective. Si $(X, \T)$ est compact et $(X', \T')$ est de Hausdorff, alors $f$ est un homéomorphisme.
+	Soit $f : (X, \T) \to (X', \T')$ une application continue et bijective. Si $(X, \T)$ est compact et $(X', \T')$ est de Hausdorff, alors $f$ est un homéomorphisme.
 \end{proposition}
 
 \prf{Soit 
@@ -143,7 +143,7 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 		\[
 		V \subset \overline V \subset X \backslash W \subset U
 		\]
-		\item[$"\impliedby :"$] Soient $x \in X$ et $A \subset X \backslash \{x\}$ un fermé par rapport à $\T$. Puisque $X \backslash \{x\}$, on sait que $x \in X \backslash A$. Par ailleurs, $X \backslash A \in \T$, et donc par hypothèse il existe $V \in \T$ tel que $x \in V$ et $\overline V \subset X \backslash A$, donc
+		\item[$"\impliedby :"$] Soient $x \in X$ et $A \subset X \backslash \{x\}$ un fermé par rapport à $\T$. Puisque $A \subset X \backslash \{x\}$, on sait que $x \in X \backslash A$. Par ailleurs, $X \backslash A \in \T$, et donc par hypothèse il existe $V \in \T$ tel que $x \in V$ et $\overline V \subset X \backslash A$, donc
 		\[
 		A \subset X \backslash \overline V \et X \backslash \overline V \in \T
 		\]
@@ -155,7 +155,7 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 	On a les affirmations suivantes :
 	\begin{enumerate}
 		\item Tout sous-espace d'un espace topologique régulier est régulier ;
-		\item Tout produit d'espace topologique réguliers est régulier.
+		\item Tout produit d'espaces topologiques réguliers est régulier.
 	\end{enumerate}
 \end{proposition}
 
@@ -167,7 +167,7 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 	\]
 	Par régularité de $(X, \T)$, on sait qu'il existe $U,V \in \T$ tels que
 	\[
-	y \in U \et B \subset V \qquad \text{avec} U \cap V = \emptyset
+	y \in U \et B \subset V \qquad \text{avec} \quad U \cap V = \emptyset
 	\]
 	Par conséquent, on a aussi
 	\[
@@ -182,7 +182,7 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 	\[
 	\bm x \in \prod_{i \in I} X_i \et U \in \underset{i \in I}* \T_i
 	\]
-	tel que $\bm x \in U$. Alors il existe un élément de base $B = \prod_{i \in I} U_i$ tel que
+	tels que $\bm x \in U$. Alors il existe un élément de base $B = \prod_{i \in I} U_i$ tel que
 	\[
 	\bm x \in \prod_{i \in I} U_i \subset U
 	\]
@@ -196,7 +196,7 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 	\]
 	Alors
 	\[
-	\bm x \in \prod_{i \in I} \subset \overline{\prod_{i \in I} V_i} \subset \prod_{i \in I} \overline V_i \subset \prod_{i \in I} U_i
+	\bm x \in \prod_{i \in I} V_i \subset \overline{\prod_{i \in I} V_i} \subset \prod_{i \in I} \overline V_i \subset \prod_{i \in I} U_i
 	\]
 	où 
 	\[
@@ -221,48 +221,48 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 \begin{theoreme}
 	Soit $(X, \T)$ un espace topologique tel que tout singleton est fermé. Alors
 	\[
-	(X, \T) \text{ est régulier} \iff \forall C \subset X, \forall C \subset U \in \T, \exists V \in \T, \quad A \subset V \subset \overline V \subset U
+	(X, \T) \text{ est normal} \iff \forall C \subset X, \forall C \subset U \in \T, \exists V \in \T, \quad C \subset V \subset \overline V \subset U
 	\]
 \end{theoreme}
 
-\prf{La preuve est très semblable au cas de la caractérisation de la régularité \autoref{thm: Caractérisastion de la régularité} en remplaçant $\{x\}$ par $A$.
+\prf{La preuve est très semblable au cas de la caractérisation de la régularité \autoref{thm: Caractérisastion de la régularité} en remplaçant $\{x\}$ par $C$.
 }
 
 \begin{remarque}
-	La \autoref{prop: sous-espace et produit d'espace régulier} n'admet pas de résultat équivalent dans le cas des espaces normaux;
+	La \autoref{prop: sous-espace et produit d'espace régulier} n'admet pas de résultat équivalent dans le cas des espaces normaux :
 	\begin{enumerate}
 		\item Il existe des espaces normaux dont les sous-espaces ne sont pas forcément normaux,
-		\item Il existe des espace normaux $(X, \T)$ et $(X', \T')$ tels que $(X \times X', \T * \T')$ n'est pas normal.
+		\item Il existe des espaces normaux $(X, \T)$ et $(X', \T')$ tels que $(X \times X', \T * \T')$ n'est pas normal.
 	\end{enumerate}
 \end{remarque}
 
 \begin{proposition}
-	La propriété \emph{être normal} est une propriété topologie.
+	La propriété \emph{être normal} est une propriété topologique.
 \end{proposition}
 
 \prf{Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques et 
 	\[
 	h : (X, \T) \to (X', \T')
 	\]
-	un homéomorphisme. On suppose que $(X, \T)$ est normal. Soient $A', B' \subset X'$ des fermée par rapport à $\T'$ tels que $A' \cap B' = \emptyset$. On considère 
+	un homéomorphisme. On suppose que $(X, \T)$ est normal. Soient $A', B' \subset X'$ des fermés par rapport à $\T'$ tels que $A' \cap B' = \emptyset$. On considère 
 	\[
 	h^{-1}(A') \et h^{-1}(B')
 	\]
-	qui sont fermé par continuité de $h$. Ainsi par normalité de $(X, \T)$ il existe $U, V \in \T$ tels que
+	qui sont fermés par continuité de $h$. Ainsi par normalité de $(X, \T)$ il existe $U, V \in \T$ tels que
 	\[
 	h^{-1}(A') \subset U \et h^{-1}(B') \subset V \qquad \text{avec} \quad U \cap V = \emptyset
 	\]
-	Puisque $h$ est un homéomorphisme, on sait que $h(U), h(V) \in \T'$ et que $h(u) \cap h(V) = \emptyset$, et donc on a
+	Puisque $h$ est un homéomorphisme, on sait que $h(U), h(V) \in \T'$ et que $h(U) \cap h(V) = \emptyset$, et donc on a
 	\[
 	A' = h(h^{-1}(A')) \subset h(U) \et B' = h(h^{-1}(B')) \subset h(V)
 	\]
 	par surjectivité de $h$.
 }
 
-\begin{proposition}
-	Un espace topologique $(X, \T)$ est normal si l'une des conditions suivantes est satisfaites ;
+\begin{proposition} \label{prop: classification partielle des topologie normale}
+	Un espace topologique $(X, \T)$ est normal si l'une des conditions suivantes est satisfaite :
 	\begin{enumerate}
-		\item $(X, \T)$ est Hausdorff et compact,
+		\item $(X, \T)$ est de Hausdorff et compact,
 		\item $(X, \T)$ est régulier et admet une base dénombrable,
 		\item $(X, \T)$ est métrisable.		
 	\end{enumerate}
@@ -270,7 +270,7 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 
 \prf{Soient $A, C \subset X$ des fermés par rapport à $\T$ tels que $A \cap C = \emptyset$.
 	\begin{enumerate}
-		\item On sait, par la \autoref{prop: espace de Hausdorff et compact est régulier}, qu'un espace de Hausdorff compact et de Hausdorff est régulier. Par conséquent, pour tout $a \in A$, il existe $U_a, V_a\in \T$ tels que
+		\item On sait, par la \autoref{prop: espace de Hausdorff et compact est régulier}, qu'un espace compact et de Hausdorff est régulier. Par conséquent, pour tout $a \in A$, il existe $U_a, V_a\in \T$ tels que
 		\[
 		a \in U_a \et C \subset V_a \qquad \text{avec} \quad U_a \cap V_a = \emptyset
 		\]
@@ -280,27 +280,27 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 		\]
 		Il nous reste juste à poser $V = \bigcap_{i=1}^n V_{a_i}$.
 		
-		\item Pour tout $a \in A$, puisque $a \in X \backslash C$ et $C$ est fermé, alors il existe $U \in \T$ tel que $a \in U = X\C$. Comme $(X, \T)$ est régulier, il existe $B_a \in \mathcal B$, où $\B$ est une base dénombrable de $\T$, tel que
+		\item Pour tout $a \in A$, puisque $a \in X \backslash C$ et $C$ est fermé, alors il existe $U \in \T$ tel que $a \in U = X \backslash C$. Comme $(X, \T)$ est régulier, il existe $B_a \in \mathcal B$, où $\B$ est une base dénombrable de $\T$, tel que
 		\[
-		a \in B_a \subset\overline B \subset U.
+		a \in B_a \subset\overline B_a \subset U.
 		\]
 		De même, pour tout $c \in C$, il existe $B_c \in \B$ tel que
 		\[
 		c \in B_c \subset \overline B_c \subset X \backslash A
 		\]
-		Par conséquent, on a $A = \bigcup_{a \in a} B_a$ et $C = \bigcup_{c \in C} B_c$. Or la base $\mathcal B$ est dénombrable, donc il existe $\{a_i \mid i \in \N\} \subset A$ et $\{c_i \mid i \in \N\} \subset C$ tels que
+		Par conséquent, on a $A = \bigcup_{a \in A} B_a$ et $C = \bigcup_{c \in C} B_c$. Or la base $\mathcal B$ est dénombrable, donc il existe $\{a_i \mid i \in \N\} \subset A$ et $\{c_i \mid i \in \N\} \subset C$ tels que
 		\[
-		a \subset_{i \in \N} B_{a_i} \et C \subset \bigcup_{i \in \N} B_{c_i}
+		A \subset \bigcup_{i \in \N} B_{a_i} \et C \subset \bigcup_{i \in \N} B_{c_i}
 		\]
 		On pose
 		\[
 		U_n = B_{a_n} \backslash \bigcup_{i=1}^n \overline B_{c_i} \in \T \et V_n = B_{c_n} \backslash \bigcup_{i=1}^n \overline B_{a_i} \in \T
 		\]
-		On observe alors que $a_n \in U_n$ et $c_n \in V_n$ et que $U_n \cap A = B_{c_n} \cap A$ puisque $\overline B_{c_i} \subset X \backslash A$. De même, $V_n \cap V = B_{c_n} \cap C$. On pose finalement
+		On observe alors que $a_n \in U_n$ et $c_n \in V_n$ et que $U_n \cap A = B_{a_n} \cap A$ puisque $\overline B_{c_i} \subset X \backslash A$. De même, $V_n \cap C = B_{c_n} \cap C$. On pose finalement
 		\[
 		U = \bigcup_{n \in \N} U_n \et V = \bigcup_{n \in \N} V_n
 		\]
-		ce qui nous donne bien $U \cap V = \emptyset$ et, $A \subset U$ et $C \subset V$.
+		ce qui nous donne bien $U \cap V = \emptyset$, $A \subset U$ et $C \subset V$.
 		
 		\item Soit $d$ une métrique sur $X$ telle que $(X, \T) \simeq (X, \T_d)$. Puisque $a \in X \backslash C$ et $C$ est fermé, il existe $\varepsilon_a > 0$ tel que
 		\[
@@ -308,7 +308,7 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 		\]
 		De même, pour tout $c \in C$, il existe $\varepsilon_c > 0$ tel que
 		\[
-		B_d(a, \varepsilon_c) \cap A = \emptyset
+		B_d(c, \varepsilon_c) \cap A = \emptyset
 		\]
 		Donc $d(a,c) \geqslant \max(\varepsilon_a, \varepsilon_c)$. On pose
 		\[
@@ -318,12 +318,12 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 	\end{enumerate}
 }
 
-\subsection{Le lemme d'Urysohn est ses conséquences}
+\subsection{Le lemme d'Urysohn et ses conséquences}
 
-\begin{lemme}
-	Soit $(X, \T)$ est un espace topologique normal, et soient $A$ et $B$ des fermés disjoints, alors il existe une famille dénombrable d'ouverts $\{U_n \mid n \in \N\} \subset \T$ telle que
+\begin{lemme} \label{lem: existence famille dénombrables d'ouverts}
+	Soit $(X, \T)$ un espace topologique normal, et soient $A$ et $B$ des fermés disjoints, alors il existe une famille dénombrable d'ouverts $\{U_n \mid n \in \N\} \subset \T$ telle que
 	\[
-	A \subset U_n \subset X \backslash \et q_i < q_j \implies \overline U_i \subset U_j
+	A \subset U_n \subset X \backslash B \et q_i < q_j \implies \overline U_i \subset U_j
 	\]
 \end{lemme}
 
@@ -344,11 +344,146 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 	\end{enumerate} 
 }
 
-\begin{lemme}
+\begin{lemme} \label{lem: existence fonction continue}
 	On définit l'application $f : X \to [0,1]$ par
 	\[
 	f(x) = \begin{cases}
 		1 & x \in B \\ \inf \{q_i \mid x \in U_i\} &  x \in X \backslash B	
 	\end{cases}
 	\]
+	Alors $f(x) = 0$ pour tout $x \in A$ et 
+	\[
+	f : (X, \T) \to \big( [0,1],  (\T_{\mathrm{st}})_{[0,1]}\big)
+	\]
+	est continue.
 \end{lemme}
+
+\prf{Si $x \in A$, alors $f(x) = 0$ car
+	\[
+	\inf \{ q_i \mid x \in U_i\} = 0
+	\]
+	Il faut montrer la continuité en $x_0 \in X$. Pour cela, il y a trois cas à distinguer
+	\[
+	f(x_0) = 0, \quad f(x_0) = 1, \quad 0 < f(x_0) < 1
+	\]
+	Concernant le troisième cas, on observe d'abord que
+	\[
+	x \in \overline U_i \implies f(x) \leqslant q_i \et x \in X \backslash U_i \implies f(x) \geqslant q_i
+	\]
+	Soient $s,t$ tels que
+	\[
+	0 < s < f(x_0) < t < 1
+	\]
+	Par la densité des rationnels, il existe $q_i$ et $q_j$ tels que
+	\[
+	s < q_i < f(x_0) < q_j < t
+	\]
+	ce qui implique que
+	\[
+	x_0 \in U_j \backslash \overline U_i \in \T \et f(U_j \backslash \overline U_i) \subset [q_i, q_j] \subset ]s,t[
+	\]
+	ce qui montre bien la continuité de $f$ en $x_0$. Les autres cas s'obtiennent de manière similaire.
+}
+
+\begin{proposition} \label{prop: Lemme d'Urysohn}
+	Si $(X, \T)$ est un espace topologique normal, alors pour tous $A, B \subset X$ fermés disjoints et pour tout $a < b \in \R$, il existe une application continue
+	\[
+	f : (X, \T) \to \big( [a,b],  (\T_{\mathrm{st}})_{[a,b]}\big)
+	\]
+	telle que
+	\[
+	f(x) = \begin{cases} a & \si  x \in A \\ b & \si x \in B \end{cases}
+	\]
+\end{proposition}
+
+\prf{On considère le difféomorphisme $\varphi : [0,1] \to [a,b]$ donné par
+	\[
+	\varphi(t) = bt + (1-t)a
+	\]
+	de sorte que $\varphi([0,1]) = [a,b]$. Alors par le \autoref{lem: existence famille dénombrables d'ouverts} il existe des familles dénombrables d'ouverts $\{U_n \mid n \in \N\} \subset \T$ telle que
+	\[
+	A \subset U_n \subset B^c, \quad q_i < q_j \implies \overline U_i \subset U_j 
+	\]
+	Et donc par le \autoref{lem: existence fonction continue} il existe une fonction continue $f_A : X \to [0,1]$
+	\[
+	f_A(x) = \begin{cases}
+		1 & \si x \in B \\ 0 &  \si x \in A 
+	\end{cases}
+	\]
+	et donc en posant $f = \varphi \circ f_A$, on obtient bien une fonction continue $f : (X, \T) \to \big( [a,b],  (\T_{\mathrm{st}})_{[a,b]}\big)$ telle que
+	\[
+	f(x) = \begin{cases}
+		a & \si x \in A \\
+		b & \si x \in B
+	\end{cases}
+	\]
+}
+
+\begin{theoreme}[Théorème de métrisation d'Urysohn] \label{thm: Théorème de métrisation d'Urysohn}
+	Tout espace régulier qui admet une base dénombrables est métrisable.
+\end{theoreme}
+
+	\prf{Comme $(X, \T)$ est régulier et admet un base dénombrables $\mathcal B$, on sait par la \autoref{prop: classification partielle des topologie normale}, que $(X, \T)$ est normal. Soient $B_k, B_l \in \B = \{ B_n \mid n \in \N\}$. Alors si $\overline B_k \subset B_l$, par le \autoref{prop: Lemme d'Urysohn} il existerait une application continue
+	\[
+	f_{k,l} : (X, \T) \to \big( [0,1],  (\T_{\mathrm{st}})_{[0,1]}\big)
+	\]
+	telle que$f(\overline B_k) = \{1\}$ et $f(X \backslash B_l) = \{0\}$ car les deux ensembles sont fermés et disjoints. Soient $x \in X$ et $U \in \T$ un ouvert tel que $x \in U$. Alors il existe $B_l \in \mathcal B$ tel que $x \in B_l \subset U$. Par la caractérisation de la régularité, il existe alors $B_k \in \mathcal B$ tel que
+	\[
+	x \in B_k \subset \overline B_k \subset B_l
+	\]
+	Donc il existe bien une fonction continue $f_{k,l}$ telle que
+	\[
+	f_{k,l} = 1	\et f_{k,l}(X \backslash B_l) = 0
+	\]
+	On définit alors
+	\[
+	\begin{array}{cccc}
+		f : & X & \to & \R^I \\
+			& x & \to & (f_{k,l}(x))_{(k,l) \in \T}
+	\end{array}
+	\]
+	où $I = \{(k,l) \in \N \times \N \mid \overline B_k \subset B_l\}$. Alors
+	\begin{itemize}
+		\item $f$ est continue, car chaque composante est continue,
+		\item $f$ est injective, car si $x \neq x' \in X$, alors il existe $B_l, B_{l'} \in\mathcal B$ tels que
+		\[
+		x \in B_l \et x' \in B_{l'} \avec B_l \cap B_{l'} = \emptyset
+		\]
+		parce que $(X, \T)$ est normal. On considère $x \in B_k \subset \overline B_k \subset B_l$. Alors
+		\[
+		f_{k,l}(x) = 1 \et f_{k,l}(x') = 0
+		\]
+		car $x' \in B_{l'} \subset X \backslash B_l$. Ainsi $f(x) \neq f'(x)$.
+		
+		\item $f$ est ouverte lorsqu'elle est co-restreinte à $\Ima f$, car pour tout $x \in U \in \T$, il existe $(k,l) \in \N \times N$ tel que $f_{k,l}(x) > 0$ ce qui implique que
+		\[
+		f(x) \in \pr^{-1}_{k,l}(]0,2[) \cap f(x) \subset f(U)
+		\]
+	\end{itemize}
+}
+
+\begin{theoreme}[Théorème d'extension de Tietze] \label{thm: Théorème d'extension de Tietze}
+	Si $(X, \T)$ est normal, alors pour tout $A \subset X$ fermé et pour tout $a < b \in \R$ et pour tout application
+	\[
+	f : (A, \T_A) \to \big( [a,b],  (\T_{\mathrm{st}})_{[a,b]}\big)
+	\]
+	continue, il existe une application continue,
+	\[
+	\hat f : (X, \T) \to \big( [a,b],  (\T_{\mathrm{st}})_{[a,b]}\big)
+	\]
+	telle que $\hat f_{\mid_A} = f$.
+\end{theoreme}
+En d'autre termes, on a le diagramme commutatif suivant : 
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzcd}
+		{(A, \mathcal T_A)} && {\big([a,b], \mathcal (T_{\mathrm{st}})_{[a,b]} \big)} \\
+		{(X, \mathcal T)}
+		\arrow["{\forall f}", from=1-1, to=1-3]
+		\arrow["\imath"', hook, from=1-1, to=2-1]
+		\arrow["{\exists \hat f}"', color={rgb,255:red,214;green,92;blue,92}, from=2-1, to=1-3]
+	\end{tikzcd}
+\end{figure}
+
+

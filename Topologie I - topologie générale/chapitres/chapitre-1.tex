@@ -15,7 +15,7 @@
 	\begin{enumerate}
 		\item $\forall u,v,w \in \Rn$, $d_{euc}(u,w) \leqslant d_{euc}(u,v) + d_{euc}(v,w)$
 		
-		\item $d_{eud}(u,v) = 0 \iff v = u$
+		\item $d_{euc}(u,v) = 0 \iff v = u$
 		
 		\item $\forall u,v \in \Rn, \quad d_{euc}(u,v) = d_{euc}(v,u)$
 	\end{enumerate}
@@ -32,11 +32,11 @@
 	dont la \textbf{norme euclidienne} induite est
 	\[
 	\begin{array}{cccc}
-		\norme{\cdot}_{euc} : & \Rn & \longrightarrow & \Rn \\
+		\norme{\cdot}_{euc} : & \Rn & \longrightarrow & \R \\
 								& v & \longmapsto & \langle v,v \rangle^\frac12 = \left(\sum_{i=1}^n v_i^2 \right)^\frac12
 	\end{array}
 	\]
-	On remarque alors que $d_{euv}(u,v) = \norme{u -v}$.
+	On remarque alors que $d_{euc}(u,v) = \norme{u -v}$.
 \end{definition}
 
 \subsection{Continuité}
@@ -58,7 +58,7 @@
 \begin{theoreme}[Caractérisation de la continuité] \label{thm: Caractérisation de la continuité}
 	Soit $f : \Rn \to \Rm$ une application, alors $f$ est continue si et seulement si,
 	\[
-	\forall w \in \Rn, ~\forall r > 0, ~\forall v \in f^{-1}(B_{euc}(w,r)), ~\exists s > 0, \quad B_{euc}(v, s) \subset f^{-1}(B_{euc}(w,r))
+	\forall w \in \Rm, ~\forall r > 0, ~\forall v \in f^{-1}(B_{euc}(w,r)), ~\exists s > 0, \quad B_{euc}(v, s) \subset f^{-1}(B_{euc}(w,r))
 	\]
 	Autrement dit, $f$ est continue si et seulement si toute pré-image d'un ouvert par $f$ est un ouvert.
 \end{theoreme}
@@ -96,9 +96,9 @@
 		\item $\forall x,x' \in X, \quad d(x,x') = d(x', x)$
 		\item $\forall x,x',x'' \in X, \quad d(x,x'') \leqslant d(x,x') + d(x',x'')$
 	\end{enumerate}
-	Ainsi on définit un \textbf{espace métrique} comme le couple $(X,d)$. De plus si $X$ est fini, on parlera d'espace métrique \textbf{fini}. Et fininalement s'il existe $M \in \R$ tel que 
+	Ainsi on définit un \textbf{espace métrique} comme le couple $(X,d)$. De plus si $X$ est fini, on parlera d'espace métrique \textbf{fini}. Et finalement s'il existe $M \in \R$ tel que 
 	\[
-	\forall x, x' \in \R, \quad d(x,x') \leqslant M
+	\forall x, x' \in X, \quad d(x,x') \leqslant M
 	\]
 	alors on dira que $(X,d)$ est un espace métrique \textbf{borné}.
 \end{definition}
@@ -111,7 +111,7 @@
 \end{lemme}
 \prf{On a simplement,
 \[
-\forall x, x' \in X, \quad 0 = d(x,x) \leqslant d(x,x') + d(x,x') = 2d(x,x') \implies d(x,x') \geqslant 0
+\forall x, x' \in X, \quad 0 = d(x,x) \leqslant d(x,x') + d(x',x) = 2d(x,x') \implies d(x,x') \geqslant 0
 \]
 }
 
@@ -127,7 +127,7 @@
 \end{exemple}
 
 \begin{exemple}[Métrique de chemin]
-	Soit $G= (E,V)$ un graphe simple, alors on peut définir la \textbf{métrique de chemin} sur $V$ déterminée $G$ pour tout $v,w \in V$ par
+	Soit $G= (E,V)$ un graphe simple, alors on peut définir la \textbf{métrique de chemin} sur $V$ déterminée par $G$ pour tout $v,w \in V$ par
 	\[
 	d_G(v,w) = \min \{ n \mid \text{il existe un chemin $(v_0, \ldots, v_n)$ de $v$ à $w$}\}
 	\]
@@ -149,7 +149,7 @@ l'ensemble des mots de longueur $n$ dans l'alphabet $A$. Alors la \emph{métriqu
 			& (a,b) & \longmapsto & \# \{ i \mid a_i \neq b_i \}
 \end{array}
 \]
-On vérifie facilement que c'est bien une métrique, de plus on remarque que $(W_n(A), d_h)$ est un espace métrique borné.
+On vérifie facilement que c'est bien une métrique, de plus on remarque que $(W_n(A), d_H)$ est un espace métrique borné.
 \end{exemple}
 
 \begin{exemple}[Métrique uniforme]
@@ -183,17 +183,17 @@ On se demande comment construire un espace métrique à partir d'autres espaces 
 \begin{exemple}
 	En reprenant l'\autoref{ex: Métrique de Hamming} alors si on pose
 	\[
-	\mathrm{Inj}_n(A) = \{ (a_1, \ldots a_n) \in W_n(A) \mid a_i \neq a_j \forall i\neq j\} \subset W_n(A)
+	\mathrm{Inj}_n(A) = \{ (a_1, \ldots, a_n) \in W_n(A) \mid a_i \neq a_j \forall i\neq j\} \subset W_n(A)
 	\]
-	l'ensemble des mots injectifs, alors $(\mathrm{Inj}_n(A), d_h)$ est un sous-espace métrique.
+	l'ensemble des mots injectifs, alors $(\mathrm{Inj}_n(A), d_H)$ est un sous-espace métrique.
 \end{exemple}
 
 \subsection{Métrique produit}
-Si on souhaire définir une métrique sur $X_1 \times \ldots \times X_n$, au lieu d'avoir
+Si on souhaite définir une métrique sur $X_1 \times \ldots \times X_n$, au lieu d'avoir
 \[
 d_\pi : (X_1 \times \ldots \times X_n) \times (X_1 \times \ldots \times X_n) \longrightarrow \R
 \]
-comme une application partant de deux grands produit, on peut le considérer comme $n$ produit de $X_i$ avec lui-même.
+comme une application partant de deux grands produits, on peut le considérer comme $n$ produits de $X_i$ avec lui-même.
 \begin{figure}[H]
 	\centering
 	\begin{tikzcd}
@@ -209,10 +209,10 @@ comme une application partant de deux grands produit, on peut le considérer com
 \end{figure}
 Et donc on a naturellement la définition suivante pour définir une métrique produit induite par les $X_i$.
 \begin{definition}
-	Soient $(X_1, d_1), (X_2, d_2), \ldots (X_n, d_n)$ des espaces métriques.  Alors  la \textbf{métrique produit} induite sur $X_1 \times X_2 \times \ldots X_n$ est
+	Soient $(X_1, d_1), (X_2, d_2), \ldots, (X_n, d_n)$ des espaces métriques.  Alors  la \textbf{métrique produit} induite sur $X_1 \times X_2 \times \ldots \times X_n$ est
 	\[
 	\begin{array}{cccc}
-		d_\pi : & (X_1, \times \ldots \times X_n) \times (X_1 \times \ldots \times X_n) & \longrightarrow & \R \\
+		d_\pi : & (X_1 \times \ldots \times X_n) \times (X_1 \times \ldots \times X_n) & \longrightarrow & \R \\
 				& ((x_1, \ldots , x_n), (x_1', \ldots, x_n')) & \longmapsto & \left(\sum_{i=1}^n d_i(x_i, x_i')^2\right)^\frac12
 	\end{array} 
 	\]
@@ -221,7 +221,7 @@ Et donc on a naturellement la définition suivante pour définir une métrique p
 
 \section{Application entre espaces métriques}
 \begin{definition}[Fonction préservant les distances et isométries]
-	Soit $(X, d_X)$ et $(Y, d_Y)$ deux espaces métriques et soit $f : X \to Y$ une application. Alors on dit que $f$ \textbf{préserve les distances} si
+	Soient $(X, d_X)$ et $(Y, d_Y)$ deux espaces métriques et soit $f : X \to Y$ une application. Alors on dit que $f$ \textbf{préserve les distances} si
 	\[
 	\forall x_1, x_2 \in X, \quad d_X(x_1, x_2) = d_Y(f(x_1), f(x_2))
 	\]
@@ -237,7 +237,7 @@ Et donc on a naturellement la définition suivante pour définir une métrique p
 \end{remarque}
 
 \begin{definition}
-	Soient $X, d_X)$ et $(Y, d_Y)$ des espaces métriques et $f : X \to Y$ une application. Soit encore $K \in \R_{> 0}$. On dit que $f$ est $K$\textbf{-lipschitzienne} par rapport à $d_X$ et $d_Y$ si
+	Soient $(X, d_X)$ et $(Y, d_Y)$ des espaces métriques et $f : X \to Y$ une application. Soit encore $K \in \R_{> 0}$. On dit que $f$ est $K$\textbf{-lipschitzienne} par rapport à $d_X$ et $d_Y$ si
 	\[
 	\forall x_1, x_2 \in X, \quad d_Y(f(x_1), f(x_2)) \leqslant K d_X(x_1, x_2)
 	\]
@@ -245,7 +245,7 @@ Et donc on a naturellement la définition suivante pour définir une métrique p
 \end{definition}
 Il reste une dernière notion qui utilise la notion de la continuité. Ainsi on a
 \begin{definition}
-	Soient $X, d_X)$ et $(Y, d_Y)$ des espaces métriques et $f : X \to Y$ une application. Alors on dit que $f$ est continue par rapport $d_X$ et $d_Y$ si 
+	Soient $(X, d_X)$ et $(Y, d_Y)$ des espaces métriques et $f : X \to Y$ une application. Alors on dit que $f$ est continue par rapport à $d_X$ et $d_Y$ si 
 	\[
 	\forall \varepsilon > 0, \, \forall x \in X, \, \exists \delta >  0, \, \forall y \in X, \quad d_X(x,y) < \delta \implies d_Y(f(x), f(y)) < \varepsilon
 	\]
@@ -254,9 +254,9 @@ Il reste une dernière notion qui utilise la notion de la continuité. Ainsi on 
 \begin{remarque}
 	Il est facile de voir que 
 	\[
-	\text{$f$ préservant les distances} \implies \text{$f$ Lipschitzienne} \implies \text{$f$ continue}
+	\text{$f$ préservant les distances} \implies \text{$f$ lipschitzienne} \implies \text{$f$ continue}
 	\]
-	Mais les réciproques ne sont généralement pas vraie, et donc la notion de préservation des distances et une notion beaucoup plus contraignante sur $f$, mais c'est en contre parti la notion la plus forte. De plus pour la continuité, on a toujours la caractérisation qui est analogue à la \hyperref[thm: Caractérisation de la continuité]{caractérisation de la continuité dans $\Rn$}.
+	Mais les réciproques ne sont généralement pas vraies, et donc la notion de préservation des distances est une notion beaucoup plus contraignante sur $f$, mais c'est en contrepartie la notion la plus forte. De plus pour la continuité, on a toujours la caractérisation qui est analogue à la \hyperref[thm: Caractérisation de la continuité]{caractérisation de la continuité dans $\Rn$}.
 \end{remarque}
 
 \begin{theoreme}
