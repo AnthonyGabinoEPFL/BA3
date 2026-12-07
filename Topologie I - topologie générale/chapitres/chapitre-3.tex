@@ -103,7 +103,7 @@
 	avec $U \cap V = \emptyset$, et tout singleton est fermé.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition} \label{prop: espace de Hausdorff et compact est régulier}
 	Si $(X, \T)$ est compact et est de Hausdorff, alors il est régulier.
 \end{proposition}
 
@@ -151,7 +151,7 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 	\end{enumerate}
 }
 
-\begin{proposition}
+\begin{proposition} \label{prop: sous-espace et produit d'espace régulier}
 	On a les affirmations suivantes :
 	\begin{enumerate}
 		\item Tout sous-espace d'un espace topologique régulier est régulier ;
@@ -217,3 +217,118 @@ U \cap V = \left(\bigcup_{i=1}^n U_{a_i}\right) \cap \left(\bigcap_{i=1}^n V_{a_
 	A \subset U \et B \subset V \qquad \text{avec} \quad U \cap V = \emptyset
 	\]
 \end{definition}
+
+\begin{theoreme}
+	Soit $(X, \T)$ un espace topologique tel que tout singleton est fermé. Alors
+	\[
+	(X, \T) \text{ est régulier} \iff \forall C \subset X, \forall C \subset U \in \T, \exists V \in \T, \quad A \subset V \subset \overline V \subset U
+	\]
+\end{theoreme}
+
+\prf{La preuve est très semblable au cas de la caractérisation de la régularité \autoref{thm: Caractérisastion de la régularité} en remplaçant $\{x\}$ par $A$.
+}
+
+\begin{remarque}
+	La \autoref{prop: sous-espace et produit d'espace régulier} n'admet pas de résultat équivalent dans le cas des espaces normaux;
+	\begin{enumerate}
+		\item Il existe des espaces normaux dont les sous-espaces ne sont pas forcément normaux,
+		\item Il existe des espace normaux $(X, \T)$ et $(X', \T')$ tels que $(X \times X', \T * \T')$ n'est pas normal.
+	\end{enumerate}
+\end{remarque}
+
+\begin{proposition}
+	La propriété \emph{être normal} est une propriété topologie.
+\end{proposition}
+
+\prf{Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques et 
+	\[
+	h : (X, \T) \to (X', \T')
+	\]
+	un homéomorphisme. On suppose que $(X, \T)$ est normal. Soient $A', B' \subset X'$ des fermée par rapport à $\T'$ tels que $A' \cap B' = \emptyset$. On considère 
+	\[
+	h^{-1}(A') \et h^{-1}(B')
+	\]
+	qui sont fermé par continuité de $h$. Ainsi par normalité de $(X, \T)$ il existe $U, V \in \T$ tels que
+	\[
+	h^{-1}(A') \subset U \et h^{-1}(B') \subset V \qquad \text{avec} \quad U \cap V = \emptyset
+	\]
+	Puisque $h$ est un homéomorphisme, on sait que $h(U), h(V) \in \T'$ et que $h(u) \cap h(V) = \emptyset$, et donc on a
+	\[
+	A' = h(h^{-1}(A')) \subset h(U) \et B' = h(h^{-1}(B')) \subset h(V)
+	\]
+	par surjectivité de $h$.
+}
+
+\begin{proposition}
+	Un espace topologique $(X, \T)$ est normal si l'une des conditions suivantes est satisfaites ;
+	\begin{enumerate}
+		\item $(X, \T)$ est Hausdorff et compact,
+		\item $(X, \T)$ est régulier et admet une base dénombrable,
+		\item $(X, \T)$ est métrisable.		
+	\end{enumerate}
+\end{proposition}
+
+\prf{Soient $A, C \subset X$ des fermés par rapport à $\T$ tels que $A \cap C = \emptyset$.
+	\begin{enumerate}
+		\item On sait, par la \autoref{prop: espace de Hausdorff et compact est régulier}, qu'un espace de Hausdorff compact et de Hausdorff est régulier. Par conséquent, pour tout $a \in A$, il existe $U_a, V_a\in \T$ tels que
+		\[
+		a \in U_a \et C \subset V_a \qquad \text{avec} \quad U_a \cap V_a = \emptyset
+		\]
+		Ainsi $A \subset \bigcup_{a \in A} U_a$, mais comme $A$ est fermé et que $(X, \T)$ est compact, alors $A$ l'est aussi. Il existe donc $a_1, \ldots, a_n \in A$ tels que
+		\[
+		A \subset \bigcup_{i=1}^n U_{a_i} = U
+		\]
+		Il nous reste juste à poser $V = \bigcap_{i=1}^n V_{a_i}$.
+		
+		\item Pour tout $a \in A$, puisque $a \in X \backslash C$ et $C$ est fermé, alors il existe $U \in \T$ tel que $a \in U = X\C$. Comme $(X, \T)$ est régulier, il existe $B_a \in \mathcal B$, où $\B$ est une base dénombrable de $\T$, tel que
+		\[
+		a \in B_a \subset\overline B \subset U.
+		\]
+		De même, pour tout $c \in C$, il existe $B_c \in \B$ tel que
+		\[
+		c \in B_c \subset \overline B_c \subset X \backslash A
+		\]
+		Par conséquent, on a $A = \bigcup_{a \in a} B_a$ et $C = \bigcup_{c \in C} B_c$. Or la base $\mathcal B$ est dénombrable, donc il existe $\{a_i \mid i \in \N\} \subset A$ et $\{c_i \mid i \in \N\} \subset C$ tels que
+		\[
+		a \subset_{i \in \N} B_{a_i} \et C \subset \bigcup_{i \in \N} B_{c_i}
+		\]
+		On pose
+		\[
+		U_n = B_{a_n} \backslash \bigcup_{i=1}^n \overline B_{c_i} \in \T \et V_n = B_{c_n} \backslash \bigcup_{i=1}^n \overline B_{a_i} \in \T
+		\]
+		On observe alors que $a_n \in U_n$ et $c_n \in V_n$ et que $U_n \cap A = B_{c_n} \cap A$ puisque $\overline B_{c_i} \subset X \backslash A$. De même, $V_n \cap V = B_{c_n} \cap C$. On pose finalement
+		\[
+		U = \bigcup_{n \in \N} U_n \et V = \bigcup_{n \in \N} V_n
+		\]
+		ce qui nous donne bien $U \cap V = \emptyset$ et, $A \subset U$ et $C \subset V$.
+		
+		\item Soit $d$ une métrique sur $X$ telle que $(X, \T) \simeq (X, \T_d)$. Puisque $a \in X \backslash C$ et $C$ est fermé, il existe $\varepsilon_a > 0$ tel que
+		\[
+		B_d(a, \varepsilon_a)\cap C = \emptyset
+		\]
+		De même, pour tout $c \in C$, il existe $\varepsilon_c > 0$ tel que
+		\[
+		B_d(a, \varepsilon_c) \cap A = \emptyset
+		\]
+		Donc $d(a,c) \geqslant \max(\varepsilon_a, \varepsilon_c)$. On pose
+		\[
+		U = \bigcup_{a \in A} B_d \Big( a, \frac{\varepsilon_a}2 \Big) \et V = \bigcup_{c \in C} B_d \Big(c, \frac{\varepsilon_c}2 \Big)
+		\]
+		Alors on a $A \subset U$, $C \subset V$ avec $U \cap V = \emptyset$.
+	\end{enumerate}
+}
+
+\subsection{Le lemme d'Urysohn est ses conséquences}
+
+\begin{lemme}
+	Soit $(X, \T)$ est un espace topologique normal, et soient $A$ et $B$ des fermés disjoints, alors il existe une famille dénombrable d'ouverts $\{U_n \mid n \in \N\} \subset \T$ telle que
+	\[
+	A \subset U_n \subset X \backslash \et q_i < q_j \implies \overline U_i \subset U_j
+	\]
+\end{lemme}
+
+\prf{Pour $n = 0$, on pose $U_0 = X \backslash B$. Alors par caractérisation de la normalité, il existe un ouvert $U_1 \in \T$ tel que
+	\[
+	A \subset U_1 \subset \overline U_1 \subset U_0
+	\]
+}
