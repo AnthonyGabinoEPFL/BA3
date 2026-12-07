@@ -147,7 +147,7 @@ Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$,
 
 \section{Classification de groupes par Sylow}
 
-\begin{proposition}
+\begin{proposition} \label{prop: Classification usuelle de groupe par Sylow}
 	Si $p$ et $q$ sont des nombres premiers distincts tel que $p \nmid q -1$ et $q \nmid p-1$, alors tout groupe d'ordre $pq$ est isomorphe à
 	\[
 	\zn p \times \zn q
@@ -176,7 +176,7 @@ Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$,
 \end{lemme}
 
 
-\begin{proposition}
+\begin{proposition} \label{prop: Classification des groupes d'ordre p^2}
 	Si $p$ est un nombre premier, alors tout groupe d'ordre $p^2$ est isomorphe soit à
 	\[
 	\zn{p^2} \ou \zn p \times \zn p
@@ -205,4 +205,229 @@ Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$,
 	\]
 \end{proposition}
 
-\prf{...}
+\prf{Comme dans la preuve de la \autoref{prop: Classification usuelle de groupe par Sylow}, il existe un unique $p$-sous-groupe de Sylow $P$ et un unique $q$-sous-groupe de Sylow $Q$. Mais d'après le \autoref{thm: Troisième théorème de Sylow} et les hypothèses sur $p$ et $q$, ces groupes doivent nécessairement être normaux et l'intersection entre $P$ et $Q$ est trivial. Par conséquent,
+\[
+PQ \simeq P \times Q 
+\]
+est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: Classification usuelle de groupe par Sylow}, et la preuve est complétée par la classification des groupes d'ordre $p^2$ dans la \autoref{prop: Classification des groupes d'ordre p^2}.}
+
+\begin{theoreme} \label{thm: Classification des groupes d'ordre 12}
+	Tout groupe d'ordre $12$ est isomorphe soit à
+	\[
+	\zn 4 \times \zn 3 \ou \zn 2 \times \zn 2 \times \zn 4 \ou A_4 \ou D_{12}
+	\]
+	ou au \textbf{groupe dicyclique} qui est définit au cours de la preuve.
+\end{theoreme}
+
+\prf{Supposons que $|G| = 12$, on considère alors le nombre $n_3$ de $3$-sous-groupe de Sylow. Par le \autoref{thm: Troisième théorème de Sylow}, on sait que
+	\[
+	n_3 \mid 4 \et n_3 \equiv 1 \mod 3
+	\]
+	Ainsi $n_3 = 1$ ou $n_3 = 4$. On se place dans le cas $n_3 = 4$, on note $P_1, P_2, P_3, P_4$ les $4$ $3$-sous-groupe de Sylow. Comme ils sont d'ordre $3$, ces sous-groupes ne peuvent s'intersecter que trivialement, ce qui signifie que notre groupe contient au moins $2 \times 4 = 8$ élément d'ordre $3$. De plus, on considère l'action
+	\[
+	G \curvearrowright \big\{ P_1, P_2, P_3, P_4 \big\}, \quad g \cdot P_i = g P_i g^{-1}
+	\]
+	ce qui induit un morphisme $f : G \to S_4$. Le \autoref{thm: Troisième théorème de Sylow} implique que
+	\[
+	4 = n_3 = [G : N_G(P_i)]
+	\]
+	donc $N_G(P_i) = P_i$ pour tout $i$. Et donc le noyau de $f$ doit être contenu dans $P_i$ pour tout $i$, mais comme ils s'intersectent trivialement, on a nécessairement $\ker f = \{e\}$. Et donc, $G$ est isomorphe au sous-groupe $\Ima f$ de $S_4$. Or on sait que $G$ contient au moins $8$ élément d'ordre $3$. Mais le groupe $S_4$, les seuls éléments d'ordre $3$ sont les cycles de longueurs $3$, qui sont tous contenu dans le groupe alterné $A_4$. Par conséquent, le sous-groupe
+	\[
+	\Ima f \cap A_4
+	\]
+	a un ordre d'au moins $8$. Cependant, comme l'ordre de ce sous-groupes doit diviser $12 = |A_4|$, la seule option est que $\Im f = A_4$, ce qui implique bien que
+	\[
+	G \simeq A_4
+	\]
+	On considère désormais le cas $n_3 = 1$, il existe un unique $3$-sous-groupe de Sylow de $G$, et ce sous-groupe doit être normal par le \autoref{thm: Deuxième théorème de Sylow}. On obtient alors une suite exacte courte
+	\[
+	1 \to \zn 3 \to G \overset\pi\to L \to 1
+	\]
+	où $L$ est un groupe d'ordre $4$. Soit $P$ un $2$-sous-groupe de Sylow de $G$, comme son intersection avec $\zn 3$ se limite à l'élément neutre, alors $\pi$ induit un isomorphisme $\pi' : P \simeq L$ de groupe d'ordre $4$. La réciproque de $\pi'$ fournit précisément une section pour $\pi$, et donc 
+	\[
+	G \simeq \zn 3 \rtimes L
+	\]
+	pour une certaine action $L \curvearrowright \zn 3$ par automorphisme. Si cette action est triviale, alors les deux possibilité
+	\[
+	L \simeq \zn 4 \et L \simeq \zn 2 \times \zn 2
+	\]
+	ce qui nous les deux première options du \autoref{thm: Classification des groupes d'ordre 12}. D'autre part, il reste à classifier les actions non trivial de $L$ par automorphismes sur $\zn 3$. Or le seul automorphisme non trivial de $\zn 3$ est 
+	\[
+	\Phi(k) = 2k \mod 3
+	\]
+	alors à isomorphisme près, on a
+	\[
+	\zn 2 \times \zn 2 \curvearrowright \zn 3, \quad [(a,b)] \cdot k = \Phi^a(k) \implies G \simeq D_{12}
+	\]
+	ou 
+	\[
+	\zn 4 \curvearrowright \zn 3, \quad [a] \cdot k = \Phi^a(k) \implies G = \mathrm{Dic}_{12}
+	\]
+}
+
+\section{Groupe nilpotent}
+
+\begin{proposition}
+	Un groupe $G$ est nilpotent si et seulement s'il possède une \textbf{suite centrale}
+	\[
+	1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{k-1} \triangleleft G_k = G
+	\]
+	c'est à dire une suite dans laquelle chaque $G_{i-1}$ est un sous-groupe normal de $G$, et chaque quotient $G_i/G_{i-1}$ est contenu dans le centre de $G/G_{i-1}$.
+\end{proposition}
+
+\prf{La condition que $G_i/G_{i-1} \leqslant Z(G/G_{i-1})$ est équivalent à demander que
+	\[
+	[G_i, G] \leqslant G_{i-1}
+	\]
+	pour tout $i \in \llbracket 1, k \rrbracket$. Si $G$ est nilpotent, alors la suite dérivée
+	\[
+	\ldots \trianglelefteq G^{(2)} \trianglelefteq  G^{(1)}\trianglelefteq  G^{(0)} = G
+	\]
+	fourni une instance particulière de la suite centrale requise. Réciproquement, si nous avons une suite centrale, par récurrence on a
+	\[
+	G^{\{i\}}\leqslant G_{k-i}
+	\]
+	et donc par conséquent, on a $G^{\{k\}} = 1$, ce qui signifie bien que $G$ est nilpotent.
+}
+
+\begin{proposition}
+	Tout sous-groupe d'un groupe nilpotent est nilpotent, au même titre que tout quotient d'un groupe nilpotent est nilpotent.
+\end{proposition}
+
+\prf{La preuve est analogue à celle de la \autoref{prop: Sous-groupe et quotient de groupes résolubles}.}
+
+
+\begin{proposition} \label{prop: Suite exacte courte de groupe nilpotent}
+	Supposons que nous ayons une suite exacte courte
+	\[
+	1 \to K \to G \overset\pi\to L \to 1
+	\]
+	avec $K \leqslant Z(G)$ et $L$ nilpotent. Alors $G$ est nilpotent.
+\end{proposition}
+
+\prf{On considère la suite centrale
+	\[
+		1 = L_0 \triangleleft L_1 \triangleleft \ldots \triangleleft L_{k-1} \triangleleft L_k = L
+	\]
+	dans laquelle les quotients $L_i/L_{i-1}$ est contenu dans le centre de $L/L_{i-1}$. En suite on pose
+	\[
+	G_{i+1} = \pi^{-1} (L_i)
+	\]
+	pour tout $i \in \llbracket 1,k \rrbracket$. Ainsi
+	\[
+		1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{k} \triangleleft G_{k+1} = G
+	\]
+	est la suite centrale requise de $G$. En effet chaque $G_{i+1}$ est normal car $L_i$ l'est. Par ailleurs,
+	\[
+	[G_{i+1}, G] \leqslant G_i
+	\]
+	découle immédiatement de $[L_i, L] \leqslant L_{i-1}$. Et finalement, le fait que
+	\[
+	[G_1, G] = 1
+	\]
+	résulte du fait que $G_1 = K$ est contenu dans le centre de $G$.
+}
+
+\begin{lemme} \label{lem: Non trivialité du centre d'un p-groupe fini}
+	Si $G$ est un $p$-groupe fini, alors $Z(G)$ est non trivial.
+\end{lemme}
+
+\prf{On peut écrire
+	\[
+	|G| = |Z(G)| + \sum |\tilde g |
+	\]
+	où $\tilde g$ sont des classes de conjugaison de cardinalité $ > 1$. Cependant, comme $|G| = p^n$ et que la cardinalité de tout classe de conjugaison divise $|G|$, alors $|Z(G)$ est un multiple de $p$
+}
+
+\begin{proposition} \label{prop: tout p-goupe fini est nilpotent}
+	Pour tout nombre premier $p$, tout $p$-groupe fini est nilpotent.
+\end{proposition}
+
+\prf{On raisonne par récurrence sur l'ordre de $G$. D'après le \autoref{lem: Non trivialité du centre d'un p-groupe fini}, on a $|Z(G)| > 1$, donc
+	\[
+	G/Z(G)
+	\]
+	est un $p$-groupe d'ordre strictement inférieur à celui de $G$. Par récurrence, $G/Z(G)$ est donc nilpotent. Et donc par la \autoref{prop: Suite exacte courte de groupe nilpotent}, on conclut bien que $G$ est nilpotent.
+}
+
+\begin{proposition} \label{prop: propriété du normalisateur}
+	Tout groupe nilpotent $G$ possède la \textbf{propriété du normalisateur}, c'est-à-dire que pour tout sous-groupe $H < G$, on a
+	\[
+	H \subsetneq N_G(H)
+	\]
+	En d'autre terme, \textbf{les normalisateurs des sous-groupes croissent strictement}.
+\end{proposition}
+
+\prf{Soit $G$ un groupe nilpotent, et considérons un sous-groupe quelconque $H < G$. Considérons la suite normale 
+	\[
+	\ldots \trianglelefteq G^{(2)} \trianglelefteq  G^{(1)}\trianglelefteq  G^{(0)} = G
+	\]
+	et un entier naturel $i$ tel que
+	\[
+	G^{\{i\}} \subset H
+	\]
+	Cependant on a 
+	\[
+	G^{\{i-1\}} \subset N_G(H)
+	\]
+	car pour tout $g \in C^{\{i-1\}}$ et tout $h \in H$, on a 
+	\[
+	gh g^{-1} h^{-1} \in G^{\{i\}} \subset H \implies g  h g^{-1}  \in H
+	\]
+	Ainsi si $H$ ne respectait pas la propriété du normalisateur, c'est-à-dire $H = N_G(H)$, alors récursivement on a que
+	\[
+	G = G^{\{0\}} \subset H
+	\]
+	ce qui contredit le fait que $H$ est un sous-groupe propre.
+}
+
+
+\begin{theoreme}
+	Un groupe fini $G$ est nilpotent si et seulement s'il peut être écrit comme
+	\[
+	G \simeq P_1 \times \ldots \times P_k
+	\]
+	pour des nombres premiers distincts $p_1, \ldots, p_k$, où $P_i$ est un $p_i$-groupe fini.
+\end{theoreme}
+
+\prf{\begin{enumerate}
+		\item[$"\implies :"$] Soit $G$ un groupe nilpotent fini et soit $p_1, \ldots, p_k$ les diviseurs premiers distincts de $|G|$. Soient
+		\[
+		P_1, \ldots, P_k
+		\]
+		des sous-groupes de Sylow de $G$ correspondant aux nombres premiers $p_1, \ldots, p_k$. On pose
+		\[
+		H_i = N_G(P_i)
+		\]
+		pour chaque $i$. Si $H_i = G$ pour tout $i$, alors chaque $P_i$ est normal, et donc le sous-groupe de Sylow $P_i$ est unique. Si cela est vrai, alors la fonction
+		\[
+		P_1 \times \ldots \times P_k \overset\tau\to G, \quad (g_1, \ldots, g_k) \mapsto g_1 \ldots g_k
+		\]
+		est un isomorphisme. En effet
+		\begin{itemize}
+			\item Pour tout $i \neq j$, tout $g_i \in P_i$ commutent avec tout $g_j \in P_j$. En effet, la normalité de $P_i$ et $P_j$ implique que le commutateur $g_i g_j g_i^{-1} g_j^{-1}$ appartient à la fois à $P_i$ et $P_j$. Cependant, tout élément dans l'intersection $P_i \cap P_j$ aurait un ordre divisant à la fois une puissance de $p_i$ et une puissance de $p_j$, et donc l'ordre devrait être $1$. Ainsi $\tau$ est bien un morphisme d groupe.
+			
+			\item  Si $g_1 \ldots g_k = g_1' \ldots g_k'$ pour divers $g_i, g_i' \in P_i$, alors le point précédent implique que
+			\[
+			(g_1'g_1^{-1}) \ldots (g_k' g_k^{-1}) = e \implies 	\underbrace{(g_1'g_1^{-1}) \ldots (g_{k-1}' g_{k-1}^{-1})}_x = \underbrace{(g_k' g_k^{-1})^{-1}}_y
+			\]
+			Or l'ordre de $x$ divise une puissance de $p_1\ldots p_{k-1}$, tandis que l'ordre de $y$ divise une puissance de $p_k$. Mais comme $x = y$ et les $p_i$ sont distincts, alors l'ordre vaut nécessairement $1$, et donc $g_k' = g_k$. Par analogie on montre que, $g_i' = g_i$. Ainsi $\tau$ est bien injectif.
+			
+			\item Finalement on remarque le domaine et le codomaine de $\tau$ ont le même ordre; cela découle du fait que l'ordre d'un $p$-groupe de Sylow est, par définition, la puissance maximale de $p$ qui divise l'ordre d'un groupe.
+		\end{itemize}
+		Il reste à montrer que l'hypothèse comme quoi $H_i = G$ pour tout $i$ est bien vérifiée. Par l'absurde supposons que l'un de ces $H_i$ est un sous-groupe propre de $G$, alors la \autoref{prop: propriété du normalisateur}, on a l'existence d'un $g \in N_G(H_i) - H_i$, et donc
+		\[
+		g P_i g^{-1} \subset g H_i g^{-1} = H_i	
+		\]
+		et donc on conclut que $gP_ig^{-1}$ et $P_i$ sont tous deux des $p_i$-sous-groupes de Sylow de $H_i$. Par le \autoref{thm: Deuxième théorème de Sylow}, il existe $h \in H$ tel que
+		\[
+		g P_i g^{-1}m = h P_i h^{-1} \times (h^{-1} g) P_i = P_i (h^{-1} g)
+		\]
+		ce qui implique que $h^{-1} g \in H_i$ et donc que $g_i \in H_i$. Cela contredit le fait que $g_i \in N_G(H_i) - H_i$.
+		\item[$"\impliedby :"$] Conséquence immédiate du fait que si $P$ et $Q$ sont nilpotents alors
+		\[
+		P \times Q
+		\]
+		l'est aussi, ainsi que de la \autoref{prop: tout p-goupe fini est nilpotent}.
+	\end{enumerate}
+}

@@ -1,0 +1,51 @@
+\chapter{Générateurs et Relations}
+
+\begin{definition}
+	Un \textbf{groupe libre} $F_S$ sur $S$ est l'ensemble des mots réduits, muni d'une structure de groupe avec
+	\begin{enumerate}
+		\item L'élément neutre est donné par le mot vide,
+		\item L'inverse d'un mot réduit $s_1^\pm \ldots s_k^\pm$ est donnée par
+		\[
+		s_k^\mp \ldots s_1^\mp,
+		\]
+		\item Et le produit de deux mots est donné par la concaténation, suivie de la suppression de toute séquences $ss^{-1}$ et $s^{-1} s$ afin de rendre le résultat en un mot réduit.
+	\end{enumerate}
+\end{definition}
+
+\begin{remarque} \label{rmq: morphisme induit par une application}
+	Toute fonction $f : S \to S'$ induit un morphisme, abusivement noté $f : F_S \to F_{S'}$, défini par la formule
+	\[
+	s_1^\pm \ldots s_k^\pm \mapsto f(s_1)^\pm \ldots f(s_k)^\pm
+	\]
+\end{remarque}
+
+\begin{lemme}
+	Pour tout ensemble $S$ et tout groupe $G$, il existe une correspondance bijective
+	\[
+	\Psi_{S,G} : \Big\{ f : S \to G \Big\} \longleftrightarrow \Big\{ f : F_S \to G \Big\}
+	\]
+	qui est une \textbf{fonctorielle} au sens où le diagramme
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzcd}
+			{\Big\{ f : S \to G \Big\}} & {\Big\{ f : F_S \to G \Big\}} \\
+			{\Big\{ f : S' \to G' \Big\}} & {\Big\{ f : F_{S'} \to G' \Big\}}
+			\arrow["{\Psi_{S,G}}", from=1-1, to=1-2]
+			\arrow[from=1-1, to=2-1]
+			\arrow[from=1-2, to=2-2]
+			\arrow["{\Psi_{S',G'}}", from=2-1, to=2-2]
+		\end{tikzcd}
+	\end{figure}
+	commutent pour tout fonction $h : S' \to S$ et tous morphisme $g : G \to G'$.
+\end{lemme}
+
+\prf{Si on note $\imath : S \to F_S$ l'application qui envoie $s$ sur le mot d'une seule lettre $s^\pm$. Alors
+	\begin{enumerate}
+		\item Pour une application $\alpha : S \to G$, on lui associe un morphisme $\beta : F_S \to G$ qui prolonge $\alpha$, c'est-à-dire $\beta \circ \imath = \alpha$, c'est la \autoref{rmq: morphisme induit par une application} et dont la formule explicite est donné par
+		\[
+		\beta(s_1^\pm \ldots s_k^\pm) = \alpha(s_1)^\pm \ldots \alpha(s_k)^\pm
+		\]
+		\item Pour un morphisme $\beta : F_S \to G$, on associe sa restriction aux lettres $\beta \circ \imath : S \to G$.
+	\end{enumerate}
+}
