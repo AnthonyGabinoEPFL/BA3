@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper,twoside]{report}
+\usepackage[light,semibold]{sourceserifpro}
+
+\input{../shared/preamble}
+
+%=====================================
+%	Marqueurs propres à ce résumé
+%=====================================
+\newcommand{\important}{\textcolor{bordeaux}{$\star$}}
+\newcommand{\incontournable}{\textcolor{bordeaux}{$\star\star$}}
+\newcommand{\poly}[1]{\textcolor{bordeaux!70}{\small poly #1}}
+\newcommand{\idee}{\noindent\textit{Idée.}~}
+
+\begin{document}
+
+\begin{titlepage}
+	\centering
+	\vspace*{4cm}
+	{\Huge\bfseries Analyse avancée III\par}
+	\vspace{0.8cm}
+	{\Large Résultats importants pour l'examen\par}
+	\vspace{2cm}
+	\begin{tabular}{rl}
+		\important & résultat central \\
+		\incontournable & incontournable pour l'examen
+	\end{tabular}
+	\vfill
+	{\small D'après le polycopié de J.~Krieger et T.~Miehling (version du 26 novembre 2026).\\
+	Les numéros « poly » renvoient à la numérotation du polycopié.\par}
+\end{titlepage}
+
+\tableofcontents
+
+%==================================================================
+\chapter*{Les incontournables}
+\addcontentsline{toc}{chapter}{Les incontournables}
+\markboth{Les incontournables}{Les incontournables}
+
+\begin{enumerate}
+	\item Convergence dominée de Lebesgue (\autoref{thm: TCD}).
+	\item Fubini (\autoref{thm: fubini}) et Tonelli (\autoref{thm: tonelli}).
+	\item Bessel et Parseval dans un espace de Hilbert (\autoref{prop: bessel}).
+	\item Isomorphisme $L^2(\To)\cong l^2(\Z)$ et convergence $L^2$ des séries de Fourier (\autoref{thm: L2-l2}).
+\end{enumerate}
+
+%==================================================================
+\setcounter{chapter}{1}
+\chapter{Analyse vectorielle dans $\Rn$}
+
+\section{Potentiels et circulation}
+
+\begin{proposition}[Existence d'un potentiel scalaire \important{} -- \poly{2.12}]
+	Soit $U\subseteq\Rn$ un domaine et $\bm f\in C^0(U,\Rn)$. Alors $\int_\gamma \bm f\cdot\ds=0$ pour tout lacet $\gamma$ dans $U$ si et seulement s'il existe $g\in C^1(U,\R)$ avec $\bm f=\nabla g$.
+\end{proposition}
+\idee{} $(\Leftarrow)$ $\int_\gamma\nabla g\cdot\gamma'\idt=g(\gamma(1))-g(\gamma(0))$. $(\Rightarrow)$ On pose $g(x)=\int_{\gamma_{p\to x}}\bm f\cdot\ds$, bien défini par indépendance du chemin, puis on dérive en prolongeant le chemin par le segment $[x,x+he_j]$.
+
+\section{Green-Riemann}
+
+\begin{theoreme}[Green-Riemann \important{} -- \poly{2.29}]
+	Soient $U\subseteq\R^2$ un domaine, $\bm f\in C^1(U,\R^2)$ et $V$ un sous-domaine avec $\overline V\subset U$, dont le bord est un lacet $\gamma$ simple, régulier et orienté positivement. Alors
+	\[
+		\int_\gamma\bm f\cdot\ds=\iint_V\Big(\frac{\partial f_2}{\partial x}-\frac{\partial f_1}{\partial y}\Big)\,\mathrm d(x,y).
+	\]
+\end{theoreme}
+\idee{} Calcul direct sur les domaines de type I/II (règle de Leibniz et théorème fondamental), puis recollement par partition de l'unité ; le bord est localement un graphe par le théorème des fonctions implicites.
+
+\begin{proposition}[Partition de l'unité \important{} -- \poly{2.35}]
+	Soient $K\subseteq\Rn$ compact et $(U_i)_{i\le N}$, $(V_i)_{i\le N}$ des ouverts avec $U_i$ borné, $\overline{U_i}\subset V_i$ et $K\subset\bigcup_iU_i=:U$. Il existe $\phi_i\in C_0^\infty(V_i)$, $\phi_i\ge0$, avec $\sum_i\phi_i=1$ sur $U$.
+\end{proposition}
+\idee{} Fonctions continues valant $1$ près de $\overline{U_i}$, régularisées par convolution, puis $\phi_k=(1-\varphi_1)\cdots(1-\varphi_{k-1})\varphi_k$.
+
+\begin{theoreme}[Potentiel sur un domaine simplement connexe de $\R^2$ \important{} -- \poly{2.41}]
+	Si $U\subseteq\R^2$ est simplement connexe, $\bm f\in C^1(U,\R^2)$ et $\rot\bm f=0$, alors $\bm f$ dérive d'un potentiel.
+\end{theoreme}
+\idee{} Domaine étoilé d'abord (Green sur des triangles), puis homotopie vers le lacet constant découpée en petits lacets contenus dans des disques.
+
+\section{Kelvin-Stokes et divergence}
+
+\begin{theoreme}[Kelvin-Stokes \important{} -- \poly{2.53}]
+	Soit $U\subseteq\R^2$ un domaine, $\overline U$ compact, $\partial U$ un lacet $\gamma$ simple, régulier et orienté positivement. Soit $\varphi\in C^1(\overline U,\R^3)$ une paramétrisation régulière de $S=\varphi(U)$ avec $\partial S=\varphi(\partial U)$. Pour $\bm f\in C^1(V,\R^3)$ avec $\overline S\subseteq V$ ouvert,
+	\[
+		\iint_S\rot\bm f\cdot\bm n\,\mathrm d\sigma=\int_{\partial S}\bm f\cdot\ds,
+		\qquad \bm n=\frac{\varphi_u\times\varphi_v}{\norme{\varphi_u\times\varphi_v}}.
+	\]
+\end{theoreme}
+\idee{} Green-Riemann appliqué à $\bm g=(\bm f(\varphi)\cdot\varphi_u,\ \bm f(\varphi)\cdot\varphi_v)$ : seule la partie antisymétrique de $D\bm f$ contribue, et $\bm v^\top(D\bm f^\top-D\bm f)\bm w=(\bm v\times\bm w)\cdot\rot\bm f$.
+
+\begin{theoreme}[Potentiel sur un domaine simplement connexe de $\R^3$ \important{} -- \poly{2.54}]
+	Si $U\subseteq\R^3$ est simplement connexe, $\bm f\in C^1(U,\R^3)$ et $\rot\bm f=0$, alors $\bm f=\nabla g$ pour un certain $g$.
+\end{theoreme}
+
+\begin{theoreme}[Divergence, Gauss-Ostrogradski \important{} -- \poly{2.55}]
+	Soit $U\subset\R^3$ un domaine borné de bord $S$, surface compacte fermée de classe $C^1$, $\bm n$ la normale sortante, et $\bm f\in C^1(\overline U,\R^3)$. Alors
+	\[
+		\iint_S\bm f\cdot\bm n\,\mathrm d\sigma=\iiint_U\dive\bm f\,\mathrm dx\,\mathrm dy\,\mathrm dz .
+	\]
+\end{theoreme}
+\idee{} Recouvrement par des ouverts où $S$ est un graphe, partition de l'unité, puis calcul direct sous un graphe $z=h(x,y)$ avec $\bm n\,\mathrm d\sigma=(-h_x,-h_y,1)\dx\dy$.
+
+%==================================================================
+\chapter{Mesure et intégrale de Lebesgue}
+
+\section{Mesure extérieure et mesurabilité}
+
+\begin{definition}[Mesure extérieure \important{} -- \poly{3.8}]
+	Pour $E\subseteq\Rn$,
+	\(
+		\om{E}:=\inf\big\{\sum_j|Q_j| \bmid E\subset\bigcup_jQ_j,\ Q_j \text{ cubes fermés}\big\}\in[0,\infty].
+	\)
+\end{definition}
+
+\begin{lemme}[Sous-additivité dénombrable \important{} -- \poly{3.10}]
+	$\om{\bigcup_jE_j}\le\sum_j\om{E_j}$.
+\end{lemme}
+
+\begin{definition}[Ensemble mesurable \important{} -- \poly{3.15}]
+	$E\subseteq\Rn$ est mesurable au sens de Lebesgue si pour tout $\varepsilon>0$ il existe un ouvert $U\supset E$ avec $\om{U\setminus E}<\varepsilon$. On pose alors $m(E):=\om E$.
+\end{definition}
+
+\begin{proposition}[Complémentaire \important{} -- \poly{3.23}]
+	Si $E$ est mesurable, $E^c$ l'est aussi.
+\end{proposition}
+
+\begin{theoreme}[\important{} -- \poly{3.25}]
+	Les ensembles Lebesgue-mesurables de $\Rn$ forment une $\sigma$-algèbre.
+\end{theoreme}
+
+\section{Propriétés de la mesure de Lebesgue}
+
+\begin{proposition}[$\sigma$-additivité \important{} -- \poly{3.28}]
+	Si $(E_j)$ sont mesurables et disjoints, $m\big(\bigcup_jE_j\big)=\sum_jm(E_j)$.
+\end{proposition}
+
+\begin{proposition}[Continuité monotone \important{} -- \poly{3.29}]
+	\begin{enumerate}
+		\item Si $E_j\uparrow E$, alors $m(E)=\lim_jm(E_j)$.
+		\item Si $E_j\downarrow E$ et $m(E_1)<\infty$, alors $m(E)=\lim_jm(E_j)$.
+	\end{enumerate}
+\end{proposition}
+
+\begin{theoreme}[Vitali \important{} -- \poly{3.32}]
+	Il existe un sous-ensemble de $[0,1]$ non mesurable (construit avec l'axiome du choix).
+\end{theoreme}
+\idee{} Un représentant par classe de $x\sim y\iff x-y\in\Q$ ; les translatés rationnels sont disjoints, de même mesure, et coincés entre $[0,1]$ et $[-1,2]$, ce qui est impossible.
+
+\begin{proposition}[Mesurables, Borel et $G_\delta$ \important{} -- \poly{3.37}]
+	$E$ est mesurable si et seulement s'il diffère d'un $G_\delta$ (ou d'un $F_\sigma$) par un ensemble de mesure nulle.
+\end{proposition}
+
+\section{Fonctions mesurables}
+
+\begin{definition}[Fonction mesurable \important{} -- \poly{3.39}]
+	$f:\Rn\to[-\infty,\infty]$ est mesurable si $f^{-1}([-\infty,a))$ est mesurable pour tout $a\in\R$.
+\end{definition}
+
+\begin{proposition}[Limites \important{} -- \poly{3.44}]
+	Si les $f_n$ sont mesurables, alors $\sup f_n$, $\inf f_n$, $\limsup f_n$, $\liminf f_n$ (et $\lim f_n$ si elle existe) le sont aussi.
+\end{proposition}
+
+\begin{proposition}[Approximation par des fonctions simples \important{} -- \poly{3.47 et 3.49}]
+	Si $f$ est mesurable, il existe des fonctions simples $\phi_k\to f$ partout avec $|\phi_k|\le|\phi_{k+1}|$. Si $f\ge0$, on peut prendre $0\le\phi_k\uparrow f$.
+\end{proposition}
+
+\section{Intégrale de Lebesgue}
+
+\begin{proposition}[Egorov \important{} -- \poly{3.54}]
+	Soient $f_k$ mesurables à support dans $E$ avec $m(E)<\infty$, et $f_k\to f$ p.p., où $f$ est finie p.p. Pour tout $\varepsilon>0$, il existe $A_\varepsilon\subset E$ avec $m(E\setminus A_\varepsilon)<\varepsilon$ et $f_k\to f$ uniformément sur $A_\varepsilon$.
+\end{proposition}
+
+\begin{theoreme}[\important{} -- \poly{3.56, 3.58 et 3.59}]
+	Si $f$ est mesurable, bornée, à support de mesure finie, et $\phi_k$ sont des fonctions simples uniformément bornées avec $\phi_k\to f$ p.p., alors $\lim_k\int\phi_k$ existe et ne dépend pas de la suite. On définit $\int f$ comme cette limite.
+\end{theoreme}
+
+\begin{theoreme}[Convergence bornée \important{} -- \poly{3.61}]
+	Soient $f_k$ mesurables, uniformément bornées, toutes à support dans $E$ avec $m(E)<\infty$, et $f_k\to f$ p.p. Alors $f$ est mesurable et $\int|f_k-f|\dx\to0$.
+\end{theoreme}
+
+\begin{definition}[Intégrale d'une fonction positive \important{} -- \poly{3.64}]
+	Pour $f\ge0$ mesurable,
+	\[
+		\int f\dx:=\sup\Big\{\int g\dx \bmid 0\le g\le f,\ g \text{ bornée, à support de mesure finie}\Big\}.
+	\]
+\end{definition}
+
+\begin{theoreme}[Lemme de Fatou \important{} -- \poly{3.66}]
+	Si $f_k\ge0$ sont mesurables et $f_k\to f$ p.p., alors $\int f\dx\le\liminf_k\int f_k\dx$.
+\end{theoreme}
+
+\begin{theoreme}[Convergence monotone \important{} -- \poly{3.69}]
+	Si $0\le f_k\uparrow f$, alors $\int f_k\dx\uparrow\int f\dx$.
+\end{theoreme}
+
+\begin{definition}[Fonction intégrable \important{} -- \poly{3.70}]
+	$f$ mesurable est intégrable si $|f|$ l'est, et alors $\int f:=\int f_+-\int f_-$.
+\end{definition}
+
+\begin{theoreme}[Convergence dominée de Lebesgue \incontournable{} -- \poly{3.74}]\label{thm: TCD}
+	Soient $f_k$ mesurables avec $f_k\to f$ p.p. et $|f_k|\le g$ pour tout $k$, où $g$ est intégrable. Alors
+	\[
+		\int|f_k-f|\dx\ktoinfty0, \qquad\text{donc}\qquad \int f_k\dx\ktoinfty\int f\dx.
+	\]
+\end{theoreme}
+\idee{} Se ramener à la convergence bornée sur $E_N=\{|x|\le N,\ g\le N\}$ ; la queue $\int_{E_N^c}g$ est petite par convergence monotone.
+
+\section{Les espaces $L^1$ et $L^2$}
+
+\begin{theoreme}[Complétude de $L^1$ \important{} -- \poly{3.77}]
+	$\L1$ est un espace de Banach. Toute suite convergente dans $\L1$ admet une sous-suite qui converge p.p.
+\end{theoreme}
+\idee{} Sous-suite avec $\nl1{f_{n_{k+1}}-f_{n_k}}<2^{-k}$ ; la série télescopique est dominée par une fonction intégrable.
+
+\begin{proposition}[Densité \important{} -- \poly{3.78}]
+	Les fonctions simples, les combinaisons linéaires d'indicatrices de boîtes et $C_c^0(\Rn)$ sont denses dans $\L1$.
+\end{proposition}
+
+\begin{proposition}[Continuité des translations \important{} -- \poly{3.80}]
+	Pour $f\in\L1$, $\nl1{f(\cdot+h)-f}\to0$ quand $h\to0$.
+\end{proposition}
+
+\begin{theoreme}[Fubini \incontournable{} -- \poly{3.81}]\label{thm: fubini}
+	Soit $f$ intégrable sur $\R^{n_1}\times\R^{n_2}$. Alors :
+	\begin{enumerate}
+		\item pour presque tout $x_1$, la fonction $x_2\mapsto f(x_1,x_2)$ est intégrable ;
+		\item $x_1\mapsto\int_{\R^{n_2}}f(x_1,x_2)\,\mathrm dx_2$ est intégrable ;
+		\item $\displaystyle\int_{\Rn}f\dx=\int_{\R^{n_1}}\Big(\int_{\R^{n_2}}f(x_1,x_2)\,\mathrm dx_2\Big)\mathrm dx_1$, et de même en échangeant $x_1$ et $x_2$.
+	\end{enumerate}
+\end{theoreme}
+
+\begin{theoreme}[Tonelli \incontournable{} -- \poly{3.84}]\label{thm: tonelli}
+	Soit $f\ge0$ mesurable sur $\R^{n_1}\times\R^{n_2}$. Les tranches sont mesurables p.p., $x_1\mapsto\int f(x_1,x_2)\,\mathrm dx_2$ est mesurable, et
+	\(
+		\int f=\int\big(\int f(x_1,x_2)\,\mathrm dx_2\big)\mathrm dx_1
+	\),
+	les deux côtés pouvant valoir $+\infty$.
+\end{theoreme}
+\begin{remarque}
+	Méthode type : appliquer Tonelli à $|f|$ pour montrer que $f$ est intégrable, puis Fubini pour calculer.
+\end{remarque}
+
+\begin{proposition}[Convolution dans $L^1$ \important{} -- \poly{3.85}]
+	Pour $f,g\in\L1$, $f*g(x)=\int f(x-y)g(y)\dy$ est définie p.p., intégrable, avec $\int f*g=\int f\int g$ et $\nl1{f*g}\le\nl1f\,\nl1g$.
+\end{proposition}
+
+\begin{theoreme}[\important{} -- \poly{3.93}]
+	$\big(\L2,\langle f,g\rangle=\int f\bar g\big)$ est un espace de Hilbert.
+\end{theoreme}
+
+\begin{proposition}[Projection orthogonale \important{} -- \poly{3.94}]
+	Soit $V$ un sous-espace fermé d'un Hilbert $\mathcal H$ et $v\in\mathcal H$. Il existe un unique $w_*\in V$ minimisant $\norme{v-w}$, caractérisé par $\langle v-w_*,w\rangle=0$ pour tout $w\in V$.
+\end{proposition}
+\idee{} L'identité du parallélogramme rend toute suite minimisante de Cauchy.
+
+\begin{proposition}[Bessel et Parseval \incontournable{} -- \poly{3.96}]\label{prop: bessel}
+	Soit $(w_n)$ un système orthonormé de $\mathcal H$ et $c_j=\langle v,w_j\rangle$. Alors $\sum_j|c_j|^2\le\norme v^2$ et $\sum_jc_jw_j$ converge dans $\mathcal H$. Si $\operatorname{span}\{w_n\}$ est dense, alors
+	\[
+		v=\sum_jc_jw_j\et\norme v^2=\sum_j|c_j|^2 .
+	\]
+\end{proposition}
+
+%==================================================================
+\chapter{Analyse de Fourier}
+
+\section{Séries de Fourier}
+
+\begin{definition}[Série de Fourier \important{} -- \poly{4.2}]
+	Pour $f\in L^1(\To)$, $\hat f(n)=\int_0^1f(x)e^{-2\pi inx}\dx$ et $Sf(x)=\sum_{n\in\Z}\hat f(n)e^{2\pi inx}$ (série formelle).
+\end{definition}
+
+\begin{proposition}[Riemann-Lebesgue \important{} -- \poly{4.3}]
+	Pour $f\in L^1(\To)$, on a $\sup_n|\hat f(n)|\le\nf f1$ et $\hat f(n)\to0$ quand $|n|\to\infty$.
+\end{proposition}
+
+\begin{theoreme}[Convergence ponctuelle \important{} -- \poly{4.5}]
+	Si $f\in C^1(\To)$, alors $S_Nf(x)\to f(x)$ pour tout $x\in\To$.
+\end{theoreme}
+\idee{} $S_Nf=D_N*f$ avec $D_N(x)=\frac{\sin((2N+1)\pi x)}{\sin\pi x}$, $\int D_N=1$ ; on applique Riemann-Lebesgue à $\frac{f(y)-f(x)}{\sin\pi(y-x)}$.
+
+\section{Fejér et théorie $L^2$}
+
+\begin{definition}[Approximation de l'identité \important{} -- \poly{4.7}]
+	$(\phi_N)\subset L^1(\To)$ réelle est une approximation de l'identité si $\int\phi_N=1$, $\sup_N\nf{\phi_N}1<\infty$ et, pour tout $\delta>0$, $\int_{\delta\le|x|\le1/2}|\phi_N|\to0$.
+\end{definition}
+
+\begin{proposition}[\important{} -- \poly{4.8}]
+	Si $(\phi_N)$ est une approximation de l'identité, alors $\phi_N*f\to f$ uniformément pour $f\in C^0(\To)$, et dans $L^p(\To)$ pour $f\in L^p(\To)$, $p\in\{1,2\}$.
+\end{proposition}
+
+\begin{proposition}[Fejér \important{} -- \poly{4.11}]
+	Le noyau de Fejér $K_N=\frac1N\big(\frac{\sin\pi Nx}{\sin\pi x}\big)^2$, pour lequel $\sigma_Nf=\frac1N\sum_{n<N}S_nf=K_N*f$, est une approximation de l'identité.
+\end{proposition}
+
+\begin{corollaire}[\important{} -- \poly{4.12}]
+	Les polynômes trigonométriques sont denses dans $L^p(\To)$, $p=1,2$.
+\end{corollaire}
+
+\begin{theoreme}[Fourier dans $L^2$ \incontournable{} -- \poly{4.13}]\label{thm: L2-l2}
+	Pour $f\in L^2(\To)$, $\nf{S_Nf-f}2\to0$. L'application $f\mapsto\hat f$ est un isomorphisme d'espaces de Hilbert $L^2(\To)\to l^2(\Z)$ ; en particulier
+	\[
+		\nf f2^2=\sum_{n\in\Z}|\hat f(n)|^2 \qquad\text{(Parseval)}.
+	\]
+\end{theoreme}
+
+\begin{exemple}[\poly{4.14}]
+	Avec $f(x)=x$ sur $\To$ et Parseval : $\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6$.
+\end{exemple}
+
+\begin{proposition}[Régularité et décroissance \important{} -- \poly{4.15}]
+	Si $f\in C^l(\To)$, alors $\widehat{\partial^lf}(n)=(2\pi in)^l\hat f(n)$, donc $|\hat f(n)|\le C_l|n|^{-l}$.
+\end{proposition}
+
+%==================================================================
+\appendix
+\chapter{Intégrale de Riemann en dimension $n$}
+
+\begin{proposition}[Jordan \important{} -- \poly{A.15}]
+	Un ensemble borné $A$ est mesurable au sens de Jordan si et seulement si $\partial A$ est négligeable.
+\end{proposition}
+
+\begin{corollaire}[Intégrales itérées \important{} -- \poly{A.23}]
+	Pour $f\in C_c^0(\R^{q+p})$, $\int f=\int_{\R^q}\big(\int_{\R^p}f(y,z)\,\mathrm dz\big)\dy$ ; sur une région $K_n$ définie par des bornes continues successives, l'intégrale se calcule par $n$ intégrales simples.
+\end{corollaire}
+
+\begin{theoreme}[Changement de variables \important{} -- \poly{A.24}]
+	Soit $\psi:V\to U$ un $C^1$-difféomorphisme entre ouverts de $\Rn$ et $f\in C_c^0$ avec $\operatorname{supp}f\subset U$. Alors
+	\[
+		\int_Uf(x)\dx=\int_Vf(\psi(y))\,|\det D\psi(y)|\dy .
+	\]
+\end{theoreme}
+
+\end{document}
