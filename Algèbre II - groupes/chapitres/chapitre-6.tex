@@ -1,5 +1,5 @@
 \chapter{Générateurs et Relations}
-
+\section{Générateurs et Relations}
 \begin{definition}
 	Un \textbf{groupe libre} $F_S$ sur $S$ est l'ensemble des mots réduits, muni d'une structure de groupe avec
 	\begin{enumerate}
@@ -19,7 +19,7 @@
 	\]
 \end{remarque}
 
-\begin{lemme}
+\begin{lemme} \label{lem: correspondance en fonction et morphisme}
 	Pour tout ensemble $S$ et tout groupe $G$, il existe une correspondance bijective
 	\[
 	\Psi_{S,G} : \Big\{ f : S \to G \Big\} \longleftrightarrow \Big\{ f : F_S \to G \Big\}
@@ -49,3 +49,143 @@
 		\item Pour un morphisme $\beta : F_S \to G$, on associe sa restriction aux lettres $\beta \circ \imath : S \to G$.
 	\end{enumerate}
 }
+
+\begin{definition}
+	On définit le \textbf{groupe abélien libre} sur $S$ comme
+	\[
+	F^{\ab}_S = F_S / [F_S, F_S]
+	\]
+\end{definition}
+
+\begin{proposition} \label{prop: classification du groupe abélien libre}
+	Pour tout ensemble $S$, on a l'isomorphisme
+	\[
+	F_S^{\ab} \simeq \Z^S = \bigoplus_{s \in S} \Z \cdot s
+	\]
+	En particulier si $|S| = r$, alors $F_S^{\ab} \simeq \Z^r$.
+\end{proposition}
+
+\prf{On considère les fonctions
+	\[
+	\Z^S \to F_S^{\ab}, \qquad  \sum_{s \in S} n_s \cdot s \mapsto \prod_{s \in S} s^{n_s}
+	\]
+	pour tout collections $\{n_s \in \Z\}_{s \in S}$ presque nulles et
+	\[
+	F_S^{\ab} \to \Z^S, \qquad s_1^\pm s_2^\pm \ldots s_k^\pm \mapsto \sum_{i=1}^a \pm s_i
+	\]
+	Il est facile de voir que ces fonctions sont mutuellement réciproques. Et le fait qu'elles soient des morphismes de groupes découle de la structure de $F_S^{\ab}$ dans laquelle les mots sont les mêmes à permutations près.
+}
+
+\begin{theoreme}
+	Il existe un isomorphisme $F_S \simeq F_T$ si et seulement s'il existe une bijection $S \leftrightarrow T$.
+\end{theoreme}
+
+\prf{
+\begin{enumerate}
+	\item[$"\impliedby :"$] Si $S \simeq T$ est alors l'assertion $F_S \simeq F_T$ est évidente.
+	
+	\item[$"\implies:"$] Supposons qu'il existe un isomorphisme $F_S \simeq F_T$, alors par définition du groupe abélien libre et de la \autoref{prop: classification du groupe abélien libre} on a
+	\[
+	\Z^S \simeq F_S /[F_S, F_S] \simeq F_T/[F_T, F_T] \simeq \Z^T
+	\]
+	Et donc cet isomorphisme envoie les multiples de $2$ sur les multiples de $2$, mais comme le sous-ensemble des multiples de $2$ dans $\Z^S$ et $\Z^T$ sont des sous-groupes normaux, alors on obtient l'isomorphisme
+	\[
+	(\zn 2)^S \simeq (\zn 2)^T
+	\]
+	Le groupe $(\zn 2)^S$ consiste en des sommes formelles $\sum_{s \in S} n_s \cdot s$ où la collection $\{n_s\}_{s \in S}$ est presque nulle. Ces sommes correspondent bijectivement à des sous-ensembles de $S$, il en va de même pour $T$. Et donc cet isomorphisme induit une bijection
+	\[
+	\Big\{ A \subset S \mid \# A < \infty \Big \} \leftrightarrow \Big\{ A \subset T \mid \# A < \infty \Big \}
+	\]
+	Or si $S$ et $T$ sont de cardinalité finie $m$ et $n$, alors on a 
+	\[
+	2^n = 2^m
+	\]
+	et donc $m =n$.
+	Si l'un des ensembles $S$ et $T$ est fini et l'autre infini, alors cela contredit la bijection. Et finalement si $S$ et $T$ sont tout deux infini, alors on sait que tout ensemble infini est en bijection avec l'ensemble de ses sous-ensemble finis. Par conséquent la bijection ci-dessous nous donne celle souhaitée.
+\end{enumerate}
+}
+
+\begin{definition}
+	Soit $R \subset F_S$ un ensemble de mot. On pose
+	\[
+	\langle S \mid R \rangle := F_S/ \nclos R
+	\]
+	où $\nclos R$ le sous-groupe normale engendré par $\{g r g^{-1} \mid g \in F_S, r \in R \}$. Pour un groupe $G$, trouver une \textbf{présentation par générateurs et relations de $G$} signifie de trouver un isomorphisme
+	\[
+	G \simeq \langle S \mid R \rangle
+	\]
+	pour certains ensembles explicites $S$ et $R$. Si l'ensemble $S$ est finis, alors $G$ est appelé de \textbf{type fini}, et si $R$ est également fini, on dira que $G$ est de \textbf{présentation finie}.
+\end{definition}
+
+\begin{proposition}
+	Tout groupe $G$ admet une présentation par générateurs et relations.
+\end{proposition}
+
+\prf{En prenant $S = G$, par le \autoref{lem: correspondance en fonction et morphisme}, on obtient un morphisme
+	\[
+	\pi : F_G \to G
+	\]
+	Comme tout élément de $G$ est l'image du générateur portant de même nom, ce morphisme est alors surjectif. Alors par le premier théorème d'isomorphisme on a
+	\[
+	G \simeq F_G / \ker \pi
+	\]
+	il suffit alors de choisir $R$ tel que $\nclos R = \ker \pi$, c'est-à-dire $R = \ker \pi$ et donc on a bien
+	\[
+	G \simeq \langle G \mid R \rangle
+	\]
+}
+
+\begin{lemme}
+	Pour tout ensemble $S$, et tout ensemble $R$ de mots et tout groupe $G$, il existe une correspondance bijective
+	\[
+	\Psi_{S \mid R, G} : \Big\{ f : S \to G \mid f(r) = e, \, \forall r \in R \Big\} \leftrightarrow \Big\{ \varphi : \langle S \mid R \rangle \to G \Big\}
+	\]
+	qui est une \textbf{fonctorielle}.
+\end{lemme}
+
+\prf{Soit $f  : S \to G$ tel que $f(r) = e$ pour tout $r \in R$, donc $R \subset \ker f$. Ainsi
+	\[
+	\nclos R \subset \ker f
+	\]
+	Et donc il existe un unique morphisme $\varphi : F_S/\nclos R \to G$ tel que $\varphi \circ \pi = f$. On pose donc $\Psi f = \varphi$, concrètement $\Psi(f)$ envoie
+	\[
+	s_1^\pm \ldots s_k^\pm \mapsto f(s_1)^\pm \ldots f(s_k)^\pm
+	\]
+	Réciproquement, soit $\varphi : \langle S \mid R \rangle \to G$ un morphisme. On pose $\Phi(\varphi) = \varphi \circ \pi \circ \imath : S \to G$. Cette application envoie $s$ sur $\varphi([s])$. De plus l'application $\varphi \circ \pi: S \to G$ est bien un morphisme, et elle vérifie $(\varphi \circ \pi) \circ \imath = f$, et donc par unicité du prolongement, on a $\tilde f	= \varphi \circ \pi$. Et finalement soit $r \in R$, 
+	\[
+	\tilde f(r) = \varphi(\pi(r)) = \varphi(e) = e
+	\]
+	car $r \in R \subset \ker \pi$.
+}
+
+\begin{definition}
+	Le \textbf{produit libre} de $G = \langle S \mid R \rangle$ et $G' = \langle S' \mid R' \rangle$ est défini par
+	\[
+	G * G' = \langle S \sqcup S' \mid R \sqcup R' \rangle
+	\]
+	Supposons de plus qu'on dispose d'un groupe $H$ et de morphismes
+	\[
+	f : H \to G \et f' : H \to G'
+	\]
+	on définit le \textbf{produit libre amalgamé} de $G$ et $G'$ comme
+	\[
+	G *_H G = \langle S \sqcup S' \mid R \sqcup R' \sqcup f(h)f'(h)^{-1} \rangle_{\forall h \in H}
+	\]
+\end{definition}
+
+\section{Théorie des catégories}
+
+\begin{definition}
+	Une \textbf{catégorie} $\mathcal C$ est constituée des données suivantes
+	\begin{enumerate}
+		\item Un ensemble $\Ob(\mathcal C)$ appelé les \textbf{objets}, et
+		\item pour tout $X, Y \in \Ob(\mathcal C)$, un ensemble $\Mor_{\mathcal C}(X,Y)$ appelé les \textbf{morphismes}, accompagné d'
+		\item une opération appelée \textbf{composition}
+		\[
+		\Mor_{\mathcal C}(X,Y) \times \Mor_{\mathcal C}(Y,Z) \to \Mor_{\mathcal C}(X,Z), \qquad (g,f) \mapsto f \circ g
+		\]
+		pour tout $X,Y,Z \in \Ob_{\mathcal C}$.
+	\end{enumerate}
+\end{definition}
+
+On écrit typiquement $f : X \in Y$ au lieu de $f \in \Mor_{\mathcal C}(X, Y)$.
