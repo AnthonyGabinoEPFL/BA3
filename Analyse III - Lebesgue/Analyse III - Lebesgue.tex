@@ -1,5 +1,9 @@
 \documentclass[11pt, a4paper]{book}
-\usepackage[light,semibold]{sourceserifpro}
+
+\usepackage{lmodern}
+
+\usepackage{imakeidx}
+
 
 %Implémentation du préambule
 \input{../shared/preamble}
@@ -9,9 +13,8 @@
 \newcommand{\nomprof}{Krieger Joachim}
 \newcommand{\identification}{MATH-208}
 
-
-%\includeonly{chapitres/chapitre-4, chapitres/chapitre-3}
-
+\makeindex[name=index-analyse, intoc, title=Index]
+\AtBeginDocument{\let\indexorig\index\renewcommand{\index}{\indexorig[index-analyse]}}
 
 
 \begin{document}
@@ -33,7 +36,7 @@
 	\include{chapitres/chapitre-3}
 	\include{chapitres/chapitre-4}
 	
-	
+	\printindex[index-analyse]
 	
 \end{document}
  

@@ -1,21 +1,21 @@
 \chapter{Intégrale de Lebesgue}
 \lecture{29 octobre}
 \section{Intégrale de Lebesgue pour des fonctions simples} 
-\begin{definition}
+\begin{definition}[Intégrale d'une fonction simple] \label{def: Intégrale d'une fonction simple}\index{integrale@intégrale de Lebesgue!d'une fonction simple}
 	Soit $\varphi$ une fonction simple de représentation canonique $\varphi = \sum_{k = 1}^n a_k \chi_{E_k}$. Alors on pose
 	\[
-	\int_{\Rn} \varphi(x) \, \mathrm dx = \sum_{k=1}^n a_k m(E_k)
+	\int_{\Rn} \varphi(x) \dx = \sum_{k=1}^n a_k m(E_k)
 	\]
 \end{definition}
 
-\begin{remarque} \label{rem: Invariance par représentation}
+\begin{remarque}[Indépendance vis-à-vis de la représentation] \label{rmq: Invariance par représentation}
 	On peut montrer que cette définition est indépendante de la représentation choisie, ainsi si on choisit 
 	\[
 	\varphi = \sum_{k=1}^m b_k \chi_{\tilde E_k}
 	\]
-	une représentation arbitraire de $\varphi$, avec $\tilde E_k$ mesurables de mesure finie mais pas nécessairement disjoints, et les $b_k$ par nécessairement distincts. Alors on a quand même
+	une représentation arbitraire de $\varphi$, avec $\tilde E_k$ mesurables de mesure finie mais pas nécessairement disjoints, et les $b_k$ pas nécessairement distincts. Alors on a quand même
 	\[
-	\int_{\Rn} \varphi(x) \, \mathrm dx = \sum_{k=1}^m b_k \chi_{\tilde E_k}
+	\int_{\Rn} \varphi(x) \dx = \sum_{k=1}^m b_k m(\tilde E_k)
 	\] 
 \end{remarque}
 
@@ -24,47 +24,47 @@
 	\begin{enumerate}
 		\item (Linéarité) Si $\varphi$ et $\phi$ sont deux fonctions simples sur $\Rn$, alors l'on a
 		\[
-		\int_{\Rn} (\alpha \varphi + \beta \phi)(x)\, \mathrm dx = \alpha \int_{\Rn} \varphi(x) \, \mathrm dx + \beta \int_{\Rn} \phi(x) \, \mathrm dx
+		\int_{\Rn} (\alpha \varphi + \beta \phi)(x)\dx = \alpha \int_{\Rn} \varphi(x) \dx + \beta \int_{\Rn} \phi(x) \dx
 		\]
 		pour tout $\alpha, \beta \in \R$.
-		\item (Localisation et additivité). Soient $E$ et $F$ des sous-ensembles mesurables de $\Rn$. Si $\varphi$ est simples, alors
+		\item (Localisation et additivité). Soient $E$ et $F$ des sous-ensembles mesurables de $\Rn$. Si $\varphi$ est simple, alors
 		\[
-		\int_E \varphi(x) \, \mathrm dx = \int_{\Rn} \varphi(x) \chi_E(x) \, \mathrm dx
+		\int_E \varphi(x) \dx = \int_{\Rn} \varphi(x) \chi_E(x) \dx
 		\]
-		est bien défini parce que que $\chi_E$ est simple. Alors on a
+		est bien défini parce que $\chi_E$ est simple. Alors on a
 		\[
-		\int_{E \cup F} \varphi(x) \, \mathrm dx = \int_E \varphi(x) \, \mathrm dx + \int_F \varphi(x) \, \mathrm dx
+		\int_{E \cup F} \varphi(x) \dx = \int_E \varphi(x) \dx + \int_F \varphi(x) \dx
 		\]
 		pourvu que $E$ et $F$ soient disjoints.
 		
 		\item (Monotonicité) Si $\varphi$ et $\psi$ sont des fonctions simples avec $\varphi \leqslant \psi$, alors
 		\[
-		\int_{\Rn} \varphi(x) \, \mathrm dx \leqslant \int_{\Rn} \psi(x) \, \mathrm dx
+		\int_{\Rn} \varphi(x) \dx \leqslant \int_{\Rn} \psi(x) \dx
 		\]
-		\item (Inégalité triangulaire9 On a
+		\item (Inégalité triangulaire) On a
 		\[
-		\left|\int_{\Rn}\varphi(x) \, \mathrm dx\right| \leqslant \int_{\Rn} |\varphi(x)| \, \mathrm dx
+		\left|\int_{\Rn}\varphi(x) \, \mathrm dx\right| \leqslant \int_{\Rn} |\varphi(x)| \dx
 		\]
 		pourvu que $\varphi$ soit simple.
 	\end{enumerate}
 \end{proposition}
 
-\prf{Toutes ces propriétés découlent de la \autoref{rem: Invariance par représentation}, pour le point $1.$, on observe que si $\varphi = \sum_{k=1}^n a_k \chi_{E_k}$ et $\phi = \sum_{l=1}^m b_l \chi_{F_l}$, alors
+\prf{Toutes ces propriétés découlent de la \autoref{rmq: Invariance par représentation}, pour le point $1.$, on observe que si $\varphi = \sum_{k=1}^n a_k \chi_{E_k}$ et $\phi = \sum_{l=1}^m b_l \chi_{F_l}$, alors
 	\[
-	\alpha \varphi + \beta \phi = \sum_{k=1}^m \alpha a_k \chi_{E_k} + \sum_{l=1}^m \beta b_l \chi_{F_l}
+	\alpha \varphi + \beta \phi = \sum_{k=1}^n \alpha a_k \chi_{E_k} + \sum_{l=1}^m \beta b_l \chi_{F_l}
 	\]
-	et donc par la \autoref{rem: Invariance par représentation} 
+	et donc par la \autoref{rmq: Invariance par représentation} 
 	\[
-	\int_{\Rn} (\alpha \varphi + \beta \phi)(x) \, \mathrm dx = \sum_{k=1}^n \alpha a_k m(E_k) + \sum_{l=1}^m \beta b_l m(F_l) = \alpha \int_{\Rn} \varphi(x) \, \mathrm dx + \beta \int_{\Rn} \phi(x) \, \mathrm dx
+	\int_{\Rn} (\alpha \varphi + \beta \phi)(x) \dx = \sum_{k=1}^n \alpha a_k m(E_k) + \sum_{l=1}^m \beta b_l m(F_l) = \alpha \int_{\Rn} \varphi(x) \dx + \beta \int_{\Rn} \phi(x) \dx
 	\]
 	De manière similaire, on remarque que
 	\[
 	\chi_E \varphi = \sum_k a_k \chi_{E_k \cap E} \et \chi_F \varphi = \sum_k a_k \chi_{E_k \cap F}
 	\]
-	et donc par la \autoref{rem: Invariance par représentation} on a
+	et donc par la \autoref{rmq: Invariance par représentation} on a
 	\begin{align*}
-		\int_E \varphi(x) \, \mathrm dx + \int_F \varphi(x) \, \mathrm dx &= \sum_k m(E_k \cap E) + \sum_k a_k m(E_k \cap F) \\
-																			&= \sum_k a_k m(E_k \cap (E \cup F)) = \int_{E \cup F} \varphi(x) \, \mathrm dx
+		\int_E \varphi(x) \dx + \int_F \varphi(x) \dx &= \sum_k a_k m(E_k \cap E) + \sum_k a_k m(E_k \cap F) \\
+																			&= \sum_k a_k m(E_k \cap (E \cup F)) = \int_{E \cup F} \varphi(x) \dx
 	\end{align*}
 	où on utilise que $E$ et $F$ sont disjoints par hypothèse. Et pour la $3.$, on remarque que $\psi - \varphi$ est une fonction simple positive, et donc sa représentation canonique a la forme
 	\[
@@ -72,17 +72,17 @@
 	\]
 	Il suit que
 	\[
-	\int_{\Rn} (\psi - \varphi) \, \mathrm dx = \sum_k c_k \chi_{C_k} \geqslant 0
+	\int_{\Rn} (\psi - \varphi) \dx = \sum_k c_k m(C_k) \geqslant 0
 	\]
-	et donc par le point 1. on a bien $\int_{\Rn} \psi(x) \, \mathrm dx \geqslant \int_{\Rn} \varphi(x) \, \mathrm dx$.
+	et donc par le point 1. on a bien $\int_{\Rn} \psi(x) \dx \geqslant \int_{\Rn} \varphi(x) \dx$.
 }
 \lecture{2 novembre}
 \section{Intégrale de Lebesgue pour des limites de fonctions simples}
 
 
 
-\begin{proposition}[Egorov] \label{prop: Egorov}
-	Soit $f : \Rn \to \overline \R$ une fonction mesurable prenant des valeurs finies, presque partout, de support $E \subset \Rn$ de mesure finies. Soit $\{f_k\}_{k=1}^\infty$ une suite de fonctions mesurables, tous de support en $E$ tel que $f_k \underset{k \to \infty}{\longrightarrow} f$ presque partout. Alors pour tout $\varepsilon > 0$, il existe $A_\varepsilon \subset E$ tel que
+\begin{proposition}[Théorème d'Egorov] \label{prop: Egorov}\index{theoreme@théorème!d'Egorov}
+	Soit $f : \Rn \to \overline \R$ une fonction mesurable prenant des valeurs finies, presque partout, de support $E \subset \Rn$ de mesure finie. Soit $\{f_k\}_{k=1}^\infty$ une suite de fonctions mesurables, toutes de support dans $E$ telle que $f_k \ktoinfty f$ presque partout. Alors pour tout $\varepsilon > 0$, il existe $A_\varepsilon \subset E$ tel que
 	\[
 	m(E \backslash A_\varepsilon) < \varepsilon
 	\] 
@@ -95,7 +95,7 @@
 
 
 
-\prf{Si on enlève un ensemble de mesure nulle de $E$, on peut alors supposer que $f$ prend des valeurs finies partout et que $f_k \ktoinfty f$ partout. Et donc par abus de language, l'ensemble modifié est encore appelé $E$. Donc d'après l'hypothèse,
+\prf{Si on enlève un ensemble de mesure nulle de $E$, on peut alors supposer que $f$ prend des valeurs finies partout et que $f_k \ktoinfty f$ partout. Et donc par abus de langage, l'ensemble modifié est encore appelé $E$. Donc d'après l'hypothèse,
 \[
 \forall x \in E, \quad f_k(x) \ktoinfty f(x) \iff \forall x \in E, \, \forall \varepsilon > 0, \, \exists N, \quad |f_k(x) - f(x) | < \varepsilon, \quad \forall k \geqslant N
 \]
@@ -103,11 +103,11 @@ On va spécialiser $\varepsilon = \frac1k$. Et donc on peut écrire
 \[
 E = \bigcup_{N \geqslant 1} \{ x \in E \mid |f_n(x) - f(x)| < \frac1k, \quad \forall n  \geqslant N\}
 \]
-A droite, un a une réunion croissante dénombrable d'ensemble mesurables, et donc par la \autoref{prop: limite de mesurabilité} on a 
+À droite, on a une réunion croissante dénombrable d'ensembles mesurables, et donc par la \autoref{prop: limite de mesurabilité} on a 
 \[
 m(E) = \lim_{N \to \infty} m(\{ x \in E \mid |f_n(x) - f(x)| < \frac1k, \quad \forall n  \geqslant N\})
 \]
-Il suit qu'il existe $N_k \in \N$ tel que si on pose $E_k = \{ x \in E \mid |f_n(x) - f(x)| < \frac1k, \quad \forall n  \geqslant N\}$ l'on ait
+Il suit qu'il existe $N_k \in \N$ tel que si on pose $E_k = \{ x \in E \mid |f_n(x) - f(x)| < \frac1k, \quad \forall n  \geqslant N_k\}$ l'on ait
 \[
 m(E_k) > m(E) - \frac{\varepsilon}{2^k}
 \]
@@ -115,110 +115,111 @@ Pour finir, on pose $A_\varepsilon = \bigcap_{k \geqslant 1} E_k$, alors on a
 \[
 m(E\backslash A_\varepsilon) \leqslant \sum_{k \geqslant 1} m(E \backslash E_k) \leqslant \sum_{k \geqslant 1} (m(E) - m(E_k)) < \sum_{k \geqslant 1} \frac{\varepsilon}{2^k} = \varepsilon
 \]
-De plus, soit $\delta > 0$. On choisit $k \geqslant 1$ tel que $\frac1k < \delta$. Par construction $A_\varepsilon \subset E_k$, il suit, par définition, que si $n \geqslant N$, on a $|f_n(x) - f(x)| < \frac1k < \delta$.
+De plus, soit $\delta > 0$. On choisit $k \geqslant 1$ tel que $\frac1k < \delta$. Par construction $A_\varepsilon \subset E_k$, il suit, par définition, que pour tout $x \in A_\varepsilon$ et tout $n \geqslant N_k$, on a $|f_n(x) - f(x)| < \frac1k < \delta$.
 }
 
-\begin{theoreme} \label{thm: Limite de suite d'intégrale de fonctions simples}
-	Soit $\{\varphi_k\}_{k=1}^\infty$ une suite de fonctions simples, bornée uniformément, et tous de support contenu dans $E \subset \Rn$ avec $m(E) < \infty$. Supposons que $\varphi_k \ktoinfty f$ presque partout. Alors
+\begin{theoreme}[Convergence des intégrales de fonctions simples] \label{thm: Limite de suite d'intégrale de fonctions simples}
+	Soit $\{\varphi_k\}_{k=1}^\infty$ une suite de fonctions simples, uniformément bornée, et toutes de support contenu dans $E \subset \Rn$ avec $m(E) < \infty$. Supposons que $\varphi_k \ktoinfty f$ presque partout. Alors
 	\[
-	\lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \, \mathrm dx
+	\lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \dx
 	\]
-	existe. De plus si $f = 0$, on a $\lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \, \mathrm dx = 0$.
+	existe. De plus si $f = 0$, on a $\lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \dx = 0$.
 \end{theoreme}
 
-\prf{Par la \autoref{prop: Egorov} avec $f = \lim_{k \to \infty} \varphi_k$: on sait que $f$ est mesurables, $f$ est borné presque partout et de support de mesure fini. Alors on peut appliquer la \autoref{prop: Egorov}.
+\prf{Par la \autoref{prop: Egorov} avec $f = \lim_{k \to \infty} \varphi_k$: on sait que $f$ est mesurable, bornée presque partout et de support de mesure finie. Alors on peut appliquer la \autoref{prop: Egorov}.
 	
-Ainsi étant donné $\varepsilon > 0$ arbitraire, il existe $A_\varphi \subset E$, avec $m(E \backslash) < \varepsilon$, et tel que ${\varphi_k}_{\mid A_\varepsilon} \ktoinfty f_{\mid A_\varepsilon}$ uniformément. En particulier, il existe $N \in \N$ tel que
+Ainsi étant donné $\varepsilon > 0$ arbitraire, il existe $A_\varepsilon \subset E$, avec $m(E \backslash A_\varepsilon) < \varepsilon$, et tel que ${\varphi_k}_{\mid A_\varepsilon} \ktoinfty f_{\mid A_\varepsilon}$ uniformément. En particulier, il existe $N \in \N$ tel que
 \[
 \left| {\varphi_k}_{\mid A_\varepsilon} - {\varphi_{k'}}_{\mid A_\varepsilon}\right| < \varepsilon, \quad \forall k,k' \geqslant N
 \]
 Et donc de suite
 \[
-\left|\int_{\Rn} \varphi_k - \varphi_{k'} \, \mathrm dx\right| \leqslant \int_{\Rn} | \varphi_k -\varphi_{k'}| \, \mathrm dx = \int_{A_\varepsilon} | \varphi_k -\varphi_{k'}| \, \mathrm dx + \int_{E \backslash A_{\varepsilon}} | \varphi_k -\varphi_{k'}| \, \mathrm dx \leqslant \varepsilon m(A_\varepsilon) + 2M m(E\backslash A_\varepsilon) \leqslant \varepsilon(m(E) + 2M)
+\left|\int_{\Rn} \varphi_k - \varphi_{k'} \, \mathrm dx\right| \leqslant \int_{\Rn} | \varphi_k -\varphi_{k'}| \dx = \int_{A_\varepsilon} | \varphi_k -\varphi_{k'}| \dx + \int_{E \backslash A_{\varepsilon}} | \varphi_k -\varphi_{k'}| \dx \leqslant \varepsilon m(A_\varepsilon) + 2M m(E\backslash A_\varepsilon) \leqslant \varepsilon(m(E) + 2M)
 \]
+où $M := \sup_{k \geqslant 1} \sup_{x \in \Rn} |\varphi_k(x)| < \infty$ par hypothèse.
 Comme $\varepsilon > 0$ était arbitraire, la convergence de $\{\int_{\Rn} \varphi_k \, \mathrm dx\}$ suit.
 
 Pour la deuxième partie du théorème, on pose $f = 0$, on trouve donc que $|{\varphi_k}_{\mid A_\varepsilon}| < \varepsilon$ et donc
 \[
-\left| \int_{\Rn} \varphi_k \, \mathrm dx\right| \leqslant \int_{\Rn} |\varphi_k| \, \mathrm dx \leqslant  \int_{A_\varepsilon} |\varphi_k| \, \mathrm dx + M m(E \backslash A_\varepsilon) \leqslant \varepsilon (m(E) + M) 
+\left| \int_{\Rn} \varphi_k \, \mathrm dx\right| \leqslant \int_{\Rn} |\varphi_k| \dx \leqslant  \int_{A_\varepsilon} |\varphi_k| \dx + M m(E \backslash A_\varepsilon) \leqslant \varepsilon (m(E) + M) 
 \]
 et donc par arbitrarité de $\varepsilon$ on conclut.
 }
 
-\begin{corollaire}
+\begin{corollaire}[Intégrale d'une fonction bornée à support de mesure finie] \label{cor: Intégrale d'une fonction bornée à support de mesure finie}
 	Soit $f : \Rn \to \R$ une fonction mesurable, bornée, de support de mesure finie. Soit $\{\varphi_k\}_{k = 1}^\infty$ une suite de fonctions simples croissante telle que $\varphi_k \ktoinfty f$ simplement. Alors
 	\[
-	\lim_{k \to \infty} \int_{\Rn} \varphi_k \, \mathrm dx
+	\lim_{k \to \infty} \int_{\Rn} \varphi_k \dx
 	\]
 	existe, et est indépendante de la suite $\{\varphi_k\}_{k=1}^\infty$ choisie. On définit donc
 	\[
-	\int_{\Rn} f \, \mathrm dx := \lim_{k \to \infty} \int_{\Rn} \varphi_k \, \mathrm dx
+	\int_{\Rn} f \dx := \lim_{k \to \infty} \int_{\Rn} \varphi_k \dx
 	\]
 \end{corollaire}
 
 
-\begin{proposition}
-	Soit $f : \Rn \to \Rn$ borné, de support compacte, et intégrable au sens de Riemann, alors $f$ est mesurable et sont intégrale au sens de Riemann coïncide avec l'intégrale de Lebesgue.
+\begin{proposition}[Lien avec l'intégrale de Riemann] \label{prop: Lien avec l'intégrale de Riemann}
+	Soit $f : \Rn \to \R$ bornée, de support compact, et intégrable au sens de Riemann, alors $f$ est mesurable et son intégrale au sens de Riemann coïncide avec l'intégrale de Lebesgue.
 \end{proposition}
 
 
-\begin{proposition} \label{prop: Propriétés de l'intégrale de Lebesgue pour des fonctions bornées}
+\begin{proposition}[Propriétés de l'intégrale de fonctions bornées] \label{prop: Propriétés de l'intégrale de Lebesgue pour des fonctions bornées}
 	On a $5$ propriétés de l'intégrale de Lebesgue ; 
 	\begin{enumerate}
-		\item (Linéarité) Si $f$ et $g$ sont deux fonctions mesurables, bornés et de support de mesure bornée sur $\Rn$, alors on a 
+		\item (Linéarité) Si $f$ et $g$ sont deux fonctions mesurables, bornées et de support de mesure finie sur $\Rn$, alors on a 
 		\[
-		\int_{\Rn} (\alpha f + \beta g) \, \mathrm dx = \alpha \int_{\Rn} f(x) \, \mathrm dx + \beta \int_{\Rn} g(x) \, \mathrm dx 
+		\int_{\Rn} (\alpha f + \beta g) \dx = \alpha \int_{\Rn} f(x) \dx + \beta \int_{\Rn} g(x) \dx 
 		\]
 		\item (Additivité) Soient $E$ et $F$ des sous-ensembles mesurables de $\Rn$. Si $f$ est comme dans le point $1.$, alors
 		\[
-		\int_{E \cup F} f(x) \, \mathrm dx = \int_E f(x) \, \mathrm dx + \int_F f(x) \, \mathrm dx
+		\int_{E \cup F} f(x) \dx = \int_E f(x) \dx + \int_F f(x) \dx
 		\]
-		si on pose $\int_E f(x) \, \mathrm dx = \int_{\Rn} f(x) \chi_E(x) \, \mathrm dx$.
+		si on pose $\int_E f(x) \dx = \int_{\Rn} f(x) \chi_E(x) \dx$.
 		
 		\item (Monotonicité) Si $f,g$ sont deux fonctions comme avant avec $f \leqslant g$, alors
 		\[
-		\int_{\Rn} f(x) \, \mathrm dx \leqslant \int_{\Rn} g(x) \, \mathrm dx
+		\int_{\Rn} f(x) \dx \leqslant \int_{\Rn} g(x) \dx
 		\]
 		\item (Inégalité triangulaire) On a
 		\[
-		\left|\int_{\Rn} f(x) \, \mathrm dx \right| \leqslant \int_{\Rn} |f(x)| \, \mathrm dx 
+		\left|\int_{\Rn} f(x) \dx \right| \leqslant \int_{\Rn} |f(x)| \dx 
 		\]
 		\item Si $f = 0$ presque partout, alors
 		\[
-		\int_{\Rn} f(x) \, \mathrm dx = 0
+		\int_{\Rn} f(x) \dx = 0
 		\]
 		En plus si $f = g$ presque partout, alors
 		\[
-		\int_{\Rn} f(x) \, \mathrm dx = \int_{\Rn} g(x) \, \mathrm dx 
+		\int_{\Rn} f(x) \dx = \int_{\Rn} g(x) \dx 
 		\]
 	\end{enumerate}
 	
 \end{proposition}
 
-\prf{Pour le premier point, par le \autoref{thm: suite croissante de fonctions simples} il existe deux suite de fonctions simples croissantes $\{\varphi_k\}_{k \geqslant 1}$ et $\{\psi_k\}_{k \geqslant 1}$, convergeant respectivement vers $f$ et $g$. Alors il est clair que $\alpha \varphi_k + \beta \psi_k$ converge vers $\alpha f + \beta g$ et est borné, et de support de mesure finie uniformément en $k$. Ainsi si $\{\zeta_k\}_{k \geqslant 1}$ est une suite croissante qui converge vers $\alpha f + \beta g$, alors par le \autoref{thm: Limite de suite d'intégrale de fonctions simples} on obtient que
+\prf{Pour le premier point, par le \autoref{thm: suite croissante de fonctions simples} il existe deux suites de fonctions simples croissantes $\{\varphi_k\}_{k \geqslant 1}$ et $\{\psi_k\}_{k \geqslant 1}$, convergeant respectivement vers $f$ et $g$. Alors il est clair que $\alpha \varphi_k + \beta \psi_k$ converge vers $\alpha f + \beta g$ et est borné, et de support de mesure finie uniformément en $k$. Ainsi si $\{\zeta_k\}_{k \geqslant 1}$ est une suite croissante qui converge vers $\alpha f + \beta g$, alors par le \autoref{thm: Limite de suite d'intégrale de fonctions simples} on obtient que
 	\[
-	\lim_{k \to \infty} \int_{\Rn} (\alpha \varphi_k + \beta \psi_k - \zeta_k) \, \mathrm dx = 0
+	\lim_{k \to \infty} \int_{\Rn} (\alpha \varphi_k + \beta \psi_k - \zeta_k) \dx = 0
 	\]
-	Or par définition, $\int_{\Rn} (\alpha f + \beta g) \, \mathrm dx = \lim_{k \to \infty} \int_{\Rn} \zeta \, \mathrm dx$, et d'après la \autoref{prop: Propriétés de l'intégrale de fonctions simples} on a
+	Or par définition, $\int_{\Rn} (\alpha f + \beta g) \dx = \lim_{k \to \infty} \int_{\Rn} \zeta_k \dx$, et d'après la \autoref{prop: Propriétés de l'intégrale de fonctions simples} on a
 	\begin{align*}
-		\lim_{k \to \infty} \int_{\Rn} (\alpha \varphi_k + \beta \psi_k) \, \mathrm dx &= \alpha \lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \, \mathrm dx + \beta \lim_{k \to \infty} \int_{\Rn} \psi_k(x) \, \mathrm dx \\ &= \alpha \int_{\Rn} f(x) \, \mathrm dx + \beta \int_{\Rn} g(x) \, \mathrm dx
+		\lim_{k \to \infty} \int_{\Rn} (\alpha \varphi_k + \beta \psi_k) \dx &= \alpha \lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \dx + \beta \lim_{k \to \infty} \int_{\Rn} \psi_k(x) \dx \\ &= \alpha \int_{\Rn} f(x) \dx + \beta \int_{\Rn} g(x) \dx
 	\end{align*}
 	
-Les propriétés $2-4$ sont analogue aux fonctions simples. Donc on regarde juste la dernière affirmation ; si $\varphi_k \to f$ est une suite croissante de fonctions simples, et donc $|\varphi_k| \leqslant |f|$ pour tout $k \geqslant 1$, on a que
+Les propriétés $2$-$4$ sont analogues aux fonctions simples. Donc on regarde juste la dernière affirmation ; si $\varphi_k \to f$ est une suite croissante de fonctions simples, et donc $|\varphi_k| \leqslant |f|$ pour tout $k \geqslant 1$, on a que
 \[
-\int_{\Rn} \varphi_k(x) \, \mathrm dx = 0, \quad \forall k \geqslant 1
+\int_{\Rn} \varphi_k(x) \dx = 0, \quad \forall k \geqslant 1
 \]
 et donc ça entraîne bien
 \[
-\int_{\Rn} f(x) \, \mathrm dx = 0
+\int_{\Rn} f(x) \dx = 0
 \]
 }
 
 \lecture{9 novembre}
-\begin{theoreme}[Convergence bornée] \label{thm: Convergece bornée}
-	Soit $\{f_k\}_{k \geqslant 1}$ une suite de fonctions mesurables et uniformément bornées, et tous de support dans $E \subset \Rn$, où $m(E) < \infty$. Supposons qe $f_k \ktoinfty f$ p.p où $f$ est bornée et de support de mesure finie. Alors $f$ est mesurable et 
+\begin{theoreme}[Théorème de convergence bornée] \label{thm: Convergence bornée}\index{theoreme@théorème!de convergence bornée}
+	Soit $\{f_k\}_{k \geqslant 1}$ une suite de fonctions mesurables et uniformément bornées, et tous de support dans $E \subset \Rn$, où $m(E) < \infty$. Supposons que $f_k \ktoinfty f$ p.p où $f$ est bornée et de support de mesure finie. Alors $f$ est mesurable et 
 	\[
-	\lim_{k \to \infty} \int_{\Rn} f_k  \, \mathrm dx = \int_{\Rn} f \, \mathrm dx
+	\lim_{k \to \infty} \int_{\Rn} f_k  \dx = \int_{\Rn} f \dx
 	\]	
 \end{theoreme}
 
@@ -232,45 +233,46 @@ et donc ça entraîne bien
 	\]
 	On conclut alors que
 	\[
-	\int_{\Rn} \left| f_k -f \right| \, \mathrm dx \leqslant 	\int_{A_\varepsilon} \left| f_k -f \right| \, \mathrm dx + \int_{E \backslash A_{\varepsilon}} \left| f_k - f\right| \, \mathrm dx \leqslant \varepsilon(m(E) + M + \tilde M)
+	\int_{\Rn} \left| f_k -f \right| \dx \leqslant 	\int_{A_\varepsilon} \left| f_k -f \right| \dx + \int_{E \backslash A_{\varepsilon}} \left| f_k - f\right| \dx \leqslant \varepsilon(m(E) + M + \tilde M)
 	\]
+	où $M := \sup_{k \geqslant 1} \sup_{x \in \Rn} |f_k(x)| < \infty$ et $\tilde M := \sup_{x \in \Rn} |f(x)| < \infty$ par hypothèse.
 	Et donc par l'arbitrarité de $\varepsilon > 0$, la conclusion suit.
 }
 
 \section{Intégrale de Lebesgue pour les fonctions générales}
 
 \subsection{Intégrale de Lebesgue pour des fonctions non-négatives}
-\begin{definition}
+\begin{definition}[Intégrale d'une fonction non-négative] \label{def: Intégrale d'une fonction non-négative}\index{integrale@intégrale de Lebesgue!d'une fonction non-négative}
 	Soit $f : \Rn \to [0, \infty]$ une fonction mesurable et non-négative. On pose
 	\[
-	\int_{\Rn} f(x)  \, \mathrm dx = \sup_{0 \leqslant g \leqslant f}\int_{\Rn} g(x) \, \mathrm dx \in \overline \R_+
+	\int_{\Rn} f(x)  \dx = \sup_{0 \leqslant g \leqslant f}\int_{\Rn} g(x) \dx \in \overline \R_+
 	\]
-	où le suprémum est sur toutes les fonctions $0 \leqslant g \leqslant f$ bornée et mesurables, et de support avec mesure finie. Si on dira que $f$ est \textbf{intégrale au sens de Lebesgue} pour vu que
+	où le suprémum est sur toutes les fonctions $0 \leqslant g \leqslant f$ bornées et mesurables, et de support avec mesure finie. On dira que $f$ est \textbf{intégrable au sens de Lebesgue}\index{fonction!intégrable} pourvu que
 	\[
-	\int_{\Rn} f \, \mathrm dx < \infty
+	\int_{\Rn} f \dx < \infty
 	\]
 \end{definition}
 
-\begin{proposition} \label{prop: propriétés de l'intégrale de Lebesgue pour des fonctions non-négative}
+\begin{proposition}[Propriétés de l'intégrale de fonctions non-négatives] \label{prop: Propriétés de l'intégrale de Lebesgue pour des fonctions non-négatives}
 	On a les propriétés suivantes ; 
 	\begin{enumerate}
 		\item Si $a, b \geqslant 0$ et $f,g : \Rn \to [0, \infty]$ sont mesurables. Alors
 		\[
-		\int_{\Rn} a f + b g \, \mathrm dx = a \int_{\Rn} f \, \mathrm dx + b \int_{\Rn} g \, \mathrm dx
+		\int_{\Rn} a f + b g \dx = a \int_{\Rn} f \dx + b \int_{\Rn} g \dx
 		\]
-		\item  Si $E, F \subset \Rn$ sont mesurables, disjoints, et que l'on pose $\int_E f \, \mathrm dx = \int_{\Rn} \chi_X f \, \mathrm dx$, alors on a
+		\item  Si $E, F \subset \Rn$ sont mesurables, disjoints, et que l'on pose $\int_E f \dx = \int_{\Rn} \chi_E f \dx$, alors on a
 		\[
-		\int_E f \, \mathrm dx + \int_F f \, \mathrm dx = \int_{E \cup F} f \, \mathrm dx.
+		\int_E f \dx + \int_F f \dx = \int_{E \cup F} f \dx.
 		\]
 		\item Si $0 \leqslant f_1 \leqslant f_2$ sont mesurables, alors
 		\[
-		\int_{\Rn} f_1 \, \mathrm dx \leqslant \int_{\Rn} f_2 \, \mathrm dx
+		\int_{\Rn} f_1 \dx \leqslant \int_{\Rn} f_2 \dx
 		\]
 		\item Si $f= 0$ p.p, alors
 		\[
-		\int_{\Rn} f \, \mathrm dx = 0
+		\int_{\Rn} f \dx = 0
 		\]
-		\item Si $f \geqslant 0$ est intégrale, on a que $f(x) \in [0,\infty[$ p.p
+		\item Si $f \geqslant 0$ est intégrable, on a que $f(x) \in [0,\infty[$ p.p
 	\end{enumerate}
 \end{proposition}
 
@@ -278,85 +280,85 @@ et donc ça entraîne bien
 	\begin{enumerate}
 		\item Pour commencer, soit $a \geqslant 0$, alors
 		\begin{align*}
-			\int_{\Rn} a f(x) \, \mathrm dx &= \sup_{0 \leqslant g \leqslant af}\int_{\Rn} g(x) \, \mathrm dx = \sup_{0 \leqslant ag \leqslant af}\int_{\Rn} ag(x) \, \mathrm dx \\ &= a \sup_{0 \leqslant g \leqslant f}\int_{\Rn} g(x) \, \mathrm dx = a \int_{\Rn} f(x) \, \mathrm dx
+			\int_{\Rn} a f(x) \dx &= \sup_{0 \leqslant g \leqslant af}\int_{\Rn} g(x) \dx = \sup_{0 \leqslant ag \leqslant af}\int_{\Rn} ag(x) \dx \\ &= a \sup_{0 \leqslant g \leqslant f}\int_{\Rn} g(x) \dx = a \int_{\Rn} f(x) \dx
 		\end{align*}
 		Il reste donc à montrer l'additivité ; soit $f,g : \Rn \to [0, \infty]$ mesurables. Or par définition
 		\[
-		\int_{\Rn} f(x) \, \mathrm dx = \sup_{0 \leqslant \varphi \leqslant f} \int_{\Rn} \varphi(x) \, \mathrm dx \et \int_{\Rn} g(x) \, \mathrm dx = \sup_{0 \leqslant \psi \leqslant g} \int_{\Rn} \psi(x) \, \mathrm dx
+		\int_{\Rn} f(x) \dx = \sup_{0 \leqslant \varphi \leqslant f} \int_{\Rn} \varphi(x) \dx \et \int_{\Rn} g(x) \dx = \sup_{0 \leqslant \psi \leqslant g} \int_{\Rn} \psi(x) \dx
 		\]
 		Ainsi soit $0 \leqslant \varphi \leqslant f$ et $0 \leqslant \psi \leqslant g$, alors $0 \leqslant \varphi + \psi \leqslant f + g$ et donc
 		\[
-		\int_{\Rn} \varphi(x) \, \mathrm dx + \int_{\Rn} \psi(x) \, \mathrm dx \leqslant \int_{\Rn} (f+g) \, \mathrm dx
+		\int_{\Rn} \varphi(x) \dx + \int_{\Rn} \psi(x) \dx \leqslant \int_{\Rn} (f+g) \dx
 		\]
 		et donc par passage au suprémum
 		\[
-		\int_{\Rn} f(x) \, \mathrm dx + \int_{\Rn} g(x) \, \mathrm dx \leqslant \int_{\Rn} (f+g)(x) \, \mathrm dx
+		\int_{\Rn} f(x) \dx + \int_{\Rn} g(x) \dx \leqslant \int_{\Rn} (f+g)(x) \dx
 		\]
-		Inversement, soit $0 \leqslant \zeta \leqslant f+ g$. On construit $\varphi$ et $\psi$ tel que $\varphi + \psi = \zeta$ et, $0\leqslant \varphi \leqslant f$ et $0 \leqslant \psi \leqslant g$. Il alors que
+		Inversement, soit $0 \leqslant \zeta \leqslant f+ g$. On construit $\varphi$ et $\psi$ tel que $\varphi + \psi = \zeta$ et, $0\leqslant \varphi \leqslant f$ et $0 \leqslant \psi \leqslant g$. Il suit alors que
 		\[
-		\int_{\Rn}\zeta(x) \, \mathrm dx = \int_{\Rn} \varphi(x) \, \mathrm dx + \int_{\Rn} \psi(x) \, \mathrm dx \leqslant \int_{\Rn} f(x) \, \mathrm dx + \int_{\Rn} g(x) \, \mathrm dx
+		\int_{\Rn}\zeta(x) \dx = \int_{\Rn} \varphi(x) \dx + \int_{\Rn} \psi(x) \dx \leqslant \int_{\Rn} f(x) \dx + \int_{\Rn} g(x) \dx
 		\]
 		et donc par passage au suprémum,
 		\[
-		\int_{\Rn} (f+g)(x) \, \mathrm dx \leqslant \int_{\Rn} f(x) \, \mathrm dx + \int_{\Rn} g(x) \, \mathrm dx
+		\int_{\Rn} (f+g)(x) \dx \leqslant \int_{\Rn} f(x) \dx + \int_{\Rn} g(x) \dx
 		\]
-		Et donc par double inégalité le propriété suit.
+		Et donc par double inégalité la propriété suit.
 		
-		\item[5.] Supposons que $f : \Rn \to [0, \infty]$ soit intégrale. On note $E := \{x \in \Rn \mid f(x) = \infty\}$ et supposons que $m(E) > 0$. En posant $E_k = E \cap B(0, k)$ alors par convergence de $E_k$ on peut choisir $k_* \geqslant 1$ tel que $0 < m(E_{k_+}) < \infty$. On poser donc
+		\item[5.] Supposons que $f : \Rn \to [0, \infty]$ soit intégrable. On note $E := \{x \in \Rn \mid f(x) = \infty\}$ et supposons que $m(E) > 0$. En posant $E_k = E \cap B(0, k)$ alors par continuité monotone de la mesure on peut choisir $k_* \geqslant 1$ tel que $0 < m(E_{k_*}) < \infty$. On pose donc
 		\[
-		\varphi_k := k \chi_{E_{k_+}}, \quad k \geqslant 1
+		\varphi_k := k \chi_{E_{k_*}}, \quad k \geqslant 1
 		\]
 		et donc
 		\[
-		\int_{\Rn} f(x) \, \mathrm dx \geqslant \int_{\Rn} \varphi_k(x) \, \mathrm dx = km(E) \ktoinfty \infty
+		\int_{\Rn} f(x) \dx \geqslant \int_{\Rn} \varphi_k(x) \dx = k\, m(E_{k_*}) \ktoinfty \infty
 		\]
 	\end{enumerate}
 }
 
-\subsection{Théorème de convergence pour l'intégrale de Riemann au cadre des fonctions non-négative}
+\subsection{Théorèmes de convergence pour l'intégrale de Lebesgue dans le cadre des fonctions non-négatives}
 
-\begin{theoreme}[Lemme de Fatou] \label{thm: Lemme de Fatou}
-	Soit $\{f_k\}_{k \geqslant 1}$ une suite de fonctions non-négative et mesurables sur $\Rn$ tel que $f_k \ktoinfty f$, alors on a
+\begin{theoreme}[Lemme de Fatou] \label{thm: Lemme de Fatou}\index{lemme de Fatou}
+	Soit $\{f_k\}_{k \geqslant 1}$ une suite de fonctions non-négatives et mesurables sur $\Rn$ telle que $f_k \ktoinfty f$, alors on a
 	\[
-	\int_{\Rn} f(x) \, \mathrm dx \leqslant \liminf_{k \to \infty} \int_{\Rn} f_k(x) \, \mathrm dx 
+	\int_{\Rn} f(x) \dx \leqslant \liminf_{k \to \infty} \int_{\Rn} f_k(x) \dx 
 	\]
 \end{theoreme}
 
-\prf{Soit $g$ une fonction non-négative, bornée, de support de mesure fini, et $0 \leqslant g \leqslant f$. Alors on pose
+\prf{Soit $g$ une fonction non-négative, bornée, de support de mesure finie, et $0 \leqslant g \leqslant f$. Alors on pose
 	\[
-	\varphi_k = := \min\{g, f_k\}
+	\varphi_k := \min\{g, f_k\}
 	\]
 	qui sont bornées, de support de mesure finie, et avec $\varphi_k \leqslant f_k$. Il suit alors que
 	\[
-	\int_{\Rn} \varphi_k(x) \, \mathrm dx \leqslant \int_{\Rn} f_k(x) \, \mathrm dx 
+	\int_{\Rn} \varphi_k(x) \dx \leqslant \int_{\Rn} f_k(x) \dx 
 	\]
-	Or par hypothèse de convergence $\varphi_k \ktoinfty g$ parce que $g \leqslant f$, et les fonctions $\varphi_k$ sont bornées. Ainsi par le \autoref{thm: Convergece bornée} on a
+	Or par hypothèse de convergence $\varphi_k \ktoinfty g$ parce que $g \leqslant f$, et les fonctions $\varphi_k$ sont bornées. Ainsi par le \autoref{thm: Convergence bornée} on a
 	\[
-	\lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \, \mathrm dx = \int_{\Rn} g(x) \, \mathrm dx
+	\lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \dx = \int_{\Rn} g(x) \dx
 	\]
 	Et donc 
 	\[
-	\int_{\Rn} g(x) \, \mathrm dx = \lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \, \mathrm dx = \liminf_{k \to \infty} \int_{\Rn} \varphi_k(x) \, \mathrm dx \leqslant \liminf_{k \to \infty} \int_{\Rn} f_k(x) \, \mathrm dx 
+	\int_{\Rn} g(x) \dx = \lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \dx = \liminf_{k \to \infty} \int_{\Rn} \varphi_k(x) \dx \leqslant \liminf_{k \to \infty} \int_{\Rn} f_k(x) \dx 
 	\]
 	Finalement, par passage au suprémum le théorème suit.
 }
-\begin{lemme} \label{lem: Convergence d'une suite bornée par f}
-	Soit $0 \leqslant f_k \leqslant f$, une suite de fonction mesurables sur $\Rn$ tel que $f_k \ktoinfty f$, alors on a
+\begin{lemme}[Convergence d'une suite majorée par sa limite] \label{lem: Convergence d'une suite bornée par f}
+	Soit $0 \leqslant f_k \leqslant f$ une suite de fonctions mesurables sur $\Rn$ telle que $f_k \ktoinfty f$, alors on a
 	\[
-	\lim_{k \to \infty} \int_{\Rn} f_k(x) \, \mathrm dx = \int_{\Rn} f(x) \, \mathrm dx
+	\lim_{k \to \infty} \int_{\Rn} f_k(x) \dx = \int_{\Rn} f(x) \dx
 	\]
 \end{lemme}
 
 \prf{Par le \nameref{thm: Lemme de Fatou} et la monotonie de l'intégrale de Lebesgue on a 
 	\[
-	\int_{\Rn} f(x) \, \mathrm dx \leqslant \liminf_{k \to \infty} \int_{\Rn} f_k(x) \, \mathrm dx \et \limsup_{k \to \infty} \int_{\Rn} f_k(x) \, \mathrm dx \leqslant \int_{\Rn} f(x) \, \mathrm dx
+	\int_{\Rn} f(x) \dx \leqslant \liminf_{k \to \infty} \int_{\Rn} f_k(x) \dx \et \limsup_{k \to \infty} \int_{\Rn} f_k(x) \dx \leqslant \int_{\Rn} f(x) \dx
 	\]
 	Donc le lemme suit.
 }
-\begin{theoreme}[Convergence monotone] \label{thm: Convergence monotone}
-	Soit $\{f_k\}_{k \geqslant 1}$ une suite croissante de fonctions mesurables et non-négative	telle que $f_k \ktoinfty f$, alors on a
+\begin{theoreme}[Théorème de convergence monotone] \label{thm: Convergence monotone}\index{theoreme@théorème!de convergence monotone}
+	Soit $\{f_k\}_{k \geqslant 1}$ une suite croissante de fonctions mesurables et non-négatives telle que $f_k \ktoinfty f$, alors on a
 	\[
-	\lim_{k \to \infty} \int_{\Rn} f_k(x) \, \mathrm dx = \int_{\Rn} f(x) \, \mathrm dx
+	\lim_{k \to \infty} \int_{\Rn} f_k(x) \dx = \int_{\Rn} f(x) \dx
 	\]
 \end{theoreme}
 
@@ -367,17 +369,17 @@ et donc ça entraîne bien
 
 \subsection{Intégrale de Lebesgue au cas général}
 
-\begin{definition}
-	Soit $f : \Rn \to [-\infty, \infty]$ une fonction mesurable. Alors $f$ est dit \textbf{intégrable au sens de Lebesgue}, pourvu que $|f|$ est intégrable. Et on pose
+\begin{definition}[Fonction intégrable] \label{def: Fonction intégrable}
+	Soit $f : \Rn \to [-\infty, \infty]$ une fonction mesurable. Alors $f$ est dite \textbf{intégrable au sens de Lebesgue}, pourvu que $|f|$ soit intégrable. Et on pose
 	\[
-	\int_{\Rn} f(x) \, \mathrm dx := \int_{\Rn} f_+(x) \, \mathrm dx - \int_{\Rn} f_-(x) \, \mathrm dx 
+	\int_{\Rn} f(x) \dx := \int_{\Rn} f_+(x) \dx - \int_{\Rn} f_-(x) \dx 
 	\]
 \end{definition}
 
-\begin{lemme}
+\begin{lemme}[Différence de fonctions intégrables] \label{lem: Différence de fonctions intégrables}
 	Si $f = f_1 - f_2$ où les fonctions $f_{1,2}$ sont mesurables, non-négatives et intégrables, alors $f$ est intégrable, et on a
 	\[
-	\int_{\Rn} f(x) \, \mathrm dx = \int_{\Rn} f_1(x) \, \mathrm dx - \int_{\Rn} f_2(x) \, \mathrm dx 
+	\int_{\Rn} f(x) \dx = \int_{\Rn} f_1(x) \dx - \int_{\Rn} f_2(x) \dx 
 	\]
 \end{lemme}
 
@@ -385,28 +387,28 @@ et donc ça entraîne bien
 	\[
 	f = f_+ - f_- = f_1 - f_2
 	\]
-	on en déduit que $f_+ + f_2 = f_- + f_1$, ainsi par la \autoref{prop: propriétés de l'intégrale de Lebesgue pour des fonctions non-négative} on a
+	on en déduit que $f_+ + f_2 = f_- + f_1$, ainsi par la \autoref{prop: Propriétés de l'intégrale de Lebesgue pour des fonctions non-négatives} on a
 	\[
-	\int_{\Rn} f_+ \, \mathrm dx + \int_{\Rn} f_2 \, \mathrm dx = \int_{\Rn} f_- \, \mathrm dx + \int_{\Rn} f_1 \, \mathrm dx 
+	\int_{\Rn} f_+ \dx + \int_{\Rn} f_2 \dx = \int_{\Rn} f_- \dx + \int_{\Rn} f_1 \dx 
 	\]
-	Ce qui entraine bien que
+	Ce qui entraîne bien que
 	\[
-	\int_{\Rn} f_1(x) \, \mathrm dx - \int_{\Rn} f_2(x) \, \mathrm dx = \int_{\Rn} f_+(x) \, \mathrm dx - \int_{\Rn} f_-(x) \, \mathrm dx = \int_{\Rn} f(x) \, \mathrm dx	
+	\int_{\Rn} f_1(x) \dx - \int_{\Rn} f_2(x) \dx = \int_{\Rn} f_+(x) \dx - \int_{\Rn} f_-(x) \dx = \int_{\Rn} f(x) \dx	
 	\]
 }
 
-\begin{proposition}
+\begin{proposition}[Espace des fonctions intégrables] \label{prop: Espace des fonctions intégrables}
 	Les fonctions intégrables au sens de Lebesgue forment un espace vectoriel sur $\R$. Et les propriétés 1. - 4. de la \autoref{prop: Propriétés de l'intégrale de Lebesgue pour des fonctions bornées} s'appliquent aux intégrales de fonctions générales.
 \end{proposition}
 
-\begin{theoreme}[Théorème de convergence dominée] \label{thm: Théorème de convegence dominée}
+\begin{theoreme}[Théorème de convergence dominée] \label{thm: Convergence dominée}\index{theoreme@théorème!de convergence dominée}
 	Soit $f_k : \Rn \to [-\infty, \infty]$ une suite de fonctions mesurables telle que $f_k \ktoinfty f$. S'il existe une fonction $g : \Rn \to [0, \infty]$ intégrable telle que
 	\[
 	\forall k \geqslant 1, \quad |f_k| \leqslant g
 	\]
 	Alors on a la convergence des intégrales
 	\[
-	\int_{\Rn} f_k (x) \, \mathrm dx \ktoinfty \int_{\Rn} f(x) \, \mathrm dx
+	\int_{\Rn} f_k (x) \dx \ktoinfty \int_{\Rn} f(x) \dx
 	\]
 \end{theoreme}
 
@@ -414,64 +416,64 @@ et donc ça entraîne bien
 	\[
 	E_N := \{ x \in \Rn \mid |x| < N \et g(x) \leqslant N\}
 	\]
-	Évidement les ensembles $E_N$ forment une suite croissante, et donc
+	Évidemment les ensembles $E_N$ forment une suite croissante, et donc
 	\[
 	\chi_{E_N} g \to g
 	\]
-	est la limite d'une suite croissante de fonction. Ainsi par le \autoref{thm: Convergence monotone} on a que
+	est la limite d'une suite croissante de fonctions. Ainsi par le \autoref{thm: Convergence monotone} on a que
 	\[
-	\lim_{N \to \infty} \int_{\Rn} \chi_{E_N} g \, \mathrm dx = \int_{\Rn} g \, \mathrm dx < \infty
+	\lim_{N \to \infty} \int_{\Rn} \chi_{E_N} g \dx = \int_{\Rn} g \dx < \infty
 	\]
 	on en déduit que
 	\[
-	\lim_{N \to \infty} \int_{\Rn} \chi_{E_N^c} g \, \mathrm dx = 0
+	\lim_{N \to \infty} \int_{\Rn} \chi_{E_N^c} g \dx = 0
 	\]
 	et donc il existe $N_\varepsilon \in \N$ tel que
 	\[
-	\int_{\Rn}  \chi_{E_N^c} g \, \mathrm dx < \frac\varepsilon3, \quad \forall N \geqslant N_\varepsilon
+	\int_{\Rn}  \chi_{E_N^c} g \dx < \frac\varepsilon3, \quad \forall N \geqslant N_\varepsilon
 	\]
 	Et donc par hypothèse
 	\[
-	\int_{\Rn} \chi_{E_N^c} |f_k| \, \mathrm dx < \frac\varepsilon3 \et \int_{\Rn} \chi_{E_N^c} |f| \, \mathrm dx < \frac\varepsilon3
+	\int_{\Rn} \chi_{E_N^c} |f_k| \dx < \frac\varepsilon3 \et \int_{\Rn} \chi_{E_N^c} |f| \dx < \frac\varepsilon3
 	\]
-	où $N \geqslant N_\varepsilon$. Or le suite $\{\chi_{E_{N_\varepsilon}} f_k\}_{k \geqslant 1}$ est uniformément bornée et de support de mesure finie en $k \geqslant 1$, et donc par le \autoref{thm: Convergece bornée}, on a
+	où $N \geqslant N_\varepsilon$. Or la suite $\{\chi_{E_{N_\varepsilon}} f_k\}_{k \geqslant 1}$ est uniformément bornée et de support de mesure finie en $k \geqslant 1$, et donc par le \autoref{thm: Convergence bornée}, on a
 	\[
-	\lim_{k \to \infty} \int_{\Rn} \chi_{E_{N_\varepsilon}} |f_k - f | \, \mathrm dx = 0
+	\lim_{k \to \infty} \int_{\Rn} \chi_{E_{N_\varepsilon}} |f_k - f | \dx = 0
 	\]
-	Il en suite que pour tout $k \geqslant K_\varepsilon$, on a
+	Il s'ensuit qu'il existe $K_\varepsilon$ tel que pour tout $k \geqslant K_\varepsilon$, on a
 	\[
-	\int_{\Rn} \chi_{\E_{N_\varepsilon}} |f_k - f |\, \mathrm dx < \frac\varepsilon3
+	\int_{\Rn} \chi_{E_{N_\varepsilon}} |f_k - f |\dx < \frac\varepsilon3
 	\]
 	Ce qui nous donne finalement, pourvu que $k \geqslant K_\varepsilon$,
 	\begin{align*}
-	\int_{\Rn} |f_k - f| \, \mathrm dx &= \int_{\Rn} \chi_{E_{N_\varepsilon}} |f_k - f| \, \mathrm dx + \int_{\Rn} \chi_{E_{N_\varepsilon}^c} |f_k - f| \, \mathrm dx \\
-										& \leqslant \int_{\Rn} \chi_{E_{N_\varepsilon}} |f_k - f| \, \mathrm dx + \int_{\Rn} \chi_{E_{N_\varepsilon}^c} |f_k| \, \mathrm dx + \int_{\Rn} \chi_{E_{N_\varepsilon}^c} |f| \, \mathrm dx \\
+	\int_{\Rn} |f_k - f| \dx &= \int_{\Rn} \chi_{E_{N_\varepsilon}} |f_k - f| \dx + \int_{\Rn} \chi_{E_{N_\varepsilon}^c} |f_k - f| \dx \\
+										& \leqslant \int_{\Rn} \chi_{E_{N_\varepsilon}} |f_k - f| \dx + \int_{\Rn} \chi_{E_{N_\varepsilon}^c} |f_k| \dx + \int_{\Rn} \chi_{E_{N_\varepsilon}^c} |f| \dx \\
 										& < \varepsilon
 	\end{align*}
 	et donc le théorème suit.
 }
 
-\section{l'espace $\L1$}
+\section{L'espace $\L1$}
 
-\begin{definition}
-	Soit $\mathcal L^1(\Rn)$ l'ensemble des fonctions $f : \Rn \to \C$ mesurable telle que
+\begin{definition}[Espace $L^1$] \label{def: Espace L1}\index{espace!L1@$L^1$}
+	Soit $\mathcal L^1(\Rn)$ l'ensemble des fonctions $f : \Rn \to \C$ mesurables telles que
 	\[
 	\int_{\Rn} |f(x)| \dx < + \infty
 	\]
 	Alors on définit l'espace $\L1$ comme
 	\[
-	\L1 = \mathcal L^(\Rn) / \sim 
+	\L1 = \mathcal L^1(\Rn) / \sim 
 	\]
 	où $f \sim g$ si $f = g$ p.p.
 \end{definition}
 
-\begin{proposition}
-	Alors $\L1$ est un espace vectoriel normé muni de la norme $\nl1{\cdot}$.
+\begin{proposition}[$L^1$ est un espace normé] \label{prop: L1 est un espace normé}
+	L'espace $\L1$ est un espace vectoriel normé muni de la norme $\nl1{\cdot}$.
 \end{proposition}
 
 \prf{En effet, on a bien
 	\[
-	\nl1{f + g} = \int_{\Rn} |f+g| \dx \leqslant \int_{\Rn} |f| \dx + \int_{\Rn} |g| \dx = \nl1f + \nl1g
+	\nl1{f + g} = \int_{\Rn} |f+g| \dx\leqslant \int_{\Rn} |f| \dx + \int_{\Rn} |g| \dx = \nl1f + \nl1g
 	\]
 	ainsi que
 	\[
@@ -481,7 +483,7 @@ et donc ça entraîne bien
 }
 
 
-\begin{theoreme}[Complétude] \label{thm: Completude de L1}
+\begin{theoreme}[Complétude de $L^1$] \label{thm: Complétude de L1}\index{espace!de Banach}
 	L'espace $\L1$, muni de la norme $\nl1\cdot$ est complet, et donc forme un espace de Banach.
 \end{theoreme}
 
@@ -489,25 +491,25 @@ et donc ça entraîne bien
 	\[
 	\lim_{k \to \infty} \nl1{f_k-f} = 0
 	\]
-	Comme la suite des $f_k$ est de Cauchy, on peut extraire une suite-suite $\{f_{n_k}\}_{k \geqslant1}$ telle que
+	Comme la suite des $f_k$ est de Cauchy, on peut extraire une sous-suite $\{f_{n_k}\}_{k \geqslant1}$ telle que
 	\[
 	\forall k \geqslant 1, \quad \nl1{f_{n_{k+1}} - f_{n_k}} < 2^{-k}
 	\]
 	On pose
 	\[
-	g_j := |f_{n_1}| + \sum_{l=1}^j |f_{n_{j+1}} - f_{n_l}|, \quad j \geqslant 1
+	g_j := |f_{n_1}| + \sum_{l=1}^j |f_{n_{l+1}} - f_{n_l}|, \quad j \geqslant 1
 	\]
 	Il est claire que la suite $g_j$ est croissante, non-négative, et mesurable, et donc par le \autoref{thm: Convergence monotone}, on a
 	\[
-	\lim_{j \to \infty} \int_{\Rn} g_j(x) \dx = \int_{\Rn} g(x) \, \mathrm dx
+	\lim_{j \to \infty} \int_{\Rn} g_j(x) \dx = \int_{\Rn} g(x) \dx
 	\]
-	où $g := \lim_{j \to \infty} g_j$. Mais par définit de $g_j$ on a
+	où $g := \lim_{j \to \infty} g_j$. Mais par définition de $g_j$ on a
 	\[
-	\int_{\Rn} g_j(x) \dx \leqslant \nl1{f_{n_1}} + \sum_{l=1}^j 2^{-l} < \nl1{f_{n_1}} + 1
+	\int_{\Rn} g_j(x) \dx\leqslant \nl1{f_{n_1}} + \sum_{l=1}^j 2^{-l} < \nl1{f_{n_1}} + 1
 	\]
-	Ainsi la fonction $g = |f_{n_1}| + \sum_{l=1}^\infty |f_{n_{j+1}} - f_{n_l}|$ est intégrable. Alors par la \autoref{prop: propriétés de l'intégrale de Lebesgue pour des fonctions non-négative} on ne déduit que
+	Ainsi la fonction $g = |f_{n_1}| + \sum_{l=1}^\infty |f_{n_{l+1}} - f_{n_l}|$ est intégrable. Alors par la \autoref{prop: Propriétés de l'intégrale de Lebesgue pour des fonctions non-négatives} on en déduit que
 	\[
-	|f_{n_1}(x)| + \sum_{l=1}^\infty |f_{n_{j+1}}(x) - f_{n_l}(x)| < \infty
+	|f_{n_1}(x)| + \sum_{l=1}^\infty |f_{n_{l+1}}(x) - f_{n_l}(x)| < \infty
 	\]
 	presque partout. Pour un tel $x$ où on a convergence, la série
 	\[
@@ -517,17 +519,17 @@ et donc ça entraîne bien
 	\[
 	\lim_{j \to \infty} \nl1{f - f_{n_{j+1}}} = 0
 	\]
-	par le \autoref{thm: Théorème de convegence dominée}, puisque
+	par le \autoref{thm: Convergence dominée}, puisque
 	\[
 	\forall j \geqslant 1, \quad |f_{n_{j+1}}| \leqslant g
 	\]
 	et $g$ est intégrable. Finalement soit $\varepsilon > 0$, on choisit $N_\varepsilon \in \N$ assez grand tel que
 	\[
-	\forall p,q \geqslant N_\varepsilon, \quad \nl1{f_p - f_q} \frac\varepsilon2
+	\forall p,q \geqslant N_\varepsilon, \quad \nl1{f_p - f_q} < \frac\varepsilon2
 	\]
-	De plus par convergence de la suite $\{f_{n_j}\}$ vers $f$, il existe $k \geqslant N_\varepsilon$ et $n_{j_\varepsilon} > k$ tel que
+	Soit maintenant $k \geqslant N_\varepsilon$. Par convergence de la suite $\{f_{n_j}\}$ vers $f$, il existe $j_\varepsilon$ avec $n_{j_\varepsilon} \geqslant N_\varepsilon$ tel que
 	\[
-	\nl1{f - f_{n_\varepsilon}} < \frac\varepsilon2
+	\nl1{f - f_{n_{j_\varepsilon}}} < \frac\varepsilon2
 	\]
 	Et donc on conclut que
 	\[
@@ -538,36 +540,36 @@ et donc ça entraîne bien
 
 \subsection{Sous-espace dense dans $\L1$}
 
-\begin{proposition} \label{prop: Sous-espace dense dans L1}
+\begin{proposition}[Sous-espaces denses dans $L^1$] \label{prop: Sous-espace dense dans L1}\index{densite@densité!dans $L^1$}
 	Les espaces de fonctions suivants sont denses dans $\L1$ : 
 	\begin{enumerate}
 		\item Les fonctions simples,
 		\item Les combinaisons linéaires de fonctions caractéristiques de boîtes rectangulaires,
-		\item Les fonctions continues de support compacte, $C_c^0(\Rn)$.
+		\item Les fonctions continues de support compact, $C_c^0(\Rn)$.
 	\end{enumerate}
 \end{proposition}
 
 \prf{\begin{enumerate}
-		\item On traite que le cas de $f$ réel. De plus en utilisant la représentation $f = f_+ - f_1$, on est réduit au cas $f \geqslant 0$. D'après le \autoref{lem: suite de fonctions mesurables} il existe une suite croissante $\{\varphi_k\}_{k \geqslant 1}$ de fonctions simples non-négatives telle que
+		\item On ne traite que le cas de $f$ réel. De plus en utilisant la représentation $f = f_+ - f_-$, on est réduit au cas $f \geqslant 0$. D'après le \autoref{lem: Approximation d'une fonction positive par des fonctions simples} il existe une suite croissante $\{\varphi_k\}_{k \geqslant 1}$ de fonctions simples non-négatives telle que
 		\[
-		\varphi \ktoinfty f
+		\varphi_k \ktoinfty f
 		\]
 		et donc par le \autoref{thm: Convergence monotone} on en déduit que
 		\[
 		\nl1f = \int_{\Rn} f(x) \dx = \lim_{k \to \infty} \int_{\Rn} \varphi_k(x) \dx
 		\]
-		et comme $0 \leqslant \varphi_K \leqslant f$ ceci implique que
+		et comme $0 \leqslant \varphi_k \leqslant f$ ceci implique que
 		\[
 		\lim_{k \to \infty} \nl1{f - \varphi_k} = \lim_{k \to \infty} \int_{\Rn} f - \varphi_k \dx = \lim_{k \to \infty} \left( \int_{\Rn} f(x) \dx - \int_{\Rn} \varphi_k(x) \dx\right) = 0 
 		\]
 		
-		\item D'après le point 1., il suffit de montrer que tout fonction simples peut être approximée par des combinaisons linéaires de fonctions caractéristique de boîtes rectangulaires, et de suite que $\chi_E$ peut être approximé ainsi, où $E$ est mesurable et de mesure finie. Par définition de la mesure \autoref{def: Mesure de Lebesgue}, étant donné $\varepsilon > 0$, il existe une collection de cube $\{Q_j\}_{j \geqslant 1}$ telle que
+		\item D'après le point 1., il suffit de montrer que toute fonction simple peut être approximée par des combinaisons linéaires de fonctions caractéristiques de boîtes rectangulaires, et de suite que $\chi_E$ peut être approximé ainsi, où $E$ est mesurable et de mesure finie. Par définition de la mesure \autoref{def: Mesure de Lebesgue}, étant donné $\varepsilon > 0$, il existe une collection de cubes $\{Q_j\}_{j \geqslant 1}$ telle que
 		\[
 		E \subset \bigcup_j Q_j \et \sum_j \Vol Q_j < m(E) + \frac\varepsilon4
 		\]
 		Soit $N \in \N$ tel que $\sum_{j \geqslant N+1} \Vol Q_j < \frac{\varepsilon}4$. On a alors que
 		\[
-		m \Bigg(\bigcup_{j=1}^N \backslash E\Bigg) < \frac\varepsilon4 \et m \Bigg( E \backslash \bigcup_{j=1}^N Q_j \Bigg) < \frac\varepsilon4
+		m \Bigg(\bigcup_{j=1}^N Q_j \backslash E\Bigg) < \frac\varepsilon4 \et m \Bigg( E \backslash \bigcup_{j=1}^N Q_j \Bigg) < \frac\varepsilon4
 		\]
 		ce qui implique que
 		\[
@@ -577,7 +579,7 @@ et donc ça entraîne bien
 		\[
 		\bigcup_{j=1}^N Q_j = \bigcup_{l=1}^M R_l
 		\]
-		pour une collection $\{R_l\}_{l=1}^M$ de boîtes rectangulaires presque disjointes, et de la remplacer par des boîtes rectangulaires un peu plus petites et disjointes $\{ \tilde R_l\}_{l=1}^M$, de telle que manière que
+		pour une collection $\{R_l\}_{l=1}^M$ de boîtes rectangulaires presque disjointes, et de la remplacer par des boîtes rectangulaires un peu plus petites et disjointes $\{ \tilde R_l\}_{l=1}^M$, de telle manière que
 		\[
 		\nl1{\chi_{\bigcup_{j=1}^N Q_j} - \sum_{l=1}^M\chi_{\tilde R_l}} < \frac\varepsilon2
 		\]
@@ -586,7 +588,7 @@ et donc ça entraîne bien
 		\nl1{\chi_E - \sum_{l=1}^M \chi_{\tilde R_l}} \leqslant \nl1{\chi_E - \chi_{\bigcup_{j=1}^N Q_j}} + \nl1{\chi_{\bigcup_{j=1}^N Q_j} - \sum_{l=1}^M\chi_{\tilde R_l}} < \varepsilon
 		\]
 		
-		\item D'après le point 2., il suffit d'approximer des fonctions caractéristiques de boîtes rectangulaires par des fonctions dans $C_c^0(\Rn)$. En dimension $1$, si $I = [a,b]$, étant donnée $\varepsilon > 0$, on peut approximer la fonction caractéristique $\chi_I$ par la fonction continue et de support compact
+		\item D'après le point 2., il suffit d'approximer des fonctions caractéristiques de boîtes rectangulaires par des fonctions dans $C_c^0(\Rn)$. En dimension $1$, si $I = [a,b]$, étant donné $\varepsilon > 0$, on peut approximer la fonction caractéristique $\chi_I$ par la fonction continue et de support compact
 		\begin{figure}[H]
 		\centering
 		\begin{tikzpicture}[scale=1.2]
@@ -624,28 +626,28 @@ et donc ça entraîne bien
 		\[
 		\nl1{\chi_I - \phi} = \varepsilon
 		\]
-		En dimension $n \geqslant 2$, on peut utiliser un produit de fonction comme $\phi$ par rapport à chaque coordonnée pour approximer $\chi_R$.
+		En dimension $n \geqslant 2$, on peut utiliser un produit de fonctions comme $\phi$ par rapport à chaque coordonnée pour approximer $\chi_R$.
 	\end{enumerate}
 }
 
 \subsection{Applications; propriétés d'invariance et de continuité}
 
-\begin{theoreme} \label{thm: Invariance de l'intégrale de Lebesgue par isométrie}
+\begin{theoreme}[Invariance de l'intégrale par isométrie] \label{thm: Invariance de l'intégrale de Lebesgue par isométrie}
 	Soit $T : \Rn \to \Rn$ une isométrie de $\Rn$. Alors si on pose
 	\[
 	\phi_T(x) := \phi(Tx)
 	\]
-	pour tout fonction $\phi : \Rn \to \C$, on que si $\phi$ est intégrable, alors $\phi_T$ l'est aussi et 
+	pour toute fonction $\phi : \Rn \to \C$, on a que si $\phi$ est intégrable, alors $\phi_T$ l'est aussi et 
 	\[
 	\int_{\Rn} \phi_T(x) \dx = \int_{\Rn} \phi(x) \dx
 	\]
 	En particulier, on a $\nl1{\phi_T} = \nl1\phi$ et donc $T$ induit une isométrie de $\L1$.
 \end{theoreme}
-\prf{Il suffit de traiter le cas réel, et en écrivant $\phi = \phi_+ - \phi_-$, on réduit au cas de $\phi$ non-négative. Supposons que le théorème soit vrai pour les fonctions mesurables, bornées et de support compacte, alors on écrit
+\prf{Il suffit de traiter le cas réel, et en écrivant $\phi = \phi_+ - \phi_-$, on réduit au cas de $\phi$ non-négative. Supposons que le théorème soit vrai pour les fonctions mesurables, bornées et de support compact, alors on écrit
 	\[
 	\phi = \lim_{k \to \infty} \phi_k, \quad \text{où} \quad \phi_k(x) = \chi_{|x|< k} \min\{k, \phi(x)\},
 	\]
-	On a que $\phi_{k, T}$ est une suite de fonction croissante, de support compacte et, mesurable et avec $\int_{\Rn} \phi_{k, T}(x) \dx = \int_{\Rn} \phi_k(x) \dx$ par hypothèse. Et donc par le \autoref{thm: Convergence monotone}, on a que
+	On a que $\phi_{k, T}$ est une suite de fonctions croissante, de support compact et mesurables, et avec $\int_{\Rn} \phi_{k, T}(x) \dx = \int_{\Rn} \phi_k(x) \dx$ par hypothèse. Et donc par le \autoref{thm: Convergence monotone}, on a que
 	\[
 	\phi_T = \lim_{k \to \infty} \phi_{k,T}
 	\]
@@ -653,11 +655,11 @@ et donc ça entraîne bien
 	\[
 	\int_{\Rn} \phi_T(x) \dx = \lim_{k \to \infty} \int_{\Rn} \phi_{k, T}(x) \dx = \lim_{k \to \infty} \int_{\Rn} \phi_k(x) \dx = \int_{\Rn} \phi(x) \dx
 	\]
-	Il reste donc à montrer que le théorème est vrai pour $\phi$ mesurable, borné et de support compacte. Par la \autoref{prop: Sous-espace dense dans L1}, il existe une suite de fonction $\{ \psi_k\}_{k \geqslant 1} \subset C^0_c(\Rn)$ telle que
+	Il reste donc à montrer que le théorème est vrai pour $\phi$ mesurable, bornée et de support compact. Par la \autoref{prop: Sous-espace dense dans L1}, il existe une suite de fonctions $\{ \psi_k\}_{k \geqslant 1} \subset C^0_c(\Rn)$ telle que
 	\[
 	\lim_{k \to \infty} \nl1{\psi_k - \phi} = 0
 	\]
-	Si $|\phi| \leqslant M$, on peut modifier les $\psi_k$ si nécessaire pour avoir $|\psi_k| \leqslant M$ pour tout $k$, et d'avoir les support dans un boule fixe. En choisissant une sous-suite des $\psi_k$ comme dans la preuve du \autoref{thm: Completude de L1}, on peut supposer que $\psi_k \to \phi$ p.p Mais comme l'intégrale de Lebesgue coïncide avec celle de Riemann pour des fonctions continues de support compacte, et que l'intégrale de Riemann est invariant sous $T$, on a que 
+	Si $|\phi| \leqslant M$, on peut modifier les $\psi_k$ si nécessaire pour avoir $|\psi_k| \leqslant M$ pour tout $k$, et d'avoir les supports dans une boule fixe. En choisissant une sous-suite des $\psi_k$ comme dans la preuve du \autoref{thm: Complétude de L1}, on peut supposer que $\psi_k \to \phi$ p.p. Mais comme l'intégrale de Lebesgue coïncide avec celle de Riemann pour des fonctions continues de support compact, et que l'intégrale de Riemann est invariante sous $T$, on a que 
 	\[
 	\phi_T = \lim_{k \to \infty} \psi_{k, T}
 	\]
@@ -665,7 +667,7 @@ et donc ça entraîne bien
 	\[
 	\int_{\Rn} \phi_T(x) \dx = \lim_{k \to \infty} \int_{\Rn} \psi_{k, T}(x) \dx = \lim_{k \to \infty} \int_{\Rn} \psi_k(x) \dx = \int_{\Rn} \phi(x) \dx.
 	\]
-	où on a utilisé le \autoref{thm: Convergece bornée}.
+	où on a utilisé le \autoref{thm: Convergence bornée}.
 }
 
 
@@ -674,7 +676,7 @@ et donc ça entraîne bien
 \section{Fubini et Tonelli}
 
 \subsection{Fubini}
-Soit $f$ une fonction intégrale sur $\Rn$ avec $n = n_1 + n_2$, on pose
+Soit $f$ une fonction intégrable sur $\Rn$ avec $n = n_1 + n_2$, on pose
 \[
 f(x) = f(x_1, x_2), \quad x_1 \in \R^{n_1}, x_2 \in \R^{n_2}
 \]
@@ -683,19 +685,19 @@ On se demande dans quel cas on peut écrire
 \int_{\Rn} f(x) \dx = \int_{\R^{n_1}} \int_{\R^{n_2}} f(x_1, x_2) \, \mathrm dx_2 \mathrm d x_1
 \]
 
-\begin{lemme} \label{lem: invariance de Fubini par linéarité}
+\begin{lemme}[Stabilité de la conclusion de Fubini par combinaison linéaire] \label{lem: invariance de Fubini par linéarité}
 	Si $\{f_k\}_{k=1}^N$ est une collection finie de fonctions satisfaisant la conclusion de Fubini, alors toute combinaison linéaire des $f_k$ la satisfait aussi.
 \end{lemme}
 
-\prf{Soit $\mathcal E_k \subset \R^{n_1}$ l'ensemble de mesure nulle tel que si $x_1 \in E_k^c$ la fonction $x_2 \mapsto f_{k_1, x_1} (x_2)$ satisfait les conclusions de Fubini. Alors 
+\prf{Soit $\mathcal E_k \subset \R^{n_1}$ l'ensemble de mesure nulle tel que si $x_1 \in \mathcal E_k^c$ la fonction $x_2 \mapsto f_{k, x_1} (x_2)$ satisfait les conclusions de Fubini. Alors 
 	\[
 	\mathcal E := \bigcup_{k=1}^N \mathcal E_k
 	\]
 	est de mesure nulle, et si
 	\[
-	x_1 \in E^c \et f := \sum_{k=1}^N \alpha_k f_k
+	x_1 \in \mathcal E^c \et f := \sum_{k=1}^N \alpha_k f_k
 	\]
-	avec $\alpha_j \in \R$, alors $f_{x_1}(x_2) = f(x_1, x_2)$ est intégrable, la fonction
+	avec $\alpha_k \in \R$, alors $f_{x_1}(x_2) = f(x_1, x_2)$ est intégrable, la fonction
 	\[
 	x_1 \mapsto \int_{\R^{n_2}} f_{x_1}(x_2) \, \mathrm d x_2 = \sum_{k=1}^N \alpha_k \int_{\R^{n_2}} f_{k, x_1}(x_2) \, \mathrm d x_2
 	\]
@@ -708,11 +710,11 @@ On se demande dans quel cas on peut écrire
 	\end{align*}
 }
 
-\begin{lemme}
-	Si $\{f_k\}_{k=1}^N$ est une collection monotone finie de fonctions satisfaisant la conclusion de Fubini telle que $f_k \to f$, où $f$ est intégrable sur $\Rn$. Alors $f$ satisfait les conclusions de Fubini.
+\begin{lemme}[Stabilité de la conclusion de Fubini par limite monotone] \label{lem: Stabilité de Fubini par limite monotone}
+	Si $\{f_k\}_{k \geqslant 1}$ est une suite monotone de fonctions satisfaisant la conclusion de Fubini telle que $f_k \to f$, où $f$ est intégrable sur $\Rn$. Alors $f$ satisfait les conclusions de Fubini.
 \end{lemme}
 
-\begin{theoreme} \label{thm: Théorème de Fubini}
+\begin{theoreme}[Théorème de Fubini] \label{thm: Théorème de Fubini}\index{theoreme@théorème!de Fubini}
 	Soit $n = n_1 + n_2$, et $f(x) = f(x_1, x_2) : \R^{n_1 + n_2} \to [-\infty, \infty]$ une fonction intégrable. Alors on a les conclusions suivantes
 	\begin{enumerate}
 		\item La fonction $f_{x_1} (x_2) := f(x_1, x_2)$ est intégrable sur $\R^{n_2}$ pour presque tout $x_1 \in \R^{n_1}$,
@@ -721,14 +723,14 @@ On se demande dans quel cas on peut écrire
 		\[
 		\int_{\Rn} f(x) \dx = \int_{\R^{n_1}} \int_{\R^{n_2}} f(x_1, x_2) \, \mathrm dx_2 \mathrm d x_1
 		\]
-		\item On a le même conclusion si on change $x_1$ et $x_2$.
+		\item On a la même conclusion si on change $x_1$ et $x_2$.
 	\end{enumerate}
 \end{theoreme}
 
 
 \subsection{Tonelli}
 
-\begin{theoreme} \label{thm: Tonelli}
+\begin{theoreme}[Théorème de Tonelli] \label{thm: Tonelli}\index{theoreme@théorème!de Tonelli}
 	Soit $f: \Rn = \R^{n_1 + n_2} \to [0, \infty]$ une fonction mesurable, alors
 		\begin{enumerate}
 		\item La fonction $f_{x_1} (x_2) := f(x_1, x_2)$ est mesurable sur $\R^{n_2}$ pour presque tout $x_1 \in \R^{n_1}$,
@@ -749,7 +751,7 @@ On se demande dans quel cas on peut écrire
 	\[
 	E := \bigcup_{k \geqslant 1} E_k
 	\]
-	alors $f_{k, x_1}(x_2)$ est intégrable pour tout $x_1 \in E^c$, pour tout $k \geqslant 1$, et on  a
+	alors $f_{k, x_1}(x_2)$ est intégrable pour tout $x_1 \in E^c$, pour tout $k \geqslant 1$, et on a
 	\[
 	\int_{\Rn} f_k(x) \dx = \int_{\R^{n_1}} \int_{\R^{n_2}} f_{k, x_1}(x_2) \, \mathrm dx_2 \mathrm d x_1
 	\]
@@ -769,14 +771,14 @@ On se demande dans quel cas on peut écrire
 
 \subsection{Une application}
 
-\begin{proposition} \label{prop: norme d'algèbre sur L1}
+\begin{proposition}[Convolution dans $L^1$] \label{prop: norme d'algèbre sur L1}\index{convolution}
 	Soient $f,g : \Rn \to ]- \infty, \infty[$ deux fonctions en $\L1$. Alors la fonction
 	\[
 	(f * g)(x) := \int_{\Rn} f(x-y) g(y) \dy
 	\]
 	est intégrable, avec 
 	\[
-	\int_{\Rn} (f*g)(x) \dx = \left( \int_{\Rn} f(x) \dx \right)\left( \int_{\Rn} g(x) \dx \right)
+	\int_{\Rn} (f*g)(x) \dx = \left( \int_{\Rn} f(x) \dx\right)\left( \int_{\Rn} g(x) \dx\right)
 	\]
 	Enfin, on a
 	\[
@@ -784,21 +786,21 @@ On se demande dans quel cas on peut écrire
 	\]
 \end{proposition}
 
-\prf{La fonction qui envoie $(x,y) \in \R^n \times \Rn$ en $g(y)$ est mesurable, ainsi que la fonction qui envoie $(x,y) \in \Rn \times \Rn$ en $f(x-y)$. Et donc d'après le \autoref{lem : somme et produit de fonctions mesurables}, les fonctions
+\prf{La fonction qui envoie $(x,y) \in \R^n \times \Rn$ en $g(y)$ est mesurable, ainsi que la fonction qui envoie $(x,y) \in \Rn \times \Rn$ en $f(x-y)$. Et donc d'après le \autoref{lem: Somme et produit de fonctions mesurables}, les fonctions
 	\[
 	(x,y) \mapsto f(x-y) g(y) \et (x,y) \mapsto |f(x-y) g(y)|
 	\]
-	sont mesurable, et donc d'après le \autoref{thm: Tonelli} on a
+	sont mesurables, et donc d'après le \autoref{thm: Tonelli} on a
 	\begin{align*}
-		\int_{\Rn \times \Rn} |f(x-y) g(y)| \dx\dy &= \int_{\Rn} \int_{\Rn} |f(x-y) g(y)| \dx \dy \\ &= \int_{\Rn} |g(y)| \left( \int_{\Rn} |f(x-y)| \dx \right) \dy \\ &= \nl1g \nl1f
+		\int_{\Rn \times \Rn} |f(x-y) g(y)| \dx\dy&= \int_{\Rn} \int_{\Rn} |f(x-y) g(y)| \dx\dy\\ &= \int_{\Rn} |g(y)| \left( \int_{\Rn} |f(x-y)| \dx\right) \dy\\ &= \nl1g \nl1f
 	\end{align*}
-	où on a utilisé \autoref{thm: Invariance de l'intégrale de Lebesgue par isométrie}. Il suit que la fonction $(x,y) \mapsto f(x-y) g(y)$ est intégrable, et la \autoref{thm: Théorème de Fubini} donne la conclusion.
+	où on a utilisé le \autoref{thm: Invariance de l'intégrale de Lebesgue par isométrie}. Il suit que la fonction $(x,y) \mapsto f(x-y) g(y)$ est intégrable, et le \autoref{thm: Théorème de Fubini} donne la conclusion.
 }
 
-\section{L'espace $\L2$.} 
+\section{L'espace $\L2$}
  
-\begin{definition}
-	Soit $\mathcal L^2(\Rn)$ l'ensemble des fonctions $f : \Rn \to \C$ mesurable telle que
+\begin{definition}[Espace $L^2$] \label{def: Espace L2}\index{espace!L2@$L^2$}
+	Soit $\mathcal L^2(\Rn)$ l'ensemble des fonctions $f : \Rn \to \C$ mesurables telles que
 	\[
 	\int_{\Rn} |f(x)|^2 \dx < + \infty
 	\]
@@ -809,8 +811,8 @@ On se demande dans quel cas on peut écrire
 	où $f \sim g$ si $f = g$ p.p.
 \end{definition}
 
-\begin{lemme}
-	L'ensemble $\L2$ est un $\C$-espace vectoriel
+\begin{lemme}[$L^2$ est un espace vectoriel] \label{lem: L2 est un espace vectoriel}
+	L'ensemble $\L2$ est un $\C$-espace vectoriel.
 \end{lemme}
 
 \prf{Ceci découle du fait que pour tout $\alpha, \beta \in \C$, on a
@@ -819,8 +821,8 @@ On se demande dans quel cas on peut écrire
 	\]
 }
 
-\begin{theoreme}
-	L'espace $\L2$, muni de la norme $\nl2\cdot$ est une espace de Hilbert.
+\begin{theoreme}[$L^2$ est un espace de Hilbert] \label{thm: L2 est un espace de Hilbert}\index{espace!de Hilbert}
+	L'espace $\L2$, muni de la norme $\nl2\cdot$ est un espace de Hilbert.
 \end{theoreme}
 
-\prf{La preuve est analogue à celle du \autoref{thm: Completude de L1}.}
+\prf{La preuve est analogue à celle du \autoref{thm: Complétude de L1}.}

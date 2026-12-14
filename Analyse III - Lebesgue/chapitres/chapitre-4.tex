@@ -12,7 +12,7 @@ de classe $C^\infty$ et telle que
 \[
 \forall n \in \N, \quad f^{(n)}(0) = f^{(n)}(1)
 \]
-Dont on munit le \emph{produit scalaire} suivant
+que l'on munit du \emph{produit scalaire}\index{produit scalaire} suivant
 \[
 \langle f, g \rangle := \int_0^1 f \bar g \dx.
 \] 
@@ -20,26 +20,26 @@ On considère l'opérateur suivant
 \[
 T(f) := \partial_{xx} f
 \]
-or il est facile de voir que
+Or il est facile de voir que
 \[
 \langle T(f), g \rangle = \int_0^1 T(f) \bar g \dx = \int_0^1 f \overline{\partial_{xx} g} \dx = \langle f, T(g) \rangle,
 \]
-ainsi l'opérateur $T$ est analogue à un opérateur hermitien, et donc par analogie avec les espaces vectoriels de dimension fini, on se demande si $V$ possède une base orthonormale formée de vecteur propre de $T$. Mais par d'après définition de $T$ on a
+ainsi l'opérateur $T$ est analogue à un opérateur hermitien, et donc par analogie avec les espaces vectoriels de dimension finie, on se demande si $V$ possède une base orthonormale formée de vecteurs propres de $T$. Mais d'après la définition de $T$ on a
 \[
-\partial_{xx} f = \lambda f \iff f(x) = e^{\alpha x}
+\partial_{xx} f = \lambda f \iff f(x) = A e^{\alpha x} + B e^{-\alpha x}, \quad A, B \in \C
 \]
-où $\alpha \in \C$ avec $\alpha^2 = \lambda$. Or $f$ doit être périodique, et donc on peut conclure que toute \textbf{fonction propre} de $\partial_{xx}$ dans $V$ est de la forme
+où $\alpha \in \C$ avec $\alpha^2 = \lambda$ (et $f(x) = A + Bx$ si $\lambda = 0$). Or $f$ doit être périodique, ce qui impose $\alpha \in 2 \pi i \Z$ (et $B = 0$ si $\lambda = 0$), et donc on peut conclure que les \textbf{fonctions propres}\index{fonction!propre} de $\partial_{xx}$ dans $V$ sont les combinaisons linéaires des fonctions
 \[
 f_n(x) = e^{2\pi i nx}, \quad \lambda_n = -4 \pi^2 n^2, \qquad n \in \Z
 \]
-On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \textbf{tore} $\To$ définit par
+On peut aussi identifier $V$ comme l'espace des fonctions $C^\infty$ sur le \textbf{tore}\index{tore} $\To$ défini par
 \[
 \To = [0,1]/\sim \quad \text{où}  \quad 0 \sim 1
 \]
 
 
-\begin{lemme}
-	La collection de fonctions $\{e^{2\pi in x}\}_{n \in \Z}$ est orthonormal par rapport à $\langle \cdot, \cdot \rangle$
+\begin{lemme}[Orthonormalité des exponentielles] \label{lem: Orthonormalité des exponentielles}
+	La collection de fonctions $\{e^{2\pi in x}\}_{n \in \Z}$ est orthonormale par rapport à $\langle \cdot, \cdot \rangle$.
 \end{lemme}
 
 \prf{En effet on a
@@ -52,10 +52,10 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\]
 }
 
-\subsection{Séries de Fourier sur le Tore}
+\subsection{Séries de Fourier sur le tore}
 
-\begin{definition}[Série de Fourier]
-	Soit $f \in L^1([0,1])$, alors on définit sa \textbf{série de Fourier} comme
+\begin{definition}[Série de Fourier] \label{def: Série de Fourier}
+	Soit $f \in L^1([0,1])$, alors on définit sa \textbf{série de Fourier}\index{serie@série de Fourier} comme
 	\[
 	Sf(x) = \sum_{n \in \Z} \hat f(n) e^{2\pi i nx}
 	\]
@@ -66,10 +66,10 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 \end{definition}
 
 
-\begin{proposition}[Riemann-Lebesgue] \label{prop: Riemann-Lebesgue}
-	L'application $f \in L^1(\To) \mapsto \{\hat f(n)\}_{n \in \Z}$ à son image inclus dans
+\begin{proposition}[Lemme de Riemann-Lebesgue] \label{prop: Riemann-Lebesgue}\index{lemme de Riemann-Lebesgue}
+	L'application $f \in L^1(\To) \mapsto \{\hat f(n)\}_{n \in \Z}$ a son image incluse dans
 	\[
-	l^\infty := \Big \{ \{c_n\}_{n \in \Z} \subset \C \mid \lim_{|n| \to \infty} |c_n| = 0 \Big\}
+	c_0 := \Big \{ \{c_n\}_{n \in \Z} \subset \C \mid \lim_{|n| \to \infty} |c_n| = 0 \Big\}
 	\]
 	De plus on a l'inégalité,
 	\[
@@ -79,44 +79,44 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 
 \prf{Premièrement on remarque que
 	\[
-	|\hat f(n)| = \left| \int_0^1 f(x) e^{2 \pi inx} \dx \right| \leqslant \int_0^1 |f(x)| \dx = \nf f 1.
+	|\hat f(n)| = \left| \int_0^1 f(x) e^{-2 \pi inx} \dx\right| \leqslant \int_0^1 |f(x)| \dx = \nf f 1.
 	\]
 	Étant donné $\varepsilon > 0$, soit $g \in C^1(\To)$ tel que 
 	\[
 	\nf{f -g}{1} < \frac\varepsilon2
 	\]
-	Ensuite, par intégration par partie on remarque que
+	Ensuite, par intégration par parties on remarque que
 	\[
 	|\hat g(n)| = \left| \frac{1}{2\pi i n} \int_0^1 g'(x) e^{-2\pi inx} \dx\right| \leqslant \frac1{2 \pi |n|}\nf{g'}1, \quad n \neq 0
 	\]
 	Donc on conclut que	$|\hat g(n)| < \frac\varepsilon2$ pour $|n| > N_\varepsilon$. Enfin, on peut conclure avec
 	\[
-	|\hat f(n)| \leqslant |\hat f(n) - \hat g(n)| + |\hat g(n)|	\leqslant \nf{f -g} + |\hat g(n)| < \varepsilon, \quad |n| > N_\varepsilon.
+	|\hat f(n)| \leqslant |\hat f(n) - \hat g(n)| + |\hat g(n)|	\leqslant \nf{f -g}1 + |\hat g(n)| < \varepsilon, \quad |n| > N_\varepsilon.
 	\]
 }
 
 \subsection{Séries de Fourier partielles ; noyau de Dirichlet et convergence}
 
-\begin{definition}[Série de Fourier tronquées]
-	Pour $N \geqslant 0$ et $f \in L^1(\To)$, on définit les \textbf{séries de Fourier tronquées} de $f$ comme
+\begin{definition}[Séries de Fourier tronquées] \label{def: Séries de Fourier tronquées}
+	Pour $N \geqslant 0$ et $f \in L^1(\To)$, on définit les \textbf{séries de Fourier tronquées}\index{serie@série de Fourier!tronquée} de $f$ comme
 	\[
 	S_N f(x) := \sum_{|n| \leqslant N} \hat f(n) e^{2\pi i n x}
 	\]
 \end{definition}
 
-\begin{remarque}
-	Pou $f \in L^1(\To)$ on remarque que
+\begin{remarque}[Noyau de Dirichlet] \label{rmq: Noyau de Dirichlet}
+	Pour $f \in L^1(\To)$ on remarque que
 	\begin{align*}
-		\sum_{|n| \leqslant N} \hat f(n) e^{2\pi i n x} &= \sum_{|n| \leqslant N}\int_0^1 e^{2 \pi i n (x-y)} f(y) \, \mathrm dy \\
-														&= \int_0^1 e^{-2 \pi i N(x-y)} \frac{e^{2 \pi i(2N +1)(x-y)} - 1}{e^{2 \pi i(2N +1)}- 1} f(y) \, \mathrm dy \\
-														&= \int_0^1 \frac{\sin[(2N +1) \pi (x-y)]}{\sin[\pi(x-y)]} f(y) \, \mathrm dy \\
+		\sum_{|n| \leqslant N} \hat f(n) e^{2\pi i n x} &= \sum_{|n| \leqslant N}\int_0^1 e^{2 \pi i n (x-y)} f(y) \dy \\
+														&= \int_0^1 e^{-2 \pi i N(x-y)} \frac{e^{2 \pi i(2N +1)(x-y)} - 1}{e^{2 \pi i(x-y)}- 1} f(y) \dy \\
+														&= \int_0^1 \frac{\sin[(2N +1) \pi (x-y)]}{\sin[\pi(x-y)]} f(y) \dy \\
 														&= D_N * f(x)
 	\end{align*}
 	où la fonction 
 	\[
 	D_N(x) = \frac{\sin[(2N +1) \pi x]}{\sin[\pi x]}
 	\]
-	est le \textbf{noyau de Dirichlet}. Et donc on a la caractérisation suivantes
+	est le \textbf{noyau de Dirichlet}\index{noyau!de Dirichlet}. Et donc on a la caractérisation suivante
 	\[
 	S_N f(x) \underset{N \to \infty}{\longrightarrow} f(x) \iff D_N(x) * f(x) \underset{N \to \infty}{\longrightarrow} f(x)
 	\]
@@ -126,7 +126,7 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\]
 \end{remarque}
 
-\begin{theoreme}\label{thm: Convergence de la série de Fourier pour les fonctions C1}
+\begin{theoreme}[Convergence ponctuelle pour les fonctions $C^1$] \label{thm: Convergence de la série de Fourier pour les fonctions C1}
 	Soit $f \in C^1(\To)$, alors on a convergence
 	\[
 	\lim_{N \to \infty} S_N f(x) = f(x), \quad \forall x \in \To
@@ -139,11 +139,11 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\]
 	Or on peut aussi écrire
 	\[
-	\int_0^1 D_N(x -y) f(y) \dy - f(x) = \int_0^1 D_N(x-y) [f(y) - f(x)] \dy = \int_0^1 \sin[(2N+1) \pi(x-y)] \frac{f(y) - f(x)}{\sin[\pi[(y -x)]} \dy.
+	\int_0^1 D_N(x -y) f(y) \dy - f(x) = \int_0^1 D_N(x-y) [f(y) - f(x)] \dy = \int_0^1 \sin[(2N+1) \pi(x-y)] \frac{f(y) - f(x)}{\sin[\pi(x -y)]} \dy.
 	\]
-	Par hypothèse que $f$ soit $C^1$, on a 
+	Comme $f$ est de classe $C^1$, on a 
 	\[
-	\frac{f(y) - f(x)}{\sin[\pi[(y -x)]} = \frac{y - x}{\sin[\pi[(y -x)]} \int_0^1 f'(x + s(y-x)) \, \mathrm ds := g_x(y)
+	\frac{f(y) - f(x)}{\sin[\pi(x -y)]} = \frac{y - x}{\sin[\pi(x -y)]} \int_0^1 f'(x + s(y-x)) \, \mathrm ds := g_x(y)
 	\]
 	Or la fonction $g_x(y)$ dépend continûment de $y$, et donc on a
 	\begin{align*}
@@ -155,18 +155,18 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\[
 	\lim_{N \to \infty} \int_0^1 e^{\pm 2 \pi i (2N +1) y} g_x(y) \dy = 0
 	\]
-	et comme $\left| \frac{e^{\pm 2 \pi (2N+1) x}}{2i}\right| = \frac12$, et donc on a bien
+	et comme $\left| \frac{e^{\pm 2 \pi i (2N+1) x}}{2i}\right| = \frac12$, et donc on a bien
 	\[
 	\lim_{N \to \infty} \int_0^1 D_N(x-y)\,[f(y)-f(x)]\,dy = 0
 	\]
 }
 
-\section{Séries de Fourier de fonctions périodiques : Fejér et la théorie en $L^2(\To)$.}
+\section{Séries de Fourier de fonctions périodiques : Fejér et la théorie en $L^2(\To)$}
 
 \subsection{Approximation de l'identité}
 
 \begin{definition}[Approximation de l'identité] \label{def: Approximation de l'identité}
-	Soit $\{\phi_N\}_{N \geqslant 1} \subset L^1(\T)$ une collection de fonctions mesurables prenant des valeurs réelles. On l'appelle \textbf{approximation de l'identité}, pourvu que l'on ait les propriétés suivantes
+	Soit $\{\phi_N\}_{N \geqslant 1} \subset L^1(\To)$ une collection de fonctions mesurables prenant des valeurs réelles. On l'appelle \textbf{approximation de l'identité}\index{approximation de l'identité}, pourvu que l'on ait les propriétés suivantes
 	\begin{enumerate}
 		\item On a $\int_0^1 \phi_N(x) \dx = 1$,
 		\item On a $\sup_N \nf{\phi_N}1 <\infty$,
@@ -178,8 +178,8 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\end{enumerate}
 \end{definition}
 
-\begin{proposition} \label{prop: convergence par approximation de l'identité}
-	Soit ${\phi_N}_{N \geqslant 1}$ une approximation de l'identité sur $\To$. Alors on a les propriétés suivantes
+\begin{proposition}[Convergence par approximation de l'identité] \label{prop: convergence par approximation de l'identité}
+	Soit $\{\phi_N\}_{N \geqslant 1}$ une approximation de l'identité sur $\To$. Alors on a les propriétés suivantes
 	\begin{enumerate}
 		\item Si $f \in C^0(\To)$, on a que
 		\[
@@ -197,9 +197,9 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\begin{enumerate}
 		\item On pose $\To = [-\frac12, \frac12]/\sim$. Et donc par la \autoref{def: Approximation de l'identité}, on a que
 		\[
-		(\phi_N * f - f) = \int_{-\frac12}^{\frac12} \phi_N(y) f(x -y) \dy - f(x) = \int_{-\frac12}^{\frac12} \phi_N(y) [f(x-y) - f(x)] \dy.
+		(\phi_N * f - f)(x) = \int_{-\frac12}^{\frac12} \phi_N(y) f(x -y) \dy - f(x) = \int_{-\frac12}^{\frac12} \phi_N(y) [f(x-y) - f(x)] \dy.
 		\]
-		Soit $\varepsilon > 0$, or comme $f$ est un fonction continue sur le compact $\To$, alors elle est uniformément continue et donc il existe $\delta > 0$ tel que
+		Soit $\varepsilon > 0$, or comme $f$ est une fonction continue sur le compact $\To$, alors elle est uniformément continue et donc il existe $\delta > 0$ tel que
 		\[
 		\max_{x \in \To} |f(x -y) - f(x)| < \frac\varepsilon{2M}
 		\]
@@ -217,11 +217,11 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 		\]
 		et pour $J$ on a
 		\[
-		J = \bigg|\int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} \phi_N(y) [f(x-y) - f(x)] \dy\bigg| \leqslant 2 \nl f \infty \int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} |\phi_N(y)| \dy < \frac\varepsilon2
+		J = \bigg|\int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} \phi_N(y) [f(x-y) - f(x)] \dy\bigg| \leqslant 2 \nf f \infty \int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} |\phi_N(y)| \dy < \frac\varepsilon2
 		\]
-		pour vu que $N \geqslant N_*$. Ce qui conclut bien que
+		pourvu que $N \geqslant N_*$. Ce qui conclut bien que
 		\[
-		\forall N  \geqslant N_3, \, \forall x \in \To, \quad |\phi_N * f(x) - f(x)| < \varepsilon
+		\forall N \geqslant N_*, \, \forall x \in \To, \quad |\phi_N * f(x) - f(x)| < \varepsilon
 		\]
 		\item Soit $f \in L^1(\To)$, étant donné $\varepsilon > 0$, par la \autoref{prop: Sous-espace dense dans L1} il existe $g \in C^0(\To)$ tel que
 		\[
@@ -245,12 +245,12 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 
 \subsection{Le noyau de Fejér}
 
-\begin{definition}
-	La moyenne des $N$ premier somme partielles de Fourier est notée par
+\begin{definition}[Moyennes de Cesàro et noyau de Fejér] \label{def: Moyennes de Cesàro et noyau de Fejér}
+	La moyenne des $N$ premières sommes partielles de Fourier est notée par
 	\[
 	\sigma_Nf := \frac1N \sum_{n=0}^{N-1} S_nf
 	\]
-	On appelle la suite $\{\sigma_Nf\}_{N\geqslant 1}$ les \textbf{moyennes de Césaro} des $\{S_n f\}_{N \geqslant 0}$. Or on remarque que
+	On appelle la suite $\{\sigma_Nf\}_{N\geqslant 1}$ les \textbf{moyennes de Cesàro}\index{moyennes de Cesàro} des $\{S_n f\}_{n \geqslant 0}$. Or on remarque que
 	\[
 	S_nf(x) = \sum_{|k| \leqslant n} \hat f(k) e^{2\pi ikx} = \sum_{|k| \leqslant n} \int_{-\frac12}^{\frac12} e^{2\pi i k(x-y)} f(y) \dy
 	\]
@@ -258,26 +258,26 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\[
 	\sigma_Nf = K_N * f
 	\]
-	où le \textbf{noyau de Fejér} $K_N(x)$ est donné par
+	où le \textbf{noyau de Fejér}\index{noyau!de Fejér} $K_N(x)$ est donné par
 	\[
 	K_N(x) = \sum_{|n| \leqslant N-1} \left(1 - \frac{|n|}{N}\right) e^{2 \pi i nx}
 	\]
 \end{definition}
 
-\begin{lemme} \label{lem: formule alternative du noyau de frejer}
-	La formule suivantes est valable pour tout $N \geqslant 1$
+\begin{lemme}[Formule alternative du noyau de Fejér] \label{lem: Formule alternative du noyau de Fejér}
+	La formule suivante est valable pour tout $N \geqslant 1$
 	\[
-	K_N(x) = \frac1N \left(\sum_{|n| \leqslant N-1} e^{\pi i n x}\right)^2 = \frac1N \left( \frac{\sin \pi Nx}{\sin \pi x}\right)^2
+	K_N(x) = \frac1N \left|\sum_{n=0}^{N-1} e^{2 \pi i n x}\right|^2 = \frac1N \left( \frac{\sin \pi Nx}{\sin \pi x}\right)^2
 	\]
 \end{lemme}
 
-\begin{proposition} \label{prop: les noyau de frejet est une appoximation de l'indentité}
-	La famille de fonction $\{K_N\}_{N \geqslant 1}$ constitue une approximation de l'identité. Il suit alors que par la \autoref{prop: convergence par approximation de l'identité} que
+\begin{proposition}[Le noyau de Fejér est une approximation de l'identité] \label{prop: Le noyau de Fejér est une approximation de l'identité}
+	La famille de fonctions $\{K_N\}_{N \geqslant 1}$ constitue une approximation de l'identité. Il suit alors par la \autoref{prop: convergence par approximation de l'identité} que
 	\begin{enumerate}
 		\item Si $f \in C^0(\To)$, on a que
 		\[
-		\lim_{N \to \infty} \nf{K_N * f - f}\infty = 0
-		\].
+		\lim_{N \to \infty} \nf{K_N * f - f}\infty = 0.
+		\]
 		\item Si $f \in L^p(\To)$ avec $p \in \{1,2\}$ alors on a que 
 		\[
 		\lim_{N \to \infty} \nf{K_N * f - f}p = 0
@@ -285,15 +285,15 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\end{enumerate}
 \end{proposition}
 
-\prf{il faut vérifier les propriétés de la \autoref{def: Approximation de l'identité}, ainsi
+\prf{Il faut vérifier les propriétés de la \autoref{def: Approximation de l'identité}, ainsi
 	\begin{enumerate}
 		\item On a 
 		\begin{align*}
-		\int_0^1 K_N(x) \dx &= \int_0^1 \sum_{|n| \leqslant N-1} \left(1 - \frac{|n|}{N}\right) e^{2 \pi i nx} \dx = \sum_{|n|\leqslant N-1} \left(1 - \frac{|n|}{N}\right) \int_0^1 e^{2 \pi i nx} \dx \\
+		\int_0^1 K_N(x) \dx&= \int_0^1 \sum_{|n| \leqslant N-1} \left(1 - \frac{|n|}{N}\right) e^{2 \pi i nx} \dx = \sum_{|n|\leqslant N-1} \left(1 - \frac{|n|}{N}\right) \int_0^1 e^{2 \pi i nx} \dx\\
 		&= 1 +  \sum_{|n|\leqslant N-1, n \neq 0} \left(1 - \frac{|n|}{N}\right) \underbrace{\left. \left[ \frac1{2 \pi in}e^{2\pi inx} \right.\right|_0^1}_{=0} = 1
 		\end{align*}
 		
-		\item Mais d'après le \autoref{lem: formule alternative du noyau de frejer} $K_N \geqslant 0$, alors
+		\item Mais d'après le \autoref{lem: Formule alternative du noyau de Fejér} $K_N \geqslant 0$, alors
 		\[
 		\nf{K_N}1 = \int_0^1 |K_N(x)| \dx = \int_0^1 K_N(x) \dx = 1
 		\]
@@ -305,28 +305,28 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 		\]
 		pour $|x| \in [\delta, \frac12]$, et donc il suit que
 		\[
-		\int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} |K_N(y)| \dy \frac1{N \sin^2\pi \delta}
+		\int_{[-\delta, \delta]^c \cap [-\frac12, \frac12]} |K_N(y)| \dy\leqslant \frac1{N \sin^2\pi \delta}
 		\]
 		ce qui converge bien vers $0$ lorsque $N \to \infty$.
 	\end{enumerate}
 	Tandis que les deux dernières affirmations sont une conséquence immédiate de la \autoref{prop: convergence par approximation de l'identité}.
 }
 
-\begin{corollaire} \label{cor: densité des polynômes trigonométriques}
+\begin{corollaire}[Densité des polynômes trigonométriques] \label{cor: densité des polynômes trigonométriques}\index{polynome@polynôme trigonométrique}
 	Les polynômes trigonométriques sont denses dans $L^p(\To)$ pour $p \in \{1,2\}$.
 \end{corollaire}
 
-\prf{En vu du fait que
+\prf{En vue du fait que
 	\[
 	K_N * f  = \sigma_N f = \frac1N \sum_{n=0}^{N-1} S_nf
 	\]
-	est un polynôme trigonométrique. Et par la \autoref{prop: les noyau de frejet est une appoximation de l'indentité} on conclut bien que
+	est un polynôme trigonométrique. Et par la \autoref{prop: Le noyau de Fejér est une approximation de l'identité} on conclut bien que
 	\[
 	\lim_{N \to \infty} \nf{K_N * f - f}p = 0
 	\]
 }
 
-\begin{definition}
+\begin{definition}[Espace $l^2$] \label{def: Espace l2}\index{espace!l2@$l^2$}
 	On définit l'ensemble
 	\[
 	l^2 = \{\{c_n\}_{n \in \Z} \mid \sum_{n \in \Z} |c_n|^2 < \infty\}
@@ -337,7 +337,7 @@ On peut aussi identifier $V$ comme l'espace des fonction $C^\infty$ sur le \text
 	\]
 \end{definition}
 
-\begin{theoreme}
+\begin{theoreme}[Convergence dans $L^2$ et isomorphisme de Fourier] \label{thm: Convergence dans L2 et isomorphisme de Fourier}
 Soit $f \in L^2(\To)$. Alors
 \[
 \lim_{N\to\infty} \nf{S_N f - f}2 = 0
@@ -349,15 +349,15 @@ f \mapsto \{\hat f(n)\}_{n\in\Z}
 est un isomorphisme d'espaces de Hilbert.
 \end{theoreme}
 	
-\prf{La convergence suit directement de la densité des polynôme trigonométrique \autoref{cor: densité des polynômes trigonométriques} et de la proposition, ainsi que du fait
+\prf{La convergence suit directement de la densité des polynômes trigonométriques (\autoref{cor: densité des polynômes trigonométriques}) et de la proposition, ainsi que du fait
 	\[
 	\nf f 2^2 = \nll{ \{\hat f(n)\}_{n \in \Z}}^2
 	\]
 	Puisque on sait que
 	\[
-	\langle f,g \rangle = \frac14 \big[ \nf{f+g}2^2 - \nf{f-g}2^2 + i \nf{f+ig}2^2 - i \nf{f-g}2^2\big] 
+	\langle f,g \rangle = \frac14 \big[ \nf{f+g}2^2 - \nf{f-g}2^2 + i \nf{f+ig}2^2 - i \nf{f-ig}2^2\big] 
 	\]
-	qui est d'ailleurs valable par rapport à n'importe quelle produit hermitien d'un espace de Hilbert complexe arbitraire, et donc on en déduit bien que pour $f,g \in L^2(\To)$	
+	qui est d'ailleurs valable par rapport à n'importe quel produit hermitien d'un espace de Hilbert complexe arbitraire, et donc on en déduit bien que pour $f,g \in L^2(\To)$	
 	\begin{align*}
 		\int_0^1 f(x)\overline{g(x)}\dx
 		&= \langle f, g \rangle \\
@@ -370,22 +370,22 @@ est un isomorphisme d'espaces de Hilbert.
 	\[
 	\{c_n\}_{n \in \Z} \in l^2
 	\]
-	On définit alors la suite de fonction $\{g_k\}_{k \geqslant 1} := \{ \sum_{|n| \leqslant k} c_n e^{2 \pi i nx}\}_{n \geqslant 1}$ forme une suite de Cauchy en $L^2(\To)$, et donc converge vers $g \in L^2(\To)$, et on a 
+	La suite de fonctions $\{g_k\}_{k \geqslant 1} := \{ \sum_{|n| \leqslant k} c_n e^{2 \pi i nx}\}_{k \geqslant 1}$ forme une suite de Cauchy en $L^2(\To)$, et donc converge vers $g \in L^2(\To)$, et on a 
 	\[
 	\forall n \in \Z, \quad \hat g(n) = \lim_{k \to \infty} \hat g_k(n) = c_n
 	\]
 	il suit que $\{c_n\}_{n \in \Z}$ est l'image de la transformée de Fourier.
 }
 
-\begin{corollaire}
-	Par la proposition on a l'identité
+\begin{corollaire}[Relation de Parseval] \label{cor: Relation de Parseval}
+	Par le \autoref{thm: Convergence dans L2 et isomorphisme de Fourier} on a l'identité
 	\[
 	\nf f2^2 = \sum_{n \in \Z} |\hat f(n)|^2
 	\]
-	qu'on appelle la \textbf{relation de Parseval}.
+	qu'on appelle la \textbf{relation de Parseval}\index{relation de Parseval}.
 \end{corollaire}
 
-\begin{exemple}
+\begin{exemple}[Calcul de $\sum 1/n^2$] \label{ex: Calcul de la somme des inverses des carrés}
 	Soit $f(x) = x$, interprété comme une fonction sur le tore $\To$, cette fonction est bien en $L^2(\To)$. Explicitement ses coefficients de Fourier sont pour $n \neq 0$
 	\[
 	\hat f(n) = \int_0^1 x e^{-2 \pi i nx} \dx = \Big[ - x \frac{e^{-2 \pi i nx}}{2 \pi i n}\Big|^1_0 + \int_0^1 \frac{e^{-2 \pi i nx}}{2 \pi i n} \dx = - \frac1{2 \pi in},
@@ -406,38 +406,38 @@ est un isomorphisme d'espaces de Hilbert.
 
 \subsection{Régularité de fonctions et coefficients de Fourier}
 
-\begin{proposition}
-	Soit $f \in C^m$, $m \geqslant 1$. Alors on a
+\begin{proposition}[Régularité et décroissance des coefficients de Fourier] \label{prop: Régularité et décroissance des coefficients de Fourier}
+	Soit $f \in C^m(\To)$, $m \geqslant 1$. Alors on a
 	\[
-	\widehat{f^{(m)}(n)} = (2 \pi i n)^m \hat f(n)
+	\widehat{f^{(m)}}(n) = (2 \pi i n)^m \hat f(n)
 	\]
 	Et donc en particulier, il suit que
 	\[
 	|\hat f(n)| \leqslant C_m |n|^{-m}, \quad n \neq 0
 	\]	
-	pour un constante adéquate $C_m$.
+	pour une constante adéquate $C_m$.
 \end{proposition}
 
-\prf{En intégrant par partie $m$ fois on obtient
+\prf{En intégrant par parties $m$ fois on obtient
 	\begin{align*}
-	\widehat{f^{(m)}(n)} & = \int_0^1 f^{(m)}(x) e^{-2\pi i nx} \dx \\
+	\widehat{f^{(m)}}(n) & = \int_0^1 f^{(m)}(x) e^{-2\pi i nx} \dx\\
 						& = (-1)^m \int_0^1 f(x) \frac{\partial^m}{\partial x^m} e^{-2 \pi i nx} \dx = (2 \pi in )^m \int_0^1 f(x) e^{-2 \pi i nx} \dx = (2 \pi i n)^m \hat f(n)
 	\end{align*}
 	Mais par la \autoref{prop: Riemann-Lebesgue}, on en déduit que
 	\[
 	|\hat f(n)| \leqslant (2 \pi |n|)^{-m} \nf{f^{(m)}}1
 	\]
-	et on a montré l'inégalité souhaité avec $C_m = (2\pi)^{-m}\nf{f^{(m)}}1$.
+	et on a montré l'inégalité souhaitée avec $C_m = (2\pi)^{-m}\nf{f^{(m)}}1$.
 }
 
-\section{Applications de Fourier : équation différentielles partielles sur $\To$.}
+\section{Applications de Fourier : équations aux dérivées partielles sur $\To$}
 
-\begin{definition} \label{def: Problème de Cauchy de la chaleur}
+\begin{definition}[Problème de Cauchy pour l'équation de la chaleur] \label{def: Problème de Cauchy de la chaleur}\index{equation@équation de la chaleur}
 	Le problème de Cauchy consiste à résoudre
 	\[
 	u_t = k u_{xx}, \quad \forall t \geqslant 0, \, x \in \To
 	\]
-	avec la condition initiale à temps $t = 0$ : 
+	avec la condition initiale au temps $t = 0$ : 
 	\[
 	\forall x \in \To, \quad u(0,x) = u_0(x)
 	\]
@@ -445,7 +445,7 @@ est un isomorphisme d'espaces de Hilbert.
 \end{definition}
 
 
-\begin{theoreme}
+\begin{theoreme}[Solution de l'équation de la chaleur] \label{thm: Solution de l'équation de la chaleur}
 	Soit $u_0 \in C^1(\To)$ et $k > 0$. Alors la fonction
 	\[
 	u(t,x) = \sum_{n \in \Z} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx}
@@ -461,21 +461,21 @@ est un isomorphisme d'espaces de Hilbert.
 	\left|\partial_t^j \partial_x^l \left(\widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx}\right)\right|
 	\leqslant (4\pi^2 k)^j (2\pi)^l \, |n|^{2j+l} e^{-4 \pi^2 k n^2 t_0} \nf{u_0}1 =: M_n^{(j,l)},
 	\]
-	car $|\widehat{u_0}(n)| \leqslant \nf{u_0}1$. Comme $\sum_{n \in \Z} M_n^{(j,l)} < \infty$, le théorème de convergence dominée montre que toutes les séries dérivées convergent normalement sur $[t_0, \infty[ \times \To$. Par le théorème de dérivation terme à terme, et puisque $t_0 > 0$ est arbitraire, on obtient $u \in C^\infty(]0, \infty[ \times \To)$, et on peut dériver sous le signe somme. Enfin, chaque terme vérifie l'équation, puisque
+	car $|\widehat{u_0}(n)| \leqslant \nf{u_0}1$. Comme $\sum_{n \in \Z} M_n^{(j,l)} < \infty$, le critère de Weierstrass montre que toutes les séries dérivées convergent normalement sur $[t_0, \infty[ \times \To$. Par le théorème de dérivation terme à terme, et puisque $t_0 > 0$ est arbitraire, on obtient $u \in C^\infty(]0, \infty[ \times \To)$, et on peut dériver sous le signe somme. Enfin, chaque terme vérifie l'équation, puisque
 	\[
 	\partial_t \left(e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx}\right) = -4\pi^2 k n^2 \, e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} = k \, \partial_{xx} \left(e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx}\right),
 	\]
-	donc $u_t = k u_{xx}$ pour tout $t > 0$. Il reste à montrer que $u \in C^0(]0, \infty[ \times \To)$, plus précisément on doit montrer que
+	donc $u_t = k u_{xx}$ pour tout $t > 0$. Il reste à montrer que $u \in C^0([0, \infty[ \times \To)$, plus précisément on doit montrer que
 	\[
 	\forall x \in \To, \quad \lim_{t \to 0^+} u(t,x) = u_0(x)
 	\]
 	Par le \autoref{thm: Convergence de la série de Fourier pour les fonctions C1} on peut écrire
 	\[
-	u(t,x) =\sum_{n \in \Z} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} - \sum_{n \in \Z} \widehat{u_0}(n) e^{2 \pi i nx}
+	u(t,x) - u_0(x) =\sum_{n \in \Z} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} - \sum_{n \in \Z} \widehat{u_0}(n) e^{2 \pi i nx}
 	\]
 	Et donc en décomposant la somme on a
 	\begin{align*}
-	u(t,x) - u_0 &= \sum_{|n| \leqslant \sqrt t^{-1}}\widehat{u_0}(n) \big[ e^{-4 \pi^2 k n^2 t} - 1 \big] e^{2 \pi i nx} + \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} - \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{2 \pi i nx} \\ &=: I_1 + I_2 + I_3
+	u(t,x) - u_0(x) &= \sum_{|n| \leqslant \sqrt t^{-1}}\widehat{u_0}(n) \big[ e^{-4 \pi^2 k n^2 t} - 1 \big] e^{2 \pi i nx} + \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} - \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{2 \pi i nx} \\ &=: I_1 + I_2 + I_3
 	\end{align*}
 }
 

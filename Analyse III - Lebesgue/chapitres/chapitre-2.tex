@@ -1,13 +1,13 @@
 \chapter{Mesure de Lebesgue}
 \lecture{1 octobre}
-Le but de ce chapitre est de développer une théorie d'intégration plus sophistiquée que celle de Riemann
+Le but de ce chapitre est de développer une théorie d'intégration plus sophistiquée que celle de Riemann.
 
 \section{Notions de base}
 
 \subsection{Décomposition en boîte rectangulaire}
 
 \begin{definition}[Boîte rectangulaire] \label{def: Boîte rectangulaire}
-	Soit $a_i \leqslant b_i \in \R$. On appelle \textbf{boîte rectangulaire} tout ensemble
+	Soient $a_j \leqslant b_j \in \R$ pour $j \in \entiers$. On appelle \textbf{boîte rectangulaire}\index{boite@boîte rectangulaire} tout ensemble
 	\[
 	B := \{ \bm x \in \Rn \mid a_j \leqslant x_j \leqslant b_j\}
 	\]
@@ -15,14 +15,14 @@ Le but de ce chapitre est de développer une théorie d'intégration plus sophis
 	\[
 	|B| = \Vol B = \prod_{j=1}^n (b_j - a_j).
 	\]
-	En particulier on a $\Vol B = 0$ si et seulement il existe $k$ tel que $a_k = b_k$.
+	En particulier on a $\Vol B = 0$ si et seulement s'il existe $k$ tel que $a_k = b_k$.
 \end{definition}
 
-Cette définition est compatible avec les partitions finies de boîtes rectangulaires. On appelle $\mathcal B = \{B_j\}_{j=1}^N$, où les $B_j$ sont des boîtes rectangulaires, une \textbf{partition} d'une autre boîte rectangulaire $B$, pourvu que
+Cette définition est compatible avec les partitions finies de boîtes rectangulaires. On appelle $\mathcal B = \{B_j\}_{j=1}^N$, où les $B_j$ sont des boîtes rectangulaires, une \textbf{partition}\index{partition} d'une autre boîte rectangulaire $B$, pourvu que
 \[
 \forall i\neq j, \quad \mathring B_i \cap \mathring B_j = \emptyset \et \bigcup_{j=1}^N B_j = B
 \]
-\begin{proposition} \label{prop: partition de boîte}
+\begin{proposition}[Volume d'une partition] \label{prop: partition de boîte}
 	Soit $\mathcal B$ une partition finie de la boîte rectangulaire $B$. Alors on a
 	\[
 	\Vol B = \sum_{B_j \in \mathcal B} \Vol B_j
@@ -33,9 +33,9 @@ Cette définition est compatible avec les partitions finies de boîtes rectangul
 	\]
 \end{proposition}
 
-\prf{La première partie est un résultat démontrée en analyse avancée II dans le chapitre consacré à l'intégrale de Riemann. Pour l'inégalité finale, on se réduit à la première partie.
+\prf{La première partie est un résultat démontré en Analyse avancée II dans le chapitre consacré à l'intégrale de Riemann. Pour l'inégalité finale, on se réduit à la première partie.
 	
-Ainsi on choisit une partition finit $\{\tilde B_j\}$ de $\bigcup_j B_j$ en boîtes rectangulaires, de sorte que chaque $B_j$, ainsi que $B$, est une réunion de membre de cette partition
+Ainsi on choisit une partition finie $\{\tilde B_j\}$ de $\bigcup_j B_j$ en boîtes rectangulaires, de sorte que chaque $B_j$, ainsi que $B$, est une réunion de membres de cette partition
 \[
 B_j = \bigcup_{i \in A_j} \tilde B_i \et B = \bigcup_{i \in A_*} \tilde B_i
 \]
@@ -43,11 +43,11 @@ Ainsi par hypothèse, on a que $i \in A_*$ implique qu'il existe $j$ avec $i \in
 \[
 \Vol B = \sum_{i \in A_*} \Vol \tilde B_i \leqslant \sum_j \sum_{i \in A_j} \Vol \tilde B_i = \sum_j \Vol B_j
 \]
-où on a utiliser la première partie pour la dernière égalité.
+où on a utilisé la première partie pour la dernière égalité.
 }
 
-\begin{proposition}[Décomposition d'ouverts en cubes] \label{prop: Décomposition d'ouverts en cubes}
-	Soit $U \subset \Rn$ un ouvert. Alors il existe une collection de cube $\{Q_j\}_{j=1}^\infty$ deux à deux presque disjoints telle que
+\begin{proposition}[Décomposition d'ouverts en cubes] \label{prop: Décomposition d'ouverts en cubes}\index{cube!décomposition d'un ouvert}
+	Soit $U \subset \Rn$ un ouvert. Alors il existe une collection de cubes $\{Q_j\}_{j=1}^\infty$ deux à deux presque disjoints telle que
 	\[
 	U = \bigcup_{j=1}^\infty Q_j
 	\]
@@ -55,14 +55,14 @@ où on a utiliser la première partie pour la dernière égalité.
 \subsection{Mesure extérieure}
 \lecture{5 octobre}
 \begin{definition}[Mesure extérieure] \label{def: Mesure extérieure}
-	Soit $E \subset \Rn$. Alors nous définissons la \textbf{mesure extérieure} de $E$ par
+	Soit $E \subset \Rn$. Alors nous définissons la \textbf{mesure extérieure}\index{mesure extérieure} de $E$ par
 	\[
 	m^*(E) := \inf_{\bigcup Q_j \supset E} \sum_j \Vol Q_j \in [0, \infty]
 	\]
-	où $Q_j$ sont des \textbf{cubes fermés}, c'est-à-dire des \hyperref[def: Boîte rectangulaire]{boîtes rectangulaires} dont tous les côtés sont de longueurs identiques.
+	où $Q_j$ sont des \textbf{cubes fermés}\index{cube fermé}, c'est-à-dire des \hyperref[def: Boîte rectangulaire]{boîtes rectangulaires} dont tous les côtés sont de longueurs identiques.
 \end{definition}
 
-\begin{lemme} \label{lem: Mesure des boîtes rectangulaires}
+\begin{lemme}[Mesure extérieure d'une boîte rectangulaire] \label{lem: Mesure des boîtes rectangulaires}
 	Soit $R \subset \Rn$ une boîte rectangulaire. Alors on a 
 	\[
 	m^*(R) = \Vol R
@@ -83,9 +83,9 @@ où on a utiliser la première partie pour la dernière égalité.
 	\]
 	En laissant $\varepsilon \to 0$, on obtient bien que $\Vol R \leqslant m^*(R)$.
 	
-	De l'autre sens, pour $0 < \delta \ll b_j - a_j$, on construit les partitions
+	Dans l'autre sens, pour $0 < \delta \ll b_j - a_j$, on construit les partitions
 	\[
-	[a_j, b_j] = [a_j, a_j + \delta] \cup [a_j + \delta, a_j + 2 \delta] + \ldots + [a_j + N_j \delta,  b_j]
+	[a_j, b_j] = [a_j, a_j + \delta] \cup [a_j + \delta, a_j + 2 \delta] \cup \ldots \cup [a_j + N_j \delta,  b_j]
 	\] où $N_j = \left \lfloor \frac{b_j - a_j}{\delta} \right \rfloor$. On a alors un recouvrement de $R$ par des cubes, et donc par la \autoref{prop: partition de boîte} on a
 	\[
 	m^*(R) \leqslant \Bigg( \prod_{j=1}^n (N_j + 1) \Bigg) \delta^n.
@@ -97,7 +97,7 @@ où on a utiliser la première partie pour la dernière égalité.
 }
 
 
-\section{Propriétés de le mesure extérieure et ensemble mesurable}
+\section{Propriétés de la mesure extérieure et ensembles mesurables}
 
 \subsection{Propriétés de la mesure extérieure}
 Pour commencer, il est facile de voir que si $E_1 \subset E_2 \subset \Rn$ alors
@@ -109,8 +109,8 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 \om{E_2} = \inf_{\bigcup Q_j \supset E_2} \sum_j \Vol Q_j \geqslant \inf_{\bigcup Q_j \supset E_1} \sum_j \Vol Q_j = \om{E_1}
 \]
 
-\begin{proposition}[Sous-additivité dénombrable] \label{prop: Sous-additivité dénombrable}
-	Soit $E = \bigcup_{i=1}^\infty E_j$, alors
+\begin{proposition}[Sous-additivité dénombrable] \label{prop: Sous-additivité dénombrable}\index{sous-additivite@sous-additivité dénombrable}
+	Soit $E = \bigcup_{j=1}^\infty E_j$, alors
 	\[
 	\om E \leqslant \sum_{j=1}^\infty \om{E_j}
 	\]
@@ -120,15 +120,15 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\[
 	\sum_{l \geqslant 1} \Vol Q_{jl} \leqslant \om{E_j} + \frac\varepsilon{2^j} \et E_j \subset \bigcup_{l \geqslant 1} Q_{jl}.
 	\]
-	Ensuite, la collection de cubes ${Q_{jl}}_{j,l}$ est dénombrable, et $E = \cup_{j \geqslant 1} E_j \cup_{j,l \geqslant 1} Q_{jl}$, et donc
+	Ensuite, la collection de cubes $\{Q_{jl}\}_{j,l}$ est dénombrable, et $E = \bigcup_{j \geqslant 1} E_j \subset \bigcup_{j,l \geqslant 1} Q_{jl}$, et donc
 	\[
 	\om E \leqslant \sum_{j,l \geqslant 1} \Vol Q_{jl} = \sum_{j \geqslant 1} \sum_{l \geqslant 1} \Vol Q_{jl} \leqslant \sum_{j \geqslant 1} \bigg( \om{E_j} + \frac\varepsilon{2^j}\bigg) = \sum_{j \geqslant 1} \om{E_j} + \varepsilon
 	\]
 	Mais comme $\varepsilon > 0$ est arbitraire, alors le résultat suit.
 }
 
-\begin{theoreme}[Additivité 1] \label{thm: Additivité 1}
-	Soit $E_1, E_2 \subset \Rn$ deux ensembles non vides tel que $\dist(E_1, E_2) > 0$, alors
+\begin{theoreme}[Additivité 1] \label{thm: Additivité 1}\index{additivite@additivité!pour des ensembles à distance positive}
+	Soient $E_1, E_2 \subset \Rn$ deux ensembles non vides tels que $\dist(E_1, E_2) > 0$, alors
 	\[
 	\om{E_1\cup E_2} = \om{E_1} + \om{E_2}
 	\]
@@ -142,7 +142,7 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\[
 	\om E \geqslant \om{E_1} + \om{E_2}
 	\]
-	Pour ceci, soit $\varepsilon > 0$, et soit $\{Q_j\}_{j=1}^\infty$ une collection de cube \footnote{Encore une fois, on peut supposer que $\om E < \infty$.}
+	Pour ceci, soit $\varepsilon > 0$, et soit $\{Q_j\}_{j=1}^\infty$ une collection de cubes\footnote{Encore une fois, on peut supposer que $\om E < \infty$.} telle que
 	\[
 	\sum_j \Vol Q_j \leqslant \om E + \varepsilon \et E \subset \bigcup_j Q_j
 	\]
@@ -156,11 +156,11 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\]
 	Mais par construction, on a pour tout cube $\tilde Q_j$ soit
 	\[
-	\tilde Q_j \subset E_1 \et \tilde Q_j \cap E_2 = \emptyset
+	\tilde Q_j \cap E_2 = \emptyset
 	\]
 	soit
 	\[
-	\tilde Q_j \subset E_2 \et \tilde Q_j \cap E_1 = \emptyset
+	\tilde Q_j \cap E_1 = \emptyset
 	\]
 	On peut alors partitionner la collection $\{\tilde Q_j\} = \{\tilde Q_j^1\}_j \cup \{\tilde Q_j^2\}_j$, où la première famille de cube $\{\tilde Q_j^1\}_j$ est un recouvrement de $E_1$, et la deuxième un recouvrement de $E_2$. Il suit que
 	\[
@@ -171,7 +171,7 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 
 \lecture{8 octobre}
 \begin{theoreme}[Additivité 2] \label{thm: Additivité 2}
-	Soit $E = \bigcup_{j=1}^\infty Q_j$ un réunion de cube presque disjoints, c'est-à-dire d'intérieurs disjoints. Il suit que
+	Soit $E = \bigcup_{j=1}^\infty Q_j$ une réunion de cubes presque disjoints, c'est-à-dire d'intérieurs disjoints. Il suit que
 	\[
 	\om E = \sum_j \Vol Q_j = \sum_j \om{Q_j}
 	\]
@@ -181,13 +181,13 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\[
 	\om E \leqslant \sum_j \Vol Q_j
 	\]
-	et donc il suffit de montrer l'inégalité inverse. Pour ceci, on considère la collection $\{Q_j^\varepsilon\}$ des cubes $Q_j$ dilaté d'un facteur $(1- \varepsilon)$ où $\varepsilon > 0$. Ces cubes ont alors une distance positive et donc en utilisant le \autoref{thm: Additivité 1}, on conclut que pour tout $N \geqslant 1$, on a
+	et donc il suffit de montrer l'inégalité inverse. Pour ceci, on considère la collection $\{Q_j^\varepsilon\}$ des cubes $Q_j$ dilatés d'un facteur $(1- \varepsilon)$ où $\varepsilon > 0$. Ces cubes sont alors deux à deux à distance positive et donc en utilisant le \autoref{thm: Additivité 1}, on conclut que pour tout $N \geqslant 1$, on a
 	\[
 	m^* \left(\bigcup_{j=1}^N Q_j^\varepsilon \right) = \sum_{j=1}^N \om{Q_j^\varepsilon}
 	\]
 	Mais par monotonie, et par le fait que 
 	\[
-	\bigcup_{j=1}^N Q_j^\varepsilon \bigcup_{j=1}^N Q_j \subset E
+	\bigcup_{j=1}^N Q_j^\varepsilon \subset \bigcup_{j=1}^N Q_j \subset E
 	\]
 	on a aussi
 	\[
@@ -200,36 +200,36 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	et comme $\varepsilon > 0$ est arbitraire, le théorème suit.
 }
 
-\begin{corollaire}
-	Soit $U \subset \Rn$ un ensemble ouvert, et soit $U \subset \bigcup_{j=1}^\infty Q_j$ une décomposition presque disjointe en cube fermés. Alors
+\begin{corollaire}[Mesure extérieure d'un ouvert] \label{cor: Mesure extérieure d'un ouvert}
+	Soit $U \subset \Rn$ un ensemble ouvert, et soit $U = \bigcup_{j=1}^\infty Q_j$ une décomposition presque disjointe en cubes fermés. Alors
 	\[
 	\om U = \sum_j \om{Q_j}
 	\]
-	En particulier, la somme à droite est indépendante de la décomposition en cube choisie. On peut encore généraliser en disant que si on considère une collection dénombre d'ouverts $U_i$ et disjoints, alors
+	En particulier, la somme à droite est indépendante de la décomposition en cubes choisie. On peut encore généraliser en disant que si on considère une collection dénombrable d'ouverts $U_j$ disjoints, alors
 	\[
-	m^* \Bigg(\bigcup_{i=1}^\infty U_j\Bigg) = \sum_{j=1}^\infty \om{U_j}
+	m^* \Bigg(\bigcup_{j=1}^\infty U_j\Bigg) = \sum_{j=1}^\infty \om{U_j}
 	\]
 \end{corollaire}
 
 \prf{Conséquence directe de la \autoref{prop: Décomposition d'ouverts en cubes} et du \autoref{thm: Additivité 2}.}
 
 \subsection{Mesure de Lebesgue}
-\begin{definition}[Mesure de Lebesgue] \label{def: Mesure de Lebesgue}
-	On dit que $E \subset \Rn$ est \textbf{mesure au sens de Lebesgue} pourvu que, pour tout $\varepsilon > 0$, il existe un ouvert $U \subset \Rn$ contenant $E$ tel que
+\begin{definition}[Ensemble mesurable et mesure de Lebesgue] \label{def: Mesure de Lebesgue}
+	On dit que $E \subset \Rn$ est \textbf{mesurable au sens de Lebesgue}\index{ensemble mesurable} pourvu que, pour tout $\varepsilon > 0$, il existe un ouvert $U \subset \Rn$ contenant $E$ tel que
 	\[
 	\om{U \backslash E} < \varepsilon
 	\]
-	Si $E$ est mesurable au sens de Lebesgue, on définit sa mesure au sens de Lebesgue par
+	Si $E$ est mesurable au sens de Lebesgue, on définit sa \textbf{mesure de Lebesgue}\index{mesure de Lebesgue} par
 	\[
 	m(E) := \om E.
 	\]
 \end{definition}
 
-\begin{proposition} \label{prop: Mesurabilité d'un ensemble de mesure nulle}
+\begin{proposition}[Mesurabilité des ensembles de mesure extérieure nulle] \label{prop: Mesurabilité d'un ensemble de mesure nulle}
 	Soit $E \subset \Rn$ avec $\om E = 0$. Alors $E$ est mesurable au sens de Lebesgue, et $m(E) = 0$.
 \end{proposition}
 
-\prf{Soit $E \subset \Rn$ avec $\om E = 0$. Alors par définition de la \nameref{def: Mesure extérieure}, pour tout $\varepsilon > 0$, il existe une collection au plus dénombrable $\{Q_j\}$ de cube tel que
+\prf{Soit $E \subset \Rn$ avec $\om E = 0$. Alors par définition de la \nameref{def: Mesure extérieure}, pour tout $\varepsilon > 0$, il existe une collection au plus dénombrable $\{Q_j\}$ de cubes telle que
 	\[
 	\sum_j \Vol Q_j < \frac\varepsilon2 \et E \subset \bigcup_j Q_j
 	\]
@@ -239,24 +239,24 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\]
 }
 
-\begin{proposition}
-	Soit $U \subset \Rn$ un ouvert. Alors est mesurable.
+\begin{proposition}[Mesurabilité des ouverts] \label{prop: Mesurabilité des ouverts}
+	Soit $U \subset \Rn$ un ouvert. Alors $U$ est mesurable.
 \end{proposition}
 
-\prf{Pour tout $\varepsilon > 0$, il suffit de prendre $E = U$, et on a bien
+\prf{Pour tout $\varepsilon > 0$, il suffit de prendre l'ouvert $U$ lui-même, et on a bien
 	\[
-	\om{U \backslash E} = \om{U \backslash U} = \om \emptyset = 0 < \varepsilon
+	\om{U \backslash U} = \om \emptyset = 0 < \varepsilon
 	\]	
 	Ainsi $U$ est bien mesurable au sens de Lebesgue.
 }
 
 
 \begin{definition}[$\sigma$-algèbre] \label{def: sigma algèbre}
-	Soit $\mathcal A \subset \mathcal P(\Rn)$ une collection de sous-ensemble de $\Rn$. On dit que $\mathcal A$ est une $\sigma$\textbf{-algèbre} pour vu que
+	Soit $\mathcal A \subset \mathcal P(\Rn)$ une collection de sous-ensembles de $\Rn$. On dit que $\mathcal A$ est une $\sigma$\textbf{-algèbre}\index{sigma-algebre@$\sigma$-algèbre} pourvu que
 	\begin{enumerate}
 		\item $\Rn, \emptyset \in \mathcal A$
 		\item Si $A \in \mathcal A$ alors $A^c \in \mathcal A$
-		\item Et finalement, si $\{A_i\}_{i=1}^\infty$ est une collection dénombrable d'ensemble dans $\mathcal A$, alors
+		\item Et finalement, si $\{A_i\}_{i=1}^\infty$ est une collection dénombrable d'ensembles dans $\mathcal A$, alors
 		\[
 		\bigcup_{i=1}^\infty A_i \in \mathcal A
 		\]
@@ -265,7 +265,7 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 
 
 \begin{proposition}[Mesurabilité d'une union] \label{prop: Mesurabilité d'une union}
-	Soit $E_j$ une collection dénombrable de sous-ensemble de $\Rn$ qui sont mesurable au sens de Lebesgue. Alors
+	Soit $E_j$ une collection dénombrable de sous-ensembles de $\Rn$ qui sont mesurables au sens de Lebesgue. Alors
 	\[
 	\bigcup_{j=1}^\infty E_j 
 	\]
@@ -275,9 +275,9 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\[
 	\om{U_j \backslash E_j} < \frac{\varepsilon}{2^j}
 	\]
-	Alors si on pose $U = \bigcup_{j=1}^\infty U_j$, alors $U$ est bien ouvert, par par \nameref{prop: Sous-additivité dénombrable},il suit que
+	Alors si on pose $U = \bigcup_{j=1}^\infty U_j$, alors $U$ est bien ouvert, et par \nameref{prop: Sous-additivité dénombrable}, il suit que
 	\[
-	m^*\Bigg( U \backslash \bigcup_j E_j \Bigg) \leqslant \sum_j m^* \Bigg( U_j \backslash \bigcup_l E_j \Bigg) \leqslant \sum_j \om{U_j \backslash E_j} < \sum_j \frac\varepsilon{2^j} = \varepsilon
+	m^*\Bigg( U \backslash \bigcup_j E_j \Bigg) \leqslant \sum_j m^* \Bigg( U_j \backslash \bigcup_l E_l \Bigg) \leqslant \sum_j \om{U_j \backslash E_j} < \sum_j \frac\varepsilon{2^j} = \varepsilon
 	\]
 	Comme $\varepsilon > 0$ est arbitraire, la mesurabilité de $\bigcup_j E_j$ suit.
 }
@@ -286,17 +286,17 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	Soit $E \subset \Rn$ un ensemble fermé. Alors $E$ est mesurable au sens de Lebesgue.
 \end{lemme}
 
-\prf{On remarque qu'on écrire $E = \bigcup_{i=1}^\infty E \cap \overline{B_j(0)}$, ainsi $E$ s'écrit comme union dénombrable de compact et donc par la \autoref{prop: Mesurabilité d'une union}, il suffit de montrer le lemme pour $E$ compact. Ainsi soit $U \supset E$ un ouvert ouvert et borné contenant $E$. Alors il est clair que $U \backslash E$ est aussi ouvert et borné et donc par la \autoref{prop: Décomposition d'ouverts en cubes} on peut écrire
+\prf{On remarque qu'on peut écrire $E = \bigcup_{j=1}^\infty E \cap \overline{B_j(0)}$, ainsi $E$ s'écrit comme union dénombrable de compacts et donc par la \autoref{prop: Mesurabilité d'une union}, il suffit de montrer le lemme pour $E$ compact. Ainsi soit $U \supset E$ un ouvert borné contenant $E$. Alors il est clair que $U \backslash E$ est aussi ouvert et borné et donc par la \autoref{prop: Décomposition d'ouverts en cubes} on peut écrire
 	\[
 	U \backslash E = \bigcup_{l=1}^\infty Q_l
 	\]
 	où les $Q_l$ sont presque disjoints et fermés. En plus on remarque que
 	\[
-	\sum_{l=1}^\infty \Vol Q_j = \om{U \backslash E} < \infty
+	\sum_{l=1}^\infty \Vol Q_l = \om{U \backslash E} < \infty
 	\]
 	Et donc étant donné $\varepsilon >0$, on choisit $N > 0$ tel que
 	\[
-	\sum_{l=N +1}^\infty \Vol Q_j < \varepsilon
+	\sum_{l=N +1}^\infty \Vol Q_l < \varepsilon
 	\]
 	Mais comme $\bigcup_{l=1}^N Q_l$ est un sous-ensemble fermé de $U \backslash E$, il suit que
 	\[
@@ -304,23 +304,23 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\]
 	et que $U \backslash \bigcup_{l=1}^N Q_l$ est ouvert. En plus on a
 	\[
-	m^* \Bigg(  \left[ U \backslash\bigcup_{l=1}^N Q_j\right] \backslash E \Bigg) = \sum_{l=N+1}^\infty \Vol Q_j < \varepsilon.
+	m^* \Bigg(  \left[ U \backslash\bigcup_{l=1}^N Q_l\right] \backslash E \Bigg) = \sum_{l=N+1}^\infty \Vol Q_l < \varepsilon.
 	\]
 	Comme $\varepsilon > 0$ est arbitraire, alors $E$ est bien mesurable.
 	
 }
 
-\begin{proposition} \label{prop: Mesurabilité du complémentaire}
+\begin{proposition}[Mesurabilité du complémentaire] \label{prop: Mesurabilité du complémentaire}
 	Soit $E \subset \Rn$ mesurable au sens de Lebesgue. Alors $E^c$ l'est aussi.
 \end{proposition}
 
-\prf{Par définition  de la \nameref{def: Mesure de Lebesgue}, pour chaque entier $n \geqslant 1$ il existe $U_n \supset E$ avec $U_n$ ouvert tel que
+\prf{Par définition de la \nameref{def: Mesure de Lebesgue}, pour chaque entier $n \geqslant 1$ il existe $U_n \supset E$ avec $U_n$ ouvert tel que
 	\[
 	\om{U_n \backslash E} < \frac1n
 	\]
 	Par le \autoref{lem: Mesurabilité d'un fermé} $U_n^c$ est mesurable, et on a 
 	\[
-	\om{E^c \backslash U_n^c} = \om{U_n \backslash \backslash E} < \frac1n
+	\om{E^c \backslash U_n^c} = \om{U_n \backslash E} < \frac1n
 	\]
 	Ceci implique que 
 	\[
@@ -337,7 +337,7 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	alors le premier ensemble est mesurable d'après la \autoref{prop: Mesurabilité d'un ensemble de mesure nulle}, et le deuxième ensemble est mesurable d'après le \autoref{lem: Mesurabilité d'un fermé} et de la \autoref{prop: Mesurabilité d'une union}.
 }
 
-\begin{corollaire} \label{cor: Caractérisation de la mesurabilité par les fermés}
+\begin{corollaire}[Approximation intérieure par des fermés] \label{cor: Caractérisation de la mesurabilité par les fermés}
 	Soit $E \subset \Rn$ mesurable et $\varepsilon > 0$. Alors il existe un fermé $F \subset E$ avec 
 	\[
 	\om{E \backslash F} < \varepsilon
@@ -348,8 +348,8 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 }
 
 
-\begin{theoreme}
-	L'ensemble $\M$ des ensembles mesurables au sens de Lebesgue en $\Rn$ forment une $\sigma$-algèbre.
+\begin{theoreme}[Les ensembles mesurables forment une $\sigma$-algèbre] \label{thm: Les ensembles mesurables forment une sigma-algèbre}
+	L'ensemble $\M$ des ensembles mesurables au sens de Lebesgue en $\Rn$ forme une $\sigma$-algèbre.
 \end{theoreme}
 
 \prf{Il suffit de vérifier les trois propriétés d'une \nameref{def: sigma algèbre} ; 
@@ -363,8 +363,8 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	Ainsi $\mathcal M$ forme bien une $\sigma$-algèbre.
 }
 
-\begin{corollaire}
-	Si $\{E_j\}_{j=1}^\infty$ est une collection d'ensemble mesurable au sens de Lebesgue en $\Rn$, alors
+\begin{corollaire}[Intersection dénombrable d'ensembles mesurables] \label{cor: Intersection dénombrable d'ensembles mesurables}
+	Si $\{E_j\}_{j=1}^\infty$ est une collection d'ensembles mesurables au sens de Lebesgue en $\Rn$, alors
 	\[
 	\bigcap_{j=1}^\infty E_j
 	\]
@@ -373,23 +373,23 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 
 \prf{Il suffit de remarquer que
 	\[
-	\Bigg(\bigcap_{j=1}^\infty E_j\Bigg)^c = \bigcup_{i=1}^\infty E_j^c
+	\Bigg(\bigcap_{j=1}^\infty E_j\Bigg)^c = \bigcup_{j=1}^\infty E_j^c
 	\]
 }
 
 \section{Propriétés fondamentales de la mesure de Lebesgue}
 
 \subsection{Les ensembles mesurables munis de $m$ forment un espace mesuré}
-\begin{definition}
-	Soit $\mathcal A$ une $\sigma$-algèbre, alors on dira qu'une application $m : \mathcal A \to [0, +\infty]$ est une \textbf{mesure} pourvu que $m(\emptyset) = 0$ et 
+\begin{definition}[Mesure et espace mesuré] \label{def: Mesure et espace mesuré}
+	Soit $\mathcal A$ une $\sigma$-algèbre, alors on dira qu'une application $m : \mathcal A \to [0, +\infty]$ est une \textbf{mesure}\index{mesure} pourvu que $m(\emptyset) = 0$ et 
 	\[
 	m \Bigg(\bigcup_{j=1}^\infty E_j\Bigg) = \sum_{j=1}^\infty m(E_j)
 	\]
-	pourvu que les ensembles $E_j \in \mathcal A$ soient disjoints. Si c'est le cas, on dira alors que $(\Rn, \mathcal A, m)$ est un \textbf{espace mesuré}.
+	pourvu que les ensembles $E_j \in \mathcal A$ soient disjoints. Si c'est le cas, on dira alors que $(\Rn, \mathcal A, m)$ est un \textbf{espace mesuré}\index{espace!mesuré}.
 \end{definition}
 
-\begin{theoreme} \label{thm: additivité de la mesure de Lebesgue}
-	L'ensemble $\mathcal M$ des ensembles mesurables au sens de Lebesgue muni de la mesure de Lebesgue $m = m^*$ forment un espace mesuré. C'est-à-dire que pour toute collection $\{E_j\}_{j=1}^\infty$ dénombrable de $\M$ deux à deux disjoints, on a
+\begin{theoreme}[$\sigma$-additivité de la mesure de Lebesgue] \label{thm: additivité de la mesure de Lebesgue}
+	L'ensemble $\mathcal M$ des ensembles mesurables au sens de Lebesgue muni de la mesure de Lebesgue $m = m^*$ forme un espace mesuré. C'est-à-dire que pour toute collection $\{E_j\}_{j=1}^\infty$ dénombrable de $\M$ deux à deux disjoints, on a
 	\[
 	m(E) = \sum_{j=1}^\infty m(E_j), \quad E = \bigcup_{j=1}^\infty E_j
 	\]
@@ -417,11 +417,11 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\]
 	En laissant $\varepsilon \to 0$, l'autre inégalité suit.	
 	
-	Il reste à traiter le cas où des ensembles $E_j$ ne sont pas bornés. On pose $Q_k = [-k, k]^n$ la suite de cube de longueur $2k$. Il est clair que $Q_k \subset Q_{k+1}$ et $\bigcup_k Q_k = \Rn$. On pose ensuite
+	Il reste à traiter le cas où des ensembles $E_j$ ne sont pas bornés. On pose $Q_k = [-k, k]^n$ la suite de cubes de côté $2k$. Il est clair que $Q_k \subset Q_{k+1}$ et $\bigcup_k Q_k = \Rn$. On pose ensuite
 	\[
 	E_{jk} := E_j \cap (Q_{k+1} \backslash Q_k), \quad k \geqslant 1, \qquad E_{j0} = E_j \cap Q_1
 	\]
-	Il est alors claire que les $E_{jk}$ sont mesurable par opération préservant la mesurabilité et par mesurabilité des  $Q_k$ puisque fermés, de plus on a 
+	Il est alors clair que les $E_{jk}$ sont mesurables par opération préservant la mesurabilité et par mesurabilité des  $Q_k$ puisque fermés, de plus on a 
 	\[
 	E_j = \bigcup_{k=0}^\infty E_{jk}
 	\]
@@ -436,10 +436,10 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 }
 
 \lecture{15 octobre}
-\begin{proposition} \label{prop: limite de mesurabilité}
-	On a deux propriétés analogue concernant des suites d'ensembles monotone ; 
+\begin{proposition}[Continuité monotone de la mesure] \label{prop: limite de mesurabilité}
+	On a deux propriétés analogues concernant des suites d'ensembles monotones ; 
 	\begin{enumerate}
-		\item Soit ${E_j}_{j=1}^\infty$ une suite d'ensemble mesurable dans $\Rn$ telle que $E_j \subset E_{j+1}$ pour tout $j$. Alors, si on pose
+		\item Soit $\{E_j\}_{j=1}^\infty$ une suite d'ensembles mesurables dans $\Rn$ telle que $E_j \subset E_{j+1}$ pour tout $j$. Alors, si on pose
 		\[
 		E = \bigcup_{j=1}^\infty E_j
 		\]
@@ -447,7 +447,7 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 		\[
 		m(E) = \lim_{j \to \infty} m(E_j)
 		\]
-		\item Soit ${E_j}_{j=1}^\infty$ une suite d'ensemble mesurable dans $\Rn$ telle que $E_{j+1} \subset E_j$ pour tout $j$. Alors, si on pose
+		\item Soit $\{E_j\}_{j=1}^\infty$ une suite d'ensembles mesurables dans $\Rn$ telle que $E_{j+1} \subset E_j$ pour tout $j$, avec $m(E_1) < \infty$. Alors, si on pose
 		\[
 		E = \bigcap_{j=1}^\infty E_j
 		\]
@@ -458,7 +458,7 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\end{enumerate}
 \end{proposition}
 
-\prf{La mesurabilité de $E$ est dans les deux cas une conséquence du fait que les ensembles mesurables forment un $\sigma$-algèbre. Pour le reste on a
+\prf{La mesurabilité de $E$ est dans les deux cas une conséquence du fait que les ensembles mesurables forment une $\sigma$-algèbre. Pour le reste on a
 	\begin{enumerate}
 		\item Si on pose 
 		\[
@@ -470,11 +470,11 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 		\]
 		et les ensembles $F_j$ sont mesurables et disjoints. Ainsi par le \autoref{thm: additivité de la mesure de Lebesgue} on en déduit que
 		\[
-		m(E) = \sum_{j=0}^\infty m(F_j) \et m(F_j) = m(E_{j+1}) - m(E_J), \quad j \geqslant 1
+		m(E) = \sum_{j=0}^\infty m(F_j) \et m(F_j) = m(E_{j+1}) - m(E_j), \quad j \geqslant 1
 		\]
 		Il suit que
 		\[
-		\sum_{j=0}^N = m(E_1) + \sum_{j=1}^N [ m(E_{j+1}) - m(E_J)] = m(E_{N+1}), \quad N \geqslant 1
+		\sum_{j=0}^N m(F_j) = m(E_1) + \sum_{j=1}^N [ m(E_{j+1}) - m(E_j)] = m(E_{N+1}), \quad N \geqslant 1
 		\]
 		On peut donc conclure que
 		\[
@@ -501,7 +501,7 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 	\end{enumerate}	
 }
 
-\begin{theoreme}[Invariance par translation] \label{thm: Invariance par translation}
+\begin{theoreme}[Invariance par translation] \label{thm: Invariance par translation}\index{mesure de Lebesgue!invariance par translation}
 	Soit $T : \Rn \to \Rn$ une translation. Alors si $E$ est mesurable, $T(E)$ l'est aussi, et
 	\[
 	m(T(E)) = m(E)
@@ -510,7 +510,7 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 
 \prf{Soit $Q \subset \Rn$ un cube, alors $T(Q)$ est aussi un cube, et $\Vol T(Q) = \Vol Q$. On en déduit alors facilement que
 	\[
-	m^*(E) = \inf_{\bigcup_j Q_j \supset E} \sum_j \Vol Q_j = \inf_{\bigcup_j T(Q_j) \supset T(E)} \sum_j \Vol Q_j = \inf_{\bigcup_j T(Q_j) \supset T(E)} \sum_j \Vol T(Q_j) = m(T(E))
+	m^*(E) = \inf_{\bigcup_j Q_j \supset E} \sum_j \Vol Q_j = \inf_{\bigcup_j T(Q_j) \supset T(E)} \sum_j \Vol Q_j = \inf_{\bigcup_j T(Q_j) \supset T(E)} \sum_j \Vol T(Q_j) = m^*(T(E))
 	\]
 	En particulier si $E$ est mesurable, étant donné $\varepsilon > 0$, il existe $U \subset \Rn$ ouvert avec $E \subset U$ et $m^*(U \backslash E) < \varepsilon$. Mais $T(E) \subset T(U)$ et donc
 	\[
@@ -523,27 +523,27 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 \lecture{26 octobre}
 
 \subsection{Fonctions mesurables ; définition et propriétés de base}
-\begin{definition}
-	Soit $f : \Rn \to \overline \R$, alors on dit que $f$ est \textbf{mesurable au sens de Lebesgue}, pour vu que pour tout $a \in \R$, l'on ait que
+\begin{definition}[Fonction mesurable] \label{def: Fonction mesurable}
+	Soit $f : \Rn \to \overline \R$, alors on dit que $f$ est \textbf{mesurable au sens de Lebesgue}\index{fonction!mesurable}, pourvu que pour tout $a \in \R$, l'on ait que
 	\begin{equation} \label{eq: condition de fonction mesurabilité}
 	f^{-1}([-\infty, a[) = \{ x \in \Rn \mid  -\infty \leqslant f(x) < a\}
 	\end{equation}
 	soit mesurable.
 \end{definition}
 
-\begin{remarque}
-	Pour nos besoins, on va essentiellement toujours supposer que $f$ prenne les valeurs $\pm \infty$ que sur un ensemble de mesure nulle, et donc la condition de mesurabilité de $f$ \eqref{eq: condition de fonction mesurabilité} peut être remplacer par
+\begin{remarque}[Fonctions finies presque partout] \label{rmq: Fonctions finies presque partout}
+	Pour nos besoins, on va essentiellement toujours supposer que $f$ prenne les valeurs $\pm \infty$ que sur un ensemble de mesure nulle, et donc la condition de mesurabilité de $f$ \eqref{eq: condition de fonction mesurabilité} peut être remplacée par
 	\[
 	f^{-1}(]-\infty, a[) 
 	\]
 \end{remarque}
 
-\begin{lemme} \label{lem : Caractérisation de mesurabilité}
+\begin{lemme}[Caractérisation de la mesurabilité par les intervalles] \label{lem: Caractérisation de la mesurabilité par les intervalles}
 	$f$ est mesurable si et seulement si $f^{-1} (\{-\infty\})$ et 
 	\[
 	f^{-1}(]a,b[)
 	\]
-	est mesurable pour tout $a < b \in \R$.
+	sont mesurables pour tout $a < b \in \R$.
 \end{lemme}
 
 \prf{\begin{enumerate}
@@ -557,30 +557,30 @@ En effet, parce que si $\{Q_j\}$ est un recouvrement de $E_2$ alors a fortiori c
 		\]
 		et donc mesurable.
 		
-		\item[$"\impliedby"$ :] Inversement, si $f^{-1}(\{-\infty\})$ et $f^{-1}(]a,b[)$ est mesurable pour tout $a < b \in \R$, alors on a que
+		\item[$"\impliedby"$ :] Inversement, si $f^{-1}(\{-\infty\})$ et $f^{-1}(]a,b[)$ sont mesurables pour tout $a < b \in \R$, alors on a que
 		\[
 		f^{-1}([-\infty, a[) = f^{-1}(\{-\infty\}) \cup \bigcup_{k \geqslant 1} f^{-1}(]a-k, a[)
 		\]
 		est mesurable.
 	\end{enumerate}
 }
-\begin{theoreme} \label{thm: Caractérisation de la mesurabilité}
-	Supposons que $f$ ne prennent que des valeurs finies. Alors $f$ est mesurable si et seulement si
+\begin{theoreme}[Caractérisation de la mesurabilité par les ouverts] \label{thm: Caractérisation de la mesurabilité}
+	Supposons que $f$ ne prenne que des valeurs finies. Alors $f$ est mesurable si et seulement si
 	\[
 	f^{-1}	(U)
 	\]
 	est mesurable pour tout ouvert $U \subset \R$. De plus on a l'équivalence analogue pour les fermés $F \subset \R$.
 \end{theoreme}
 
-\prf{On sait que tout ouvert peut s'écrire que réunion au plus dénombrable d'intervalle ouverts et disjoints $I_j$, et donc
+\prf{On sait que tout ouvert peut s'écrire comme réunion au plus dénombrable d'intervalles ouverts et disjoints $I_j$, et donc
 	\[
 	f^{-1}(U) = \bigcup_{j \in J} f^{-1}(I_j)
 	\]
-	est mesurable par le \autoref{lem : Caractérisation de mesurabilité}. Et la deuxième suit par passage au complémentaire.
+	est mesurable par le \autoref{lem: Caractérisation de la mesurabilité par les intervalles}. Et la deuxième suit par passage au complémentaire.
 }
 
 
-\begin{corollaire} \label{cor: composition de fonctions mesurables}
+\begin{corollaire}[Composition par une fonction continue] \label{cor: composition de fonctions mesurables}
 	Si $f : \Rn \to \R$ est continue, alors $f$ est mesurable. Si $f : \Rn \to \overline \R$ prend les valeurs $\pm \infty$ sur un ensemble $E$ de mesure nulle et $\phi : \R \to \R$ continue, alors si on définit
 	\[
 	\begin{array}{cccc}
@@ -603,7 +603,7 @@ et comme $f$ est mesurable et prend des valeurs non finies sur un ensemble de me
 
 \subsection{Limites de fonctions mesurables}
 
-\begin{proposition}
+\begin{proposition}[Limites de fonctions mesurables] \label{prop: Limites de fonctions mesurables}
 	Soit $\{f_k\}_{k = 1}^\infty$ une suite de fonctions mesurables, alors
 	\[
 	\sup_{k \geqslant 1} f_k, \inf_{k \geqslant 1} f_k, \limsup_{k \to \infty} f_k , \liminf_{k \to \infty} f_k
@@ -613,17 +613,17 @@ et comme $f$ est mesurable et prend des valeurs non finies sur un ensemble de me
 
 \prf{On remarque que
 	\[
-	\sup_{k \geqslant 1} f_k(x) < a \iff x \in \bigcup_{n \geqslant 1} \bigcap_{k \geqslant 1} \{f_k(x) < a - \frac1n\}
+	\sup_{k \geqslant 1} f_k(x) < a \iff x \in \bigcup_{n \geqslant 1} \bigcap_{k \geqslant 1} \{x \in \Rn \mid f_k(x) < a - \frac1n\}
 	\]
 	La mesurabilité de l'ensemble de droite suit du fait que les ensembles mesurables forment une $\sigma$-algèbre. On argumente de manière similaire pour $\inf$. Enfin, en utilisant
 	\[
 	\limsup_{k \to \infty} f_k = \inf_{k \geqslant 1} \sup_{n \geqslant k} f_n \et \liminf_{k \to \infty} f_k = \sup_{k \geqslant 1} \inf_{n \geqslant k} f_n
 	\]
-	la mesurabilité des ces expressions suis des affirmations précédentes.
+	la mesurabilité de ces expressions suit des affirmations précédentes.
 }
 
-\begin{lemme} \label{lem : somme et produit de fonctions mesurables}
-	Soit $f$ et $g$ deux fonctions mesurable prenant des valeurs finies, alors 
+\begin{lemme}[Somme et produit de fonctions mesurables] \label{lem: Somme et produit de fonctions mesurables}
+	Soient $f$ et $g$ deux fonctions mesurables prenant des valeurs finies, alors 
 	\[
 	f + g \et fg
 	\]
@@ -642,8 +642,8 @@ et comme $f$ est mesurable et prend des valeurs non finies sur un ensemble de me
 	or $(f+g)^2 = \phi \circ (f+g)$ où $\phi(x) = x^2$ qui est continue, et donc par le \autoref{cor: composition de fonctions mesurables} et la première affirmation on conclut bien que $fg$ est mesurable.
 }
 
-\begin{lemme} \label{lem: suite de fonctions mesurables}
-	Soit $f$ une fonction positive et mesurable. Alors il existe une suite croissante de fonctions simples et positives $\{\varphi_k\}_{k=1}^\infty$ telle que
+\begin{lemme}[Approximation d'une fonction positive par des fonctions simples] \label{lem: Approximation d'une fonction positive par des fonctions simples}
+	Soit $f$ une fonction positive et mesurable. Alors il existe une suite croissante de fonctions simples\index{fonction!simple} et positives $\{\varphi_k\}_{k=1}^\infty$ telle que
 	\[
 	\forall x \in \Rn, \quad \lim_{k \to \infty} \varphi_k(x) = f(x)
 	\]
@@ -653,21 +653,21 @@ et comme $f$ est mesurable et prend des valeurs non finies sur un ensemble de me
 	\[
 	g_k(x) = \chi_{\{f < k\}} \chi_{|x| < k} f(x) + k\chi_{|x| < k} \chi_{\{f \geqslant k\}}
 	\]
-	On observe alors que $E_k := \{f < k\}$ est mesurable, donc $g_k$ l'est aussi par le \autoref{lem : somme et produit de fonctions mesurables}. De plus, par construction on a 
+	On observe alors que $E_k := \{f < k\}$ est mesurable, donc $g_k$ l'est aussi par le \autoref{lem: Somme et produit de fonctions mesurables}. De plus, par construction on a 
 	\[
 	\forall x \in \Rn, \quad 0 \leqslant g_k(x) \leqslant k
 	\]
 	Ensuite, on partitionne
 	\[
-	[0, k[ = \bigcup_{l=1}^{k2^k} \left[ \frac{l-1}{2^k}, \frac{l}{2^k}\right]
+	[0, k[ = \bigcup_{l=1}^{k2^k} \left[ \frac{l-1}{2^k}, \frac{l}{2^k}\right[
 	\]
 	on introduit alors les fonctions simples 
 	\[
 	g_{kl}(x) := \frac{l-1}{2^k} \chi_{E_{kl}}(x)
 	\]
-	où $E_{kl} = \{ |x| < k, ~ g_k(x) \in [ \frac{l-1}{2^k}, \frac{l}{2^k}]\}$. Ces ensembles sont mesurables. Ainsi les fonctions
+	où $E_{kl} = \{ |x| < k, ~ g_k(x) \in [ \frac{l-1}{2^k}, \frac{l}{2^k}[\}$. Ces ensembles sont mesurables. Ainsi les fonctions
 	\[
-	\varphi_k(x) := \sum_{l=1}^{k^2k} g_{kl}(x) + k \chi_{|x| < k} \chi_{f \geqslant k}
+	\varphi_k(x) := \sum_{l=1}^{k2^k} g_{kl}(x) + k \chi_{|x| < k} \chi_{\{f \geqslant k\}}
 	\]
 	sont simples, et on vérifie bien que
 	\[
@@ -677,13 +677,13 @@ et comme $f$ est mesurable et prend des valeurs non finies sur un ensemble de me
 	\[
 	\forall x \in \Rn, \quad \lim_{k \to \infty} \varphi_k(x) = f(x)
 	\]
-	En fait, si $f(x) = + \infty$, alors $\varphi_k(x) = k$ pour vu $k > |x|$, et l'affirmation suit. Si $f(x) \in [0, \infty[$, soit $\varepsilon$ donné, alors si $k > \max \{f(x), |x|\}$ et $2^{-k} < \varepsilon$, on a que
+	En fait, si $f(x) = + \infty$, alors $\varphi_k(x) = k$ pourvu que $k > |x|$, et l'affirmation suit. Si $f(x) \in [0, \infty[$, soit $\varepsilon$ donné, alors si $k > \max \{f(x), |x|\}$ et $2^{-k} < \varepsilon$, on a que
 	\[
 	0 \leqslant f(x) - \varphi_k(x) < \varepsilon
 	\]
 }
-\begin{theoreme} \label{thm: suite croissante de fonctions simples}
-	Soit $f : \Rn \to \overline \R$ une fonction mesurable, alors il existe une suite croissante de fonctions simples $\{\varphi_k\}_{k=1}^\infty$ telle que
+\begin{theoreme}[Approximation par des fonctions simples] \label{thm: suite croissante de fonctions simples}
+	Soit $f : \Rn \to \overline \R$ une fonction mesurable, alors il existe une suite de fonctions simples $\{\varphi_k\}_{k=1}^\infty$, avec $|\varphi_k| \leqslant |\varphi_{k+1}|$ pour tout $k$, telle que
 	\[
 	\forall x \in \Rn, \quad \lim_{k \to \infty} \varphi_k(x) = f(x)
 	\]	
@@ -693,19 +693,19 @@ et comme $f$ est mesurable et prend des valeurs non finies sur un ensemble de me
 	\[
 	f = f_+ - f_-
 	\]
-	où $f_\pm$ sont positives et mesurables, alors par le \autoref{lem: suite de fonctions mesurables} il existe des suites de fonctions simples positives croissante $\{\varphi_k\}$ et $\{\psi_k\}$ de sorte que
+	où $f_\pm$ sont positives et mesurables, alors par le \autoref{lem: Approximation d'une fonction positive par des fonctions simples} il existe des suites de fonctions simples positives croissantes $\{\varphi_k\}$ et $\{\psi_k\}$ de sorte que
 	\[
 	\forall x \in \Rn, \quad f_+(x) = \lim_{k \to \infty} \varphi_k(x) \et f_-(x) = \lim_{k \to \infty} \psi_k(x)
 	\]
 	Ainsi si on pose $\zeta_k(x) :=\varphi_k(x) - \psi_k(x)$, alors on remarque qu'on a bien 
 	\[
-	\forall x \in \R, \quad |\zeta_k(x)| \leqslant |\zeta_{k+1}(x)|, \quad \forall k \geqslant 1
+	\forall x \in \Rn, \quad |\zeta_k(x)| \leqslant |\zeta_{k+1}(x)|, \quad \forall k \geqslant 1
 	\]
 	ainsi que $f(x) = \lim_{k \to \infty} \zeta_k(x)$. En plus, chaque $\zeta_k$ est simple par construction.
 }
 
 
 \subsection{La notion de presque partout}
-Soit $f$ et $g$ deux fonctions mesurables, alors on dira que $f = g$ \textbf{presque partout}, ou bien \textbf{p.p} si elles ne diffèrent que sur un ensemble de mesure nulle. De même si $\varphi_n$ est une suite de fonction, on dira que $\varphi_n \to f$ p.p, pourvu que $\lim_{n \to \infty} \varphi_n(x) = f(x)$ pour tout $x \in E^c$, où $E$ est un ensemble de mesure nulle.
+Soit $f$ et $g$ deux fonctions mesurables, alors on dira que $f = g$ \textbf{presque partout}\index{presque partout}, ou bien \textbf{p.p.} si elles ne diffèrent que sur un ensemble de mesure nulle. De même si $\varphi_n$ est une suite de fonctions, on dira que $\varphi_n \to f$ p.p, pourvu que $\lim_{n \to \infty} \varphi_n(x) = f(x)$ pour tout $x \in E^c$, où $E$ est un ensemble de mesure nulle.
 
 
