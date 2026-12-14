@@ -13,5 +13,8 @@
 *.snm
 *.vrb
 *.tdo
+*.idx
+*.ind
+*.ilg
 Dura/
 Claude/
