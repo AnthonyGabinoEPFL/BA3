@@ -1,0 +1,541 @@
+\chapter{Espérance mathématique}
+\lecture{17 novembre}
+\section{Espérance d'une variable aléatoire discrète}
+
+\begin{definition} \label{def: Espérance d'une variable aléatoire discrète}
+	Soit $X$ une variable aléatoire discrète définie un espace de probabilité $(\Omega, \F, \P)$ et de support $S$. On dit que $X$ admet une espérance, ou que $X$ est intégrable si $\sum_{x \in S} |x|\P(X = x) < \infty$. Pour une variable aléatoire intégrable $X$, l'\textbf{espérance} de $X$, notée $\E(X)$, est définie  par
+	\[
+	\E(X) = \sum_{x \in S} x \P(X = x)
+	\]
+\end{definition}
+
+\begin{lemme}
+	Soit $X$ une variable aléatoire discrète intégrable de support $S$. Supposons que $X^2$ sont aussi intégrable. Alors $c = \E(X)$ minimise l'expression
+	\[
+	g(c) \coloneq \sum_{s \in S} (x - c)^2 \P(X = x)
+	\]
+\end{lemme}
+
+\prf{cf série d'exo}
+
+\begin{proposition} \label{prop: Propriétés de l'espérance des variables aléatoires discrètes}
+	Soient $X$ et $Y$ des variables aléatoires discrètes intégrables définies sur le même espace de probabilité. Alors l'espérance satisfait les propriétés suivantes
+	\begin{enumerate}
+		\item Pour tout $\lambda \in \R$,
+		\[
+		\E(\lambda X + Y ) = \lambda \E(X) + \E(Y)
+		\]
+		\item Si $X \geqslant Y$, alors $\E(X) \geqslant \E(Y)$. De plus si $\P(c \leqslant X \leqslant C) = 1$ alors
+		\[
+		c \leqslant \E(X) \leqslant C
+		\]
+		\item On a 
+		\[
+		|\E(X)| \leqslant \E(|x|).
+		\]
+		\item Si $X$ et $Y$ sont indépendantes alors on a 
+		\[
+		\E(XY) = \E(X) \E(Y)
+		\]
+	\end{enumerate}
+\end{proposition}
+
+\prf{\begin{enumerate}
+		\item Le fait que $\E(\lambda X) = \lambda \E(X)$ découle directement de la définition. Soient $S_X$ et $S_Y$, les supports de $X$ et $Y$ respectivement. On note $S_{X + Y}$ le support de $X + Y$. Premièrement on remarque
+		\[
+		\P(X + Y = s) = \sum_{x \in S_X} \sum_{y \in S_Y} \P(X = x, Y = y) \mathbbm 1_{x + y =s}
+		\]
+		Et donc on peut écrire
+		\[
+		\sum_{s \in S_{X + Y}} |s| \P( X + Y = s) = \sum_{s \in S_{X + Y}} \sum_{x \in S_X} \sum_{y \in S_Y} |x + y | \P(X = x, Y = y) \mathbbm 1_{x + y =s}
+		\]
+		Par inégalité triangulaire on obtient
+		\[
+		\sum_{s \in S_{X + Y}} |s| \P( X + Y = s) \leqslant \sum_{s \in S_{X + Y}} \sum_{x \in S_X} \sum_{y \in S_Y} (|x| + |y |) \P(X = x, Y = y) \mathbbm 1_{x + y =s}
+		\]
+		Or on observe que pour $x, y $ fixé, on a soit $\P(X = x, Y = y) = 0$ soit $x + y \in S_{X + Y}$, et dans ce cas
+		\[
+		\P(X = x, Y = y) = \P(X = x, Y = y) \sum_{s \in S_{X + Y}} \mathbb 1_{x + y = s}
+		\]
+		De plus, pour $x$ fixé, la loi des probabilités totales donne	
+		\[
+		\sum_{y \in S_Y} \P(X = x, Y = y) = \P(X = x) \sum_{y \in S_y}	\P(Y = y) = \P(X = x)
+		\]
+		Ainsi on obtient
+		\[
+		\sum_{x \in S_x} \sum_{y \in S_y} \sum_{s \in S_{X + Y}} |x| \P(X = x, Y = y) \mathbbm 1_{x + y =s} \sum_{x \in S_X} |x| \P(X = x)
+		\]
+		et de même
+		\[
+		\sum_{y \in S_x} \sum_{x \in S_y} \sum_{s \in S_{X + Y}} |y| \P(X = x, Y = y) \mathbbm 1_{x + y =s} \sum_{y \in S_Y} |y| \P(Y = y)
+		\]
+		Et donc on obtient bien la majoration
+		\[
+		\sum_{s \in S_{X + Y}} |s| \P(X + y = s) \leqslant \sum_{x \in S_X} |x| \P(X = x) +\sum_{y \in S_Y} |y| \P(Y = y) 
+		\]
+		ce qui donne l'intégrabilité. Ensuite, la même séparation des sommes donne aussi $\E(X+Y) = \E(X) + \E(Y)$.
+		\item cf série d'exo
+		
+		\item Par calcul direct
+		\[
+		|E(X)| = \left| \sum_{x \in S} x \P(X = x) \right| \leqslant \sum_{x \in S} |x| \P(X = x) = \E(|X|)
+		\]	
+		\item cd série d'exo
+	\end{enumerate}
+}
+
+\begin{lemme} \label{lem: Inégatlié de Chebyschev}
+	Soit $X$ une variable aléatoire discrète non-négative et intégrable. Alors
+	\[
+	\P(X \geqslant t) \leqslant t^{-1}\E(X)
+	\]
+\end{lemme}
+
+\prf{Soit $X$ un variable aléatoire discrète non négative et intégrable. Alors 
+	\[
+	Y_t = X  \mathbbm 1_{X \geqslant t}
+	\]
+	est aussi une variable aléatoire discrète non négative et intégrable car $Y_t \leqslant X$. Or on observe sur $Y_t \geqslant t \mathbbm 1_{X \geqslant t}$. Et donc
+	\[
+	E(X) \geqslant \E(Y_t) \geqslant \E(t \geqslant \mathbbm 1_{X \geqslant t})
+	\]
+	Mais $\E(t \mathbbm 1_{X \geqslant 1}) = t \P(X \geqslant t)$. On obtient donc
+	\[
+	E(X) \geqslant t\P(X \geqslant t).
+	\]
+	comme voulu.
+}
+
+\begin{theoreme}[Une version de la loi des grands nombres]
+	Soient $X_1, X_2, \ldots$ des variables aléatoires discrètes indépendantes et identiquement distribuées (IDD) intégrables telles que $X_i^2$ le soit aussi. Alors pour tout $\varepsilon > 0$,
+	\[
+	\P\Big( \Big| \frac1n \sum_{i=1}^n X_i- \E(X_1) \Big| > \varepsilon \Big) \underset{n \to \infty} \to 0
+	\]
+\end{theoreme}
+
+\prf{Par hypothèse il existe $C$ tel que $\E(X_1^2) < C$. De plus on pose
+	\[
+	S_n = \frac1n \sum_{i=1}^n X_i
+	\]
+	Alors on remarque que
+	\[
+	\P(|S_n - \E(X_1)| > \varepsilon) = \P( (S_n - \E(X_1))^2 > \varepsilon^2) \leqslant \E((S_n - \E(X_1))^2) / \varepsilon^2
+	\]
+	Or par linéarité de l'espérance on a
+	\[
+	\E((S_n - \E(X_1))^2) = \sum_{i,j \leqslant n} n^{-2} \E[(X_i - \E(X_1))(X_j - \E(X_1))].
+	\]
+	Mais on sait que $\E(X_j) = \E(X_1)$ et donc
+	\[
+	\E[(X_i - \E(X_1))(X_j - \E(X_1))] = \E(X_i X_j)  + \E^2(X_1) -2 \E^2(X_1) = \E(X_i X_j) - \E^2(X_1)
+	\]
+	Mais pour $i \neq j$, les variables aléatoires $X_i$ et $X_j$ sont indépendantes et donc $\E(X_i X_j) = \E(X_i) \E(X_j) = \E^2(X_1)$, donc
+	\[
+	\E[(X_i - \E(X_1))(X_j - \E(X_1))] = 0, \quad i \neq j
+	\]
+	Par conséquent
+	\[
+	\E(|S_n - \E(X_1)^2) = n^{-2} \sum_{i=1}^n \E(X_i^2) - \E^2(X_1) \leqslant n^{-2} n C 
+	\]
+	On en déduit donc 
+	\[
+	\P(|S_n - \E(X_1)| > \varepsilon) \leqslant \varepsilon^{-2} n^{-1} C \underset{n \to \infty}\to 0,5
+	\]
+	d'où le résultat.	
+} 	
+
+\section{Espérance d'une variable aléatoire arbitraire}
+
+\begin{definition}
+	Soit $X$ une variable aléatoire définit sur un espace de probabilité $(\Omega, \F, \P)$, on définit les \textbf{discrétisations} de $X$ par
+	\[
+	X_n(\omega)	= 2^{-n} \lfloor 2^n X(\omega) \rfloor = \sum_{k \in \Z} k 2^{-n} \mathbbm 1_{X(\omega)\in [k2^{-n}, (K+1)2^{-n}[}.
+	\]
+\end{definition}	
+
+\begin{remarque} \label{rmq: Inégalité de discrétisation}
+Il est facile de voir que
+\[
+X_n(\omega) \leqslant X(\omega)\leqslant X_n(\omega) + 2^{-n}
+\]
+et donc que la suite $(X_n(\omega))_{n \geqslant 1}$ converge vers $X(\omega)$.	
+\end{remarque}
+
+\begin{proposition} \label{prop: Esérance d'une variable aléatoire quelconque}
+		Soit $X$ une variable aléatoire définit sur un espace de probabilité $(\Omega, \F, \P)$. Si $\E(|X_m|) < \infty$ pour un certain $m$, alors $\E(|X_n|) < \infty$ pour tout $n$ et on dit que $X$ est intégrable. L'espérance de $X$ est alors définie par
+		\[
+		\E(X) = \lim_{n \to \infty} \E(X)	
+		\]
+\end{proposition}
+
+\prf{Par la \autoref{rmq: Inégalité de discrétisation}, on a $X_1 - 1 \leqslant X_n \leqslant X_1 + 1$ et donc
+	\[
+	|X_n| \leqslant |X_1| + 1
+	\]
+	Ainsi, la \autoref{prop: Propriétés de l'espérance des variables aléatoires discrètes} implique que $\E(|X_n|) < \infty$ si et seulement si $\E(|X_1|) < \infty$, ce qui donne la premier affirmation.
+	
+	Soienet $m \geqslant n$, alors d'après la \autoref{prop: Propriétés de l'espérance des variables aléatoires discrètes} on a
+	\[
+	|\E(X_n) - \E(X_m)| =|\E(X_n - X_m)|\leqslant \E(|X_n - X_m|)
+	\]
+	Mais par la \autoref{rmq: Inégalité de discrétisation} on peut majorer $|X_n - X_m| \geqslant 2^{-n}$. Ainsi
+	\[
+	|\E(X_n) - \E(X_m)| \leqslant \E(2^-n) = 2^{-n}
+	\]
+	Il s'ensuit que la suite $(E(X_n))_{n \geqslant 1}$ est de Cauchy et donc vers une limite unique lorsque $n \to \infty$. Il reste encore à vérifier que la \autoref{def: Espérance d'une variable aléatoire discrète} de $\E(X)$ et celle de $\E(X)$ via la \autoref{prop: Esérance d'une variable aléatoire quelconque} coïncident pour tout variable aléatoire discrète $X$.
+}
+
+\begin{proposition} \label{prop: Propriétés de l'espérance des variables aléatoires quelconques}
+	Soient $X$ et $Y$ des variables aléatoires intégrables définies sur le même espace de probabilité. Alors l'espérance satisfait les propriétés suivantes
+	\begin{enumerate}
+		\item Pour tout $\lambda \in \R$,
+		\[
+		\E(\lambda X + Y ) = \lambda \E(X) + \E(Y)
+		\]
+		\item Si $X \geqslant Y$, alors $\E(X) \geqslant \E(Y)$. De plus si $\P(c \leqslant X \leqslant C) = 1$ alors
+		\[
+		c \leqslant \E(X) \leqslant C
+		\]
+		\item On a 
+		\[
+		|\E(X)| \leqslant \E(|x|).
+		\]
+		\item Si $X$ et $Y$ sont indépendantes alors on a 
+		\[
+		\E(XY) = \E(X) \E(Y)
+		\]
+	\end{enumerate}
+	De plus, l'inégalité de Markov est aussi vraie.
+\end{proposition}
+
+\prf{Tout ces points se déduisent de la \autoref{prop: Propriétés de l'espérance des variables aléatoires discrètes} via discrétisations et la \autoref{rmq: Inégalité de discrétisation}.
+}
+
+\begin{theoreme} \label{thm: Espérance d'une variable aléatoire}
+	Soit $X$ une variable aléatoire de densité $f_X$. Alors $X$ est intégrable si et seulement si $\int_\R |x| f_X(x) \dx < \infty$ et l'on a 
+	\[
+	\E(X) = \int_\R |x| f_X(x)\dx
+	\]
+\end{theoreme}
+
+\prf{On considère la discrétisation $X_n = 2^{-n} \lfloor 2^n X \rfloor$, alors on remarque que
+\[
+\P(X_n \in [k2^{-n}, (K+1)2^{-n}[) = \int_{k 2^{-n}}^{(k+1)2^{-n}} f_X(x) \dx
+\]
+et donc
+\[
+\E(|X_1|) = \sum_{k \geqslant 0} k^{2-1} \int_{k 2^{-1}}^{(k+1)2^{-1}} f_X(x)  \dx + \sum_{k \geqslant 1} k 2^{-1} \int_{(-k+1)2^{-1}}^{-k2^{-1}} f_X(x) \dx 
+\]
+Or si $|x| \in [k2^{-1}, (k+1)2^{-1}[$, alors $k2^{-1} \leqslant |x| \leqslant k 2^{-1} + 2^{-1}$. Mais comme $f_X \geqslant 0$ et $\int_\R f_X(x) \dx = 1$, alors
+\[
+-1 + \int_\R |x| f_X(x)\dx \leqslant \E(|X_1|) \leqslant 1 + \int_\R |x| f_X(x)\dx 
+\]
+Ainsi, $X$ est intégrable si et seulement si $\int_\R |x| f_X(x)\dx < \infty$. 
+
+Ensuite, comme
+\[
+\E(X_n) = \sum_{k \in \Z} k2^{-n} \int_{k 2^{-1}}^{(k+1)2^{-1}} f_X(x) \dx,
+\]
+on voit de même que
+\[
+\E(X_n) \leqslant \int_\R x f_X(x) \dx \leqslant \E(X_n) + 2^{-n}
+\]
+Mais $\E(X_n) \to \E(X)$, et donc la théorème suit.
+}
+\begin{corollaire}
+	\begin{enumerate}
+		\item Si on considère une variable aléatoire uniforme sur $[a,b]$, alors on sait que sa fonction de densité est donné par $f_U(x) = (b-a)^{-1} \mathbbm 1_{x \in [a,b]}$, or $U$ est borné et donc intégrable, ainsi
+		\[
+		\E(U) = (b-a)^{-1} \int_\R x \mathbbm 1 _{x \in [a,b]} \dx = (b-a){-1} \int_a^b x \dx = \frac{b^2 - a^2}{2 (b-a)} = \frac{a + b}{2}
+		\]
+		\item Si on considère une variable aléatoire centrée réduite $N \sim \mathcal N(0,1)$, alors on remarque premièrement que
+		\[
+		\frac{1}{\sqrt{2 \pi}} \int_\R |x| e^{-\frac{x^2}2} \dx =\frac{2}{\sqrt{2 \pi}} \int_0^\infty x e^{-\frac{x^2}2} \dx = \frac{2}{\sqrt{2 \pi}} < \infty
+		\]
+		Ainsi, $N$ est intégrable. De plus on remarque que
+		\[
+		\E(N) = \frac{1}{\sqrt{2 \pi}} \int_\R x e^{-\frac{x^2}2} \dx =\E(-N)
+		\]
+		car la densité de $-N$ est la même que celle de $N$. Et donc par linéarité de l'espérance on conclut que $\E(N) = 0$. De plus, si on considère un variable aléatoire gaussienne générale $N_{\mu, \sigma^2} \sim\mathcal N(\mu, \sigma^2)$. Mais comme $N_{\mu, \sigma^2} \sim \sigma N + \mu$, alors
+		\[
+		\E(N_{\mu, \sigma^2}) = \sigma \E(N) + \mu = \mu
+		\]
+	\end{enumerate}
+\end{corollaire}
+
+\lecture{24 novembre}
+\section{Espérance d'une fonction d'une variable aléatoire}
+
+\begin{proposition}[Théorème de transfert]\label{prop:transfert}
+	Soit $\overline{X} = (X_1, \dots, X_n)$ un vecteur aléatoire sur $(\Omega, \mathcal{F}, \mathbb{P})$ et $\phi : \mathbb{R}^n \to \mathbb{R}$ une fonction borélienne.
+	\begin{enumerate}
+		\item Si $X_1, \dots, X_n$ sont discrètes et si $\phi(\overline{X})$ est intégrable, alors
+		\[
+		\mathbb{E}\big(\phi(\overline{X})\big) = \sum_{\overline{x} \in S_{\overline{X}}} \phi(\overline{x})\, \mathbb{P}(\overline{X} = \overline{x}),
+		\]
+		où $S_{\overline{X}}$ est le support de $\overline{X}$.
+		\item Si $\overline{X}$ admet une densité $f_{\overline{X}}$ et si $\phi(\overline{X})$ est intégrable, c'est-à-dire si $\int_{\mathbb{R}^n} |\phi(\bm x)|\, f_{\overline{X}}(\bm x)\, d \bm x < \infty$, alors
+		\[
+		\mathbb{E}\big(\phi(\overline{X})\big) = \int_{\mathbb{R}^n} |\phi(\bm x)|\, f_{\overline{X}}(\bm x)\, d \bm x
+		\]
+	\end{enumerate}
+	Si $\phi \geq 0$, les deux formules restent vraies sans hypothèse d'intégrabilité, avec des valeurs dans $[0, +\infty]$.
+\end{proposition}
+\prf{Seul le cas discret est examinable.
+	
+	Notons $S_\phi$ le support de $\phi(\overline{X})$. Par définition, $\phi(\overline{X})$ est intégrable si et seulement si
+	\[
+	\sum_{s \in S_\phi} |s|\, \mathbb{P}\big(\phi(\overline{X}) = s\big) < \infty,
+	\]
+	et alors
+	\[
+	\mathbb{E}\big(\phi(\overline{X})\big) = \sum_{s \in S_\phi} s\, \mathbb{P}\big(\phi(\overline{X}) = s\big).
+	\]
+	Par la loi des probabilités totales, on peut écrire $\mathbb{P}(\phi(\overline{X}) = s) = \sum_{\overline{x} \in S_{\overline{X}}} \mathbb{P}(\overline{X} = \overline{x}) \cdot \mathbbm{1}_{\phi(\overline{x}) = s}$, et donc l'expression entière s'écrit
+	\[
+	\sum_{s \in S_\phi} s \sum_{\overline{x} \in S_{\overline{X}}} \mathbbm{1}_{\phi(\overline{x}) = s}\, \mathbb{P}(\overline{X} = \overline{x})
+	= \sum_{\overline{x} \in S_{\overline{X}}} \mathbb{P}(\overline{X} = \overline{x}) \sum_{s \in S_\phi} s\, \mathbbm{1}_{\phi(\overline{x}) = s},
+	\]
+	où l'on a pu permuter l'ordre des sommes car la série est absolument sommable. Enfin, pour tout $\overline{x} \in \mathbb{R}^n$ fixé, on a $\sum_{s \in S_\phi} s\, \mathbbm{1}_{\phi(\overline{x}) = s} = \phi(\overline{x})$, ce qui conclut. 
+
+	Pour démontrer le cas des variables avec densité, on utilise les discrétisations : on pose $\phi_n(\overline{x}) = 2^{-n} \lfloor \phi(\overline{x}) 2^n \rfloor$. Alors, sous l'hypothèse d'intégrabilité, on a
+	\[
+	\mathbb{E}\big(\phi_n(\overline{X})\big) = \sum_{k \in \mathbb{Z}} k 2^{-n}\, \mathbb{P}\big(\phi_n(\overline{X}) = k 2^{-n}\big).
+	\]
+	Comme $\phi^{-1}([a,b))$ est Riemann-mesurable, on peut écrire
+	\[
+	k 2^{-n}\, \mathbb{P}\big(\phi_n(\overline{X}) = k 2^{-n}\big) = \int_{\mathbb{R}^n} \mathbbm{1}_{\overline{x} \in \phi^{-1}([k 2^{-n}, (k+1) 2^{-n}))}\, k 2^{-n} f_{\overline{X}}(\overline{x})\, d\overline{x}.
+	\]
+	À nouveau, par sommabilité absolue\footnote{Plus précisément, on utilise le fait que si $\sum_{n \geq 1} \int_{\mathbb{R}} |f_n(x)|\, dx < \infty$ ou $\int_{\mathbb{R}} \sum_{n \geq 1} |f_n(x)|\, dx < \infty$, alors $\int_{\mathbb{R}} \sum_{n \geq 1} f_n(x)\, dx = \sum_{n \geq 1} \int_{\mathbb{R}} f_n(x)\, dx$. Vous avez rencontré le résultat analogue pour permuter deux sommes $\sum_{k \geq 1} \sum_{n \geq 1}$, et la preuve est essentiellement la même.} on peut permuter somme et intégrale :
+	\[
+	\mathbb{E}\big(\phi_n(\overline{X})\big) = \int_{\mathbb{R}^n} f_{\overline{X}}(\overline{x}) \sum_{k \in \mathbb{Z}} \mathbbm{1}_{\overline{x} \in \phi^{-1}([k 2^{-n}, (k+1) 2^{-n}))}\, k 2^{-n}\, d\overline{x}.
+	\]
+	Comme précédemment, pour $\overline{x}$ fixé, le terme $\mathbbm{1}_{\overline{x} \in \phi^{-1}([k 2^{-n}, (k+1) 2^{-n}))}$ vaut $1$ pour une unique valeur de $k$, et donc, par définition de $\phi_n$,
+	\[
+	\sum_{k \in \mathbb{Z}} \mathbbm{1}_{\overline{x} \in \phi^{-1}([k 2^{-n}, (k+1) 2^{-n}))}\, k 2^{-n} = \phi_n(\overline{x}).
+	\]
+	Ainsi,
+	\[
+	\mathbb{E}\big(\phi_n(\overline{X})\big) = \int_{\mathbb{R}^n} \phi_n(\overline{x})\, f_{\overline{X}}(\overline{x})\, d\overline{x}.
+	\]
+	On conclut ensuite comme dans le \autoref{thm: Espérance d'une variable aléatoire}.
+}
+
+\begin{theoreme} \label{thm: Caractérisation de l'égalité en loi par l'espérance}
+	Soient $X$ et $Y$ deux variables aléatoires. Alors $X$ et $Y$ sont égales en loi si et seulement si, pour toute fonction continue et bornée $g : \R \to \R$, on a
+	\[
+	\E(g(X)) = \E(g(Y))
+	\]
+\end{theoreme}
+
+\prf{
+	\begin{enumerate}
+		\item[$" \implies"$ :] Si $X$ et $Y$ sont de même loi, alors $g(X)$ et $g(Y)$ le sont aussi. Et donc comme l'espérance ne dépend que de la loi, on a bien
+		\[
+		\E(g(X)) = \E(g(Y))
+		\]
+		\item[$" \impliedby"$ :] On veut montrer que $F_X = F_Y$, or on sait que
+		\[
+		F_X(t) = \P(X \leqslant t) = \E(\mathbbm 1_{X \leqslant t})
+		\]
+		Ainsi, pour $t \in \R$ fixé, on pose $g_{t,n}(x) =1$ si $x \leqslant t$, 
+		\[
+		\forall x \leqslant t, \quad g_{t,n}(x) = 1, \et \forall x \geqslant t + 2^{-n}, \quad  g_{t,n}(x) = 0
+		\]
+		relier par $g_{n,t}(x) = 1-2^n(x-t)$ sur l'intervalle $]t,t + 2{-n}[$. Ainsi on a
+		\[
+		F_X(t) = \P(X \leqslant t) = \E(\mathbbm 1_{X \leqslant t}) \leqslant \E(g_{t,n}(X))	
+		\]
+		et d'autre part,
+		\[
+		\E(g_{t,n}(X)) \leqslant \E(\mathbbm 1_{X \leqslant t + 2^{-n}}) = \P(X \leqslant t + 2^{-n}) = F_X(t + 2^{-n})
+		\]
+		Ainsi par continuité à droite de $F_X(t)$, on voit que $\E(g_{t,n}(X))$ converge vers $F_X(t)$ lorsque $n \to \infty$. De même, $\E(g_{t,n}(Y))$ converge vers $F_Y(t)$ lorsque $n \to \infty$. Mais comme $\E(g_{t,n}(X)) = \E(g_{t,n}(X))$ par hypothèse, le théorème suit.
+	\end{enumerate}
+}
+
+\begin{proposition}
+	Soient $X$ et $Y$ deux variables aléatoires. Alors $X$ et $Y$ sont indépendantes si et seulement si, pour tout fonction continues et bornée $g : \R \to \R$ et $h : \R \to \R$, on a
+	\[
+	\E(g(X) h(Y)) =\E(g(X)) \E(h(Y))
+	\]
+\end{proposition}
+
+
+\section{Variance et covariance}
+
+\begin{definition}
+	Soit $X$ une variable aléatoire intégrable telle que $\E(X^2) < \infty$, on dit que $X$ admet un second moment fini et on définit sa \textbf{variance} par
+	\[
+	\Var(X) \coloneqq \E((X - \E(X))^2) = \E(X^2)- \E^2(X)\geqslant 0
+	\]
+	Et l'\textbf{écart-type} est définit par $\sigma(X) = \sqrt{\Var(X)}$.
+\end{definition}
+
+\begin{proposition} 
+	Soit $X$ une variable aléatoire de variance finie. Alors
+	\[
+	\P(|X - \E(X)|> t) \leqslant \frac{\Var(X)}{t^2}
+	\]
+\end{proposition}
+
+\prf{cf. série d'exo}
+
+\subsection{Covariance et corrélation}
+
+\begin{definition}
+	Soient $X$ et $Y$ deux variables aléatoires. On définit la \textbf{covariance} de $X$ et $Y$ par
+	\[
+	\Cov(X,Y) = \E(XY) - \E(X) \E(Y)
+	\]
+	Si ni $X$ ni $Y$ n'est presque sûrement constante, alors la \textbf{corrélation} $\rho(X,Y)$ est définie par
+	\[
+	\rho(X,Y) = \frac{\Cov(X,Y)}{\sqrt{\Var(X) \Var(Y)}}
+	\]
+\end{definition}
+
+\begin{theoreme}[Inégalité de Cauchy-Schwarz] \label{thm: Inégalité de Cauchy-Schwarz}
+	Soient $X$ et $Y$ deux variables aléatoires telles que $X^2$ et $Y^2$ soient intégrables. Alors $|XY|$ l'est aussi, et de plus
+	\[
+	\E(|XY|) \leqslant \sqrt{\E(X^2) \E(Y^2)}
+	\]
+	De plus il y a égalité si et seulement si $|X| = \lambda |Y|$ presque sûrement pour un certain $\lambda > 0$.
+\end{theoreme}
+
+\begin{corollaire}
+	Soient $X,Y$ deux variables aléatoires de variance strictement positive,
+	\begin{enumerate}
+		\item La corrélation $\rho(X,Y)$ appartient à $[-1,1]$. Et vaut respectivement $1$ et $-1$ si et seulement
+		\[
+		X = \lambda Y + c \et X = - \lambda Y + c
+		\]
+		où $\lambda > 0$ et $c \in \R$.
+		\item De plus, si $X$ et $Y$ sont indépendantes, intégrables et de variance finie, alors leur covariance est nulle.
+	\end{enumerate}
+\end{corollaire}
+
+\prf{
+\begin{enumerate}
+	\item Conséquence directe du \autoref{thm: Inégalité de Cauchy-Schwarz}.
+	
+	\item Par calcul explicite, on remarque que
+	\[
+	\Cov(X,Y) = \E(XY) - \E(X) \E(Y)
+	\]
+	et donc, par indépendance de $X$ et $Y$, on sait que $\E(XY) = \E(X) \E(Y)$, ce qui conclut.
+\end{enumerate}
+}
+\lecture{1er décembre}
+
+\begin{definition}
+	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire tel que toutes ses composantes aient une variance finie. La matrice $\Sigma$ de covariance est définie par
+	\[
+	\Sigma_{ij} = \Cov(X_i, X_j)
+	\]
+\end{definition}
+
+\section{Moments d'une variable aléatoire}
+
+\begin{definition}
+	Soit $X$ une variable aléatoire et $n \in \N$. Si $|X|^n$ est intégrable, alors on dit que $X$ admet une $n$-ième moment. Et on appelle $\E(|X|^n)$ le $n$-ième moment de $X$.
+\end{definition}
+
+\begin{theoreme}[Inégalité de Jensen] \label{thm: Inégalité de Jensen}
+	Soit $X$ une variable aléatoire intégrable et $\phi$ une fonction convexe telle que $\phi(X)$ est aussi intégrable. Alors
+	\[
+	\phi(\E(X)) \leqslant \E(\phi(X))
+	\]
+\end{theoreme}
+
+\begin{corollaire}
+	Soit $X$ une variable aléatoire admettant un $n$-ième moment. Alors $X$ admet aussi un $m$-ième moment pour tout $m \leqslant n$, et de plus
+	\[
+	\E(|X|^m)^{n/m} \leqslant \E(|X|^n)
+	\]
+\end{corollaire}
+
+\prf{Soit $m \leqslant n$, on remarque que
+	\[
+	|X|^m \leqslant \max(|X|^n,1) \leqslant |X|^n + 1
+	\]
+	et donc l'intégrabilité de $|X|^m$ découle de celle de $|X|^n$. Maintenant on considère la fonction $\phi(x) = |x|^{n/m}$. C'est une fonction convexe, or
+	\[
+	\phi(|X|^m) = |X|^n
+	\]
+	est intégrable, et donc par le \autoref{thm: Inégalité de Jensen} on obtient bien que
+	\[
+	\E(|X|^n) = \E(\phi(|X|^m) \geqslant \phi(\E(|X|^m)) =\E(|X|^m)^{n/m}
+	\]
+}
+
+\begin{lemme} \label{lem: Stone-Weierstrass}
+	Soit $f$ une fonction continue sur une intervalle $I = [-A, A]$, alors $f$ peux être approximé uniformément par des polynômes, c'est-à-dire qu'il existe une suite de polynômes $(P_n)_{n \in \N}$ telle que
+	\[
+	P_n \overset{unif}{\underset{n \to \infty}{\longrightarrow}} f
+	\]
+\end{lemme}
+
+\begin{theoreme}
+	Soient $X$ et $Y$ deux variables aléatoires presque sûrement bornée. Si
+	\[
+	\E(X^n) = \E(Y^n)
+	\]
+	pour tout $n \in \N$, alors $X$ et $Y$ sont de même loi.
+\end{theoreme}
+
+\prf{Soit $\hat g : \R \to R$ une fonction continue et bornée, alors $g \coloneqq \hat g_{\mid_{[-A,A]}}$ l'est aussi par restriction. De plus comme $X, Y \in [-A, A]$ presque sûrement, alors
+	\[
+	\E(\hat g(X)) = \E(g(X))
+	\]
+	Or par le \autoref{lem: Stone-Weierstrass}, pour tout $\varepsilon > 0$ il existe un polynôme $P_\varepsilon$ tel que $\norme{g - P_\varepsilon}_\infty < \varepsilon$. Or par linéarité de l'espérance, il est facile de voir que $\E(P_\varepsilon(X)) = \E(P_\varepsilon(Y))$, et donc on peut écrire
+	\[
+	|\E(g(X)) - \E(g(Y))| \leqslant |\E(g(X)) - \E(P_\varepsilon(X)) | + | \E(P_\varepsilon(Y)) -\E(g(Y))| < 2 \varepsilon
+	\]
+	Ainsi $\E(g(X)) = \E(g(Y))$, on peut donc conclure par le \autoref{thm: Caractérisation de l'égalité en loi par l'espérance}.
+}
+
+
+\section{Fonction génératrice des moments et fonction caractéristique}
+
+Dans toute la section, $\overline{X} = (X_1, \dots, X_n)$ est un vecteur aléatoire à valeurs dans $\Rn$. Le cas $n = 1$ est celui d'une variable aléatoire réelle.
+
+\begin{definition}
+	\begin{enumerate}
+		\item S'il existe un voisinage $U$ de $0$ dans $\Rn$ tel que $e^{\langle \bm t, \overline X \rangle}$ soit intégrable pour tout $\bm t \in U$, on dit que $\overline X$ admet une \textbf{fonction génératrice des moments} (MGF), et on pose
+		\[
+		M_{\overline X}(\bm t) = \E\big(e^{\langle \bm t, \overline X \rangle}\big), \quad \forall \bm t \in U.
+		\]
+		\item La \textbf{fonction caractéristique} (CF) de $\overline X$ est
+		\[
+		\psi_{\overline X}(\bm t) = \E\big(e^{i \langle \bm t, \overline X \rangle}\big), \quad \forall \bm t \in \Rn.
+		\]
+		Elle est toujours bien définie, car $|e^{i \langle \bm t, \overline X \rangle}| = 1$.
+	\end{enumerate}
+\end{definition}
+
+\begin{remarque}
+	Pour $n = 1$, si $M_X$ existe sur $]-c, c[$, alors $X$ admet des moments de tout ordre et on peut permuter somme et espérance :
+	\[
+	M_X(t) = \sum_{k \geqslant 0} \frac{t^k}{k!} \E(X^k), \qquad \text{d'où} \qquad M_X^{(k)}(0) = \E(X^k).
+	\]
+\end{remarque}
+
+\begin{theoreme}[Unicité, admis]\label{thm:unicite-mgf-cf}
+	Soient $\overline X$ et $\overline Y$ deux vecteurs aléatoires à valeurs dans $\Rn$.
+	\begin{enumerate}
+		\item Si $M_{\overline X}$ et $M_{\overline Y}$ existent et coïncident sur un voisinage de $0$, alors $\overline X$ et $\overline Y$ ont même loi.
+		\item Si $\psi_{\overline X}(\bm t) = \psi_{\overline Y}(\bm t)$ pour tout $\bm t \in \Rn$, alors $\overline X$ et $\overline Y$ ont même loi.
+	\end{enumerate}
+\end{theoreme}
+
+\begin{corollaire}[Critère d'indépendance]\label{cor:independance-cf}
+	$X_1, \dots, X_n$ sont indépendantes si et seulement si
+	\[
+	\psi_{\overline X}(t_1, \dots, t_n) = \prod_{j=1}^n \psi_{X_j}(t_j), \quad \forall (t_1, \dots, t_n) \in \Rn.
+	\]
+	Le même énoncé vaut avec les MGF, sur un voisinage de $0$, lorsqu'elles existent.
+\end{corollaire}
+
+\begin{proof}
+	Soit $\overline Y = (Y_1, \dots, Y_n)$ un vecteur à composantes indépendantes avec $Y_j$ de même loi que $X_j$. Par indépendance, $\psi_{\overline Y}(\bm t) = \E\big(\prod_j e^{i t_j Y_j}\big) = \prod_j \psi_{X_j}(t_j)$. La condition de l'énoncé équivaut donc à $\psi_{\overline X} = \psi_{\overline Y}$, c'est-à-dire, par le \autoref{thm:unicite-mgf-cf}, à ce que $\overline X$ et $\overline Y$ aient même loi. Cela revient exactement à dire que $X_1, \dots, X_n$ sont indépendantes. Pour les MGF, l'argument est identique.
+\end{proof}

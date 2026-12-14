@@ -151,7 +151,7 @@
 		}
 		
 		\begin{lemme}
-			Soit $X_1 \sim \mathcal P(\lambda)$ et $X_2 \simeq \mathcal P(\lambda_2)$ alors
+			Soit $X_1 \sim \mathcal P(\lambda)$ et $X_2 \sim \mathcal P(\lambda_2)$ alors
 			\[
 			X_1 + X_2 \sim \mathcal P(\lambda_1 + \lambda_2)
 			\]
@@ -159,6 +159,161 @@
 	\end{enumerate}
 	
 \end{exemple}
+
+\section{Variables aléatoires continues}
+
+Une variable aléatoire $X$ est \emph{continue} si $F_X$ n'a pas de sauts ; on a alors $\mathbb{P}(X = x) = 0$ pour tout $x \in \mathbb{R}$.
+
+\begin{definition}[Densité]\label{def:densite}
+	Soit $f_X : \mathbb{R} \to [0,\infty)$ intégrable avec $\int_{\mathbb{R}} f_X(x)\,dx = 1$. On dit que $X$ a pour densité $f_X$ si
+	\[
+	F_X(t) = \int_{-\infty}^{t} f_X(x)\,dx \qquad \forall t \in \mathbb{R}.
+	\]
+\end{definition}
+
+\begin{remarque}
+	Il existe des variables aléatoires continues sans densité.
+\end{remarque}
+
+\begin{proposition}\label{prop:proprietes-densite}
+	Soit $X$ de densité $f_X$.
+	\begin{enumerate}
+		\item $F_X$ ainsi définie est une fonction de répartition ; deux v.a.\ de même densité ont même loi.
+		\item $f_X$ n'est pas unique (on peut la modifier sur un ensemble négligeable), mais il existe au plus une densité \emph{continue} donnant $F_X$.
+		\item Pour $a < b$ : $\mathbb{P}(X \in (a,b)) = \mathbb{P}(X \in [a,b]) = \int_a^b f_X(x)\,dx$.
+		\item $f_X(a)$ n'est \emph{pas} $\mathbb{P}(X = a)$. Si $f_X$ est continue,
+		\[
+		\mathbb{P}(X \in (a, a+\epsilon)) = \epsilon f_X(a) + o(\epsilon), \qquad F_X'(x) = f_X(x).
+		\]
+	\end{enumerate}
+\end{proposition}
+
+\subsection{Exemples}
+
+\begin{exemple}[Loi uniforme sur {$[a,b]$}]
+	$U \sim U_{[a,b]}$ a pour densité $f_U(x) = \frac{1}{b-a}\mathbf{1}_{[a,b]}(x)$.
+	Sur $[0,1]$ : $F_U(x) = \mathbf{1}_{x \geq 0}\min\{x,1\}$, et $\mathbb{P}_U$ est la mesure de Lebesgue sur $[0,1]$.
+\end{exemple}
+
+\begin{exemple}[Loi exponentielle]
+	Pour $\lambda > 0$, $X \sim \mathrm{Exp}(\lambda)$ a pour densité $f_X(x) = \lambda e^{-\lambda x}\mathbf{1}_{x \geq 0}$.
+	C'est l'analogue continu de la loi géométrique (temps d'attente).
+\end{exemple}
+
+\begin{proposition}[Absence de mémoire]\label{prop:sans-memoire}
+	Une v.a.\ continue $X$ avec $\mathbb{P}(X>0)=1$ est \emph{sans mémoire} si
+	$\mathbb{P}(X > x + y \mid X > y) = \mathbb{P}(X > x)$ pour tous $x, y > 0$.
+	La loi exponentielle est sans mémoire, et c'est la seule loi continue sans mémoire.
+\end{proposition}
+
+\begin{exemple}[Loi gaussienne]
+	Pour $\mu \in \mathbb{R}$, $\sigma > 0$, $N \sim \mathcal{N}(\mu,\sigma^2)$ a pour densité
+	\[
+	f_N(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\Big(-\frac{(x-\mu)^2}{2\sigma^2}\Big).
+	\]
+	$\mathcal{N}(0,1)$ est la \emph{gaussienne standard}. Sa fonction de répartition $\Phi_{\mu,\sigma^2}$ n'a pas de forme explicite.
+\end{exemple}
+
+\begin{lemme}\label{lem:gauss-affine}
+	Si $X \sim \mathcal{N}(0,1)$, alors $\sigma X + \mu \sim \mathcal{N}(\mu,\sigma^2)$.
+\end{lemme}
+
+\begin{theoreme}[TCL, version informelle]\label{thm:tcl-informel}
+	Soient $X_1, X_2, \dots$ i.i.d., symétriques ($X_i$ et $-X_i$ ont même loi) et bornées, et $S_n = \sum_{i=1}^n X_i$. Alors pour tout intervalle $(a,b)$,
+	\[
+	\mathbb{P}\Big(\tfrac{S_n}{\sqrt{n}} \in (a,b)\Big) \xrightarrow[n\to\infty]{} \mathbb{P}(N \in (a,b)),
+	\]
+	où $N$ est une variable aléatoire gaussienne.
+\end{theoreme}
+
+\lecture{10 novembre}
+\section{Vecteurs aléatoires}
+
+\begin{definition}
+	Soit $(\Omega,\mathcal F, \mathbb P)$ un espace de probabilité. On dit que $(X_1, \ldots, X_n)$ est un \textbf{vecteur aléatoire} si et seulement si chacun des $X_i$ est une variable aléatoire. La loi $\P_{X_i}$ de chaque variable aléatoire $X_i$ s'appelle sa \textbf{loi marginale}.
+\end{definition}
+
+\begin{lemme}
+	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire définit un espace de probabilité $(\Omega, \mathcal F, \mathbb P)$. Alors $(X_1,\ldots, X_n)$, vu comme un vecteur, est une variable aléatoire à valeurs dans $(\Rn, \F_{\mathcal B})$, c'est-à-dire que l'application
+	\[
+	\omega \in (\Omega, \F) \mapsto (X_1(\omega), \ldots, X_n(\omega)) \in (\Rn, \mathcal F_{\mathcal B})
+	\]
+	est mesurable. En particulier, un vecteur aléatoire induit une mesure de probabilité $\P_{\overline X}$ sur $(\Rn, \F_{\B})$, appelé la \textbf{loi conjointe} du vecteur $\overline X$.
+\end{lemme}
+
+\prf{Elle dépasse le cadre de ce cours.}
+
+
+\begin{lemme}
+	Soit $\overline X$ un vecteur aléatoire dans $\Rn$ et $\overline a$ un vecteur fixé quelconque de $\Rn$. Alors $\sum_{i=1}^n a_i X_i$ est une variable aléatoire. De même $\prod_{i=1}^n X_i$ est une variable aléatoire.
+\end{lemme}
+
+\prf{D'après ce que précède,  $\overline X$ est une application mesurable de $(\Omega, \F)$ vers $(\Rn, \F_{\B})$. Or désormais $\Phi : \Rn \to \R$ donnée par $\Phi(\overline x) = \sum_{i=1}^n a_i x_i$ est continue de $(\Rn, \tau_{\mathcal B})$ vers $(\Rn, \tau_{\mathcal B})$, et en particulier est mesurable. De plus, on vérifie directement que si 
+	\[
+	f_1 : (\Omega, \F) \to (\Omega_1, \F_1) \et f_2 : (\Omega_1, \mathcal F_1) \to (\Omega_2, \F_2)
+	\]
+	sont mesurables, alors $f_2 \circ f_1$ l'est aussi. Ainsi
+	\[
+	\Phi(\overline X) = \sum_{i=1}^n a_i X_i
+	\]
+	est bien mesurable.
+}
+
+\subsection{Fonction de répartition conjointe}
+
+\begin{definition}
+	Toute fonction $F : \Rn \to [0,1]$ est appelé \text{fonction de répartition conjointe} (CDF) si elle satisfait les conditions suivantes
+	\begin{enumerate}
+		\item $F$ est non-décroissante en chacune de ses coordonnées,
+		\item $F(x_1, \ldots, x_n) \to 1$ lorsque tous $x_i \to \infty$,
+		\item $F(x_1, \ldots, x_n) \to 0$ lorsqu'au moins un des $x_i \to - \infty$,
+		\item $F$ est continue à droite, dans le sens où pour toute suite $(x_{1,m}, \ldots, x_{n,m})_{m \geqslant 1}$ telle que pour tout $m \geqslant 1$, on sait
+		\[
+		x_{i,m} \geqslant x_i \et x_{i,m} \underset{m \to \infty}\to x_i
+		\]
+		on ait
+		\[
+		F(x_{1,m}, \ldots, x_{n,m}) \underset{m \to \infty}\to F(x_1, \ldots, x_n)
+		\]
+		\item Pour chaque $\bar{y}^1 := (y_1^1, \dots, y_n^1)$ et $\bar{y}^0 := (y_1^0, \dots, y_n^0)$ avec $y_i^1 \leq y_i^0$ pour tout $i = 1 \dots n$, on a l'inégalité d'inclusion-exclusion suivante :
+		\[
+		\sum_{S \subseteq \{1, \dots, n\}} (-1)^{|S|} \, F\big(y_1^{\mathbbm{1}_{1 \in S}}, \dots, y_n^{\mathbbm{1}_{n \in S}}\big) \geq 0.
+		\]
+	\end{enumerate}
+\end{definition}
+
+\begin{proposition}
+	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire défini sur un espace de probabilité $(\Omega, \F, \P)$. Alors
+	\[
+	F_{\overline X} (x_1, \ldots, x_n) \coloneq \P_{\overline X} (X_1 \leqslant x_1, \ldots, X_n \leqslant x_n)
+	\]
+	définit une fonction de répartition conjointe.
+\end{proposition}
+
+\prf{cf. série d'exo}
+
+\begin{theoreme}[Existence et unicité de vecteurs aléatoires via la CDF. conjointe]
+	Toute CDF conjointe	donne lieu à une loi conjointe unique d'un vecteur aléatoire.
+\end{theoreme}
+
+\begin{lemme}
+	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire défini sur un espace de probabilité $(\Omega, \F, \P)$. Alors on dit que $X_1, \ldots, X_n$ sont \textbf{mutuellement indépendantes} si et seulement si
+	\[
+	\forall \overline x = (x_1, \ldots, x_n) \in \Rn, \quad F_{\overline X} (x_1, \ldots, x_n) = F_{X_1}(x_1) \cdots F_{X_n}(x_n) 
+	\]
+\end{lemme}
+
+\begin{definition}
+	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire et soit $f_{\overline X}$ une fonction non-négative de $\Rn \to [0, \infty[$ d'intégrale totale égale à $1$. on dit que $f_{\overline X}$ est la densité conjointe de $\overline X$ si et seulement si, pour tout boîte $]a_1, b_1] \times \ldots \times ]a_n, b_n]$,
+	\[
+	\P_{\overline X}(X_1 \in ]a_1, b_1], \ldots, X_n \in ]a_n, b_n]) = \int_{]a_1, b_1] \times \ldots \times ]a_n, b_n]} f_{\overline X}(\bm x) \, \mathrm d \bm x
+	\]
+	De plus en faisant tendre $a_i \to \infty$, on peut poser
+	\[
+	F_{\overline X} (t_1, \ldots, t_n) =\int_{]-\infty, t_1] \times \ldots \times ]-\infty, t_n]} f_{\overline X}(\bm x) \, \mathrm d \bm x
+	\]
+	On peut alors vérifier que cela définit bien une CDF.
+\end{definition}
 
 
 
