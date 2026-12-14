@@ -1,0 +1,90 @@
+\chapter{Théorie de la représentation}
+
+\begin{definition}[Représentation] \label{def: Représentation}
+	Soit $G$ un groupe et $V$ un espace vectoriel sur $\K$. Une \textbf{représentation}\index{representation@représentation} est une action de groupe
+	\[
+	G \curvearrowright V
+	\]
+	telle que $\Phi_g \in \Gl(V)$ pour tout $g \in G$, c'est-à-dire que chaque $\Phi_g$ est une application linéaire (inversible, puisque c'est une bijection).
+\end{definition}
+
+\begin{definition}[Entrelacement] \label{def: Entrelacement}
+	Étant données les représentations $G \curvearrowright V$ et $G \curvearrowright W$, un $G$-\textbf{entrelacement}\index{representation@représentation!entrelacement} entre elles est une application linéaire
+	\[
+	f : V \to W
+	\]
+	telle que le diagramme suivant commute
+	\[
+		\begin{tikzcd}
+			V & W \\
+			V & W
+			\arrow["f", from=1-1, to=1-2]
+			\arrow["{\Phi_g}"', from=1-1, to=2-1]
+			\arrow["{\Psi_g}", from=1-2, to=2-2]
+			\arrow["f", from=2-1, to=2-2]
+		\end{tikzcd}
+	\]
+	pour tout $g \in G$. Ce qui de manière équivalente s'écrit
+	\[
+	f(g \cdot v) = g \cdot f(v)
+	\]
+	pour tout $g \in G$ et $v \in V$. En outre si $f$ est bijective, on dira que c'est un \textbf{isomorphisme}\index{representation@représentation!isomorphisme de} et l'on notera
+	\[
+	V \simeq W
+	\]
+\end{definition}
+
+\begin{definition}[Sous-représentation] \label{def: Sous-représentation}
+	Soit $G \curvearrowright V$ une représentation et $W \subset V$ un sous-espace, alors on dira que $W$ est une \textbf{sous-représentation}\index{representation@représentation!sous-représentation} si
+	\[
+	\Phi_g(W) \subset W
+	\]
+	pour tout $g \in G$. Une représentation $G \curvearrowright V \neq 0$ est dite \textbf{irréductible}\index{representation@représentation!irreductible@irréductible} si elle ne possède aucune sous-représentation autre que $0$ et $V$.
+\end{definition}
+
+\begin{lemme}[Lemme de Schur] \label{lem: Lemme de Schur}\index{Schur (lemme de)}
+	Soit $f : V \to W$ un $G$-entrelacement entre deux représentations qui n'est pas identiquement nul. Alors
+	\begin{enumerate}
+		\item Si $V$ est irréductible, alors $f$ est injectif,
+		\item Si $W$ est irréductible, alors $f$ est surjectif.
+	\end{enumerate}
+\end{lemme}
+
+\prf{Il est facile de voir que
+	\[
+	\ker f \et \Ima f 
+	\]
+	sont des sous-représentations, respectivement, de $V$ et $W$. On traite alors les deux points séparément.
+	\begin{enumerate}
+		\item Si $V$ est irréductible, alors $\ker f$ est une sous-représentation de $V$ différente de $V$, puisque $f$ n'est pas identiquement nul. Donc $\ker f = 0$, c'est-à-dire que $f$ est injectif.
+		\item Si $W$ est irréductible, alors $\Ima f$ est une sous-représentation non nulle de $W$, puisque $f$ n'est pas identiquement nul. Donc $\Ima f = W$, c'est-à-dire que $f$ est surjectif.
+	\end{enumerate}
+}
+
+\begin{proposition}[Lemme de Schur sur $\C$] \label{prop: Lemme de Schur sur C}
+	Pour toute représentation irréductible $G \curvearrowright \C^n$, les seuls entrelacements
+	\[
+	f : \C^n \to \C^n
+	\]
+	sont de la forme $\lambda \mathrm{Id}$.
+\end{proposition}
+
+\prf{Comme on est sur $\C$, on sait que $f : \C^n \to \C^n$ possède un vecteur propre $v \neq 0$ de valeur propre $\lambda \in \C$ tel que
+	\[
+	f(v) = \lambda v
+	\]
+	Alors il est facile de voir que $f - \lambda \mathrm{Id}$ est encore un entrelacement, mais il ne peut pas être injectif car $v$ est dans son noyau. Si $f - \lambda \mathrm{Id}$ n'était pas identiquement nul, le \autoref{lem: Lemme de Schur}, appliqué à la représentation irréductible $\C^n$, impliquerait qu'il est injectif, ce qui est impossible. On a donc nécessairement
+	\[
+	f - \lambda  \mathrm{Id} = 0
+	\]
+}
+
+\begin{theoreme}[Théorème de Maschke] \label{thm: Théorème de Maschke}\index{Maschke (théorème de)}
+	Toute représentation de dimension finie d'un groupe fini $G$ sur $\C$ est isomorphe à une somme directe de représentations irréductibles. Ce qui s'écrit
+	\[
+	V \simeq \bigoplus_{i=1}^k V_i^{\oplus n_i}
+	\]
+	où les $V_i$ sont des représentations irréductibles deux à deux non isomorphes, et les $n_i \in \N^*$ sont leurs \textbf{multiplicités}\index{multiplicite@multiplicité}, avec $V_i^{\oplus n_i} = V_i \oplus \cdots \oplus V_i$ ($n_i$ fois).
+\end{theoreme}
+
+\prf{cf. cours MATH-314 en troisième année.}

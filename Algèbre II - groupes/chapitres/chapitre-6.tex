@@ -191,20 +191,4 @@
 	\]
 \end{definition}
 
-\section{Théorie des catégories}
 
-\begin{definition}[Catégorie] \label{def: Catégorie}
-	Une \textbf{catégorie}\index{categorie@catégorie} $\mathcal C$ est constituée des données suivantes
-	\begin{enumerate}
-		\item Un ensemble $\Ob(\mathcal C)$ appelé les \textbf{objets}\index{categorie@catégorie!objets}, et
-		\item pour tout $X, Y \in \Ob(\mathcal C)$, un ensemble $\Mor_{\mathcal C}(X,Y)$ appelé les \textbf{morphismes}\index{categorie@catégorie!morphismes}, accompagné d'
-		\item une opération appelée \textbf{composition}
-		\[
-		\Mor_{\mathcal C}(X,Y) \times \Mor_{\mathcal C}(Y,Z) \to \Mor_{\mathcal C}(X,Z), \qquad (g,f) \mapsto f \circ g
-		\]
-		pour tout $X,Y,Z \in \Ob(\mathcal C)$,
-		\item telles que la composition soit \textbf{associative}, c'est-à-dire $h \circ (g \circ f) = (h \circ g) \circ f$ dès que ces compositions ont un sens, et que pour tout $X \in \Ob(\mathcal C)$, il existe un morphisme \textbf{identité} $\mathrm{Id}_X \in \Mor_{\mathcal C}(X,X)$ tel que $f \circ \mathrm{Id}_X = f$ et $\mathrm{Id}_Y \circ f = f$ pour tout $f \in \Mor_{\mathcal C}(X,Y)$.
-	\end{enumerate}
-\end{definition}
-
-On écrit typiquement $f : X \to Y$ au lieu de $f \in \Mor_{\mathcal C}(X, Y)$.
