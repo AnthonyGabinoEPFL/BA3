@@ -1,29 +1,29 @@
 \chapter{Groupes}
 
-\section{définition de base}
+\section{Définitions de base}
 \begin{definition}[Groupe] \label{def: Groupe}
-	Un \textbf{groupe} est un ensemble $G$ muni d'une \emph{loi de composition interne} tels que : 
+	Un \textbf{groupe}\index{groupe} est un ensemble $G$ muni d'une \emph{loi de composition interne} telle que : 
 	\begin{enumerate}
 		\item Il existe $e \in G, \, \forall g \in G, \quad g e = e g = g$
 		\item $\forall g \in G, \, \exists ! g^{-1} \in G, \quad g g^{-1} = g^{-1} g = e$
 		\item $\forall g_1, g_2, g_3 \in G, \quad g_1(g_2 g_3) = (g_1 g_2) g_3$
 	\end{enumerate}	
-	De plus on dira que $G$ est \textbf{abélien} si la loi de composition interne est \emph{commutative}.
+	De plus on dira que $G$ est \textbf{abélien}\index{groupe!abelien@abélien} si la loi de composition interne est \emph{commutative}.
 \end{definition}
 
-\begin{exemple}
-	Un groupe important est le \textbf{groupe diédral} que l'on définit par
+\begin{exemple}[Groupe diédral et groupe symétrique] \label{ex: Groupe diédral et groupe symétrique}
+	Un groupe important est le \textbf{groupe diédral}\index{groupe!diedral@diédral} que l'on définit par
 	\[
 	D_{2n} = \{ \text{rotations et réflexions qui préservent un $n$-gone régulier}\}
 	\]
-	il en va de même avec le \textbf{groupe symétrique} que l'on définit par
+	il en va de même avec le \textbf{groupe symétrique}\index{groupe!symetrique@symétrique} que l'on définit par
 	\[
 	S_n = \S(\entiers)
 	\]
 \end{exemple}
 
 \begin{definition}[Action de groupe] \label{def: Action de groupe}
-	Une \textbf{action de groupe} $G$ sur un ensemble $X$ noté $G \curvearrowright X$, est une attribution qui à tout élément $g \in G$ associé une bijection 
+	Une \textbf{action de groupe}\index{action de groupe} $G$ sur un ensemble $X$, notée $G \curvearrowright X$, est une attribution qui à tout élément $g \in G$ associe une bijection 
 	\[
 	\Phi_g : X \to X
 	\]
@@ -42,32 +42,32 @@
 		\forall g_1, g_2 \in G, \quad \Phi_{g_1 g_2} = \Phi_{g_1} \circ \Phi_{g_2}
 		\]
 	\end{enumerate}
-	il est facile de voir que la propriétés $2.$ découle des deux autres.
+	il est facile de voir que la propriété $2.$ découle des deux autres.
 \end{definition}
 
-\begin{remarque}
+\begin{remarque}[Notation de l'action] \label{rmq: Notation de l'action}
 	Bien que moins précis, on note usuellement les bijections $\Phi_g$ par le symbole
 	\[
 	\Phi_g(x) = g \cdot x
 	\]
-	pour tout $g \in G$ et $x \in X$. Dans cette esprit, les propriétés d'une action de groupe devient
+	pour tout $g \in G$ et $x \in X$. Dans cet esprit, les propriétés d'une action de groupe deviennent
 	\[
 	\forall x \in X, \quad e \cdot x = x, \et \forall g_1, g_2 \in G, \, \forall x \in X, \quad (g_1 g_2) \cdot x = g_1 \cdot (g_2 \cdot x)
 	\]
 \end{remarque}
 
-\begin{exemple}
-	Tout groupe $G$ agit sur le même de 3 façon différentes
+\begin{exemple}[Actions d'un groupe sur lui-même] \label{ex: Actions d'un groupe sur lui-même}
+	Tout groupe $G$ agit sur lui-même de 3 façons différentes
 	\begin{enumerate}
-		\item Son \textbf{action à gauche} $G \curvearrowright G$ est l'attribution
+		\item Son \textbf{action à gauche}\index{action de groupe!a gauche@à gauche} $G \curvearrowright G$ est l'attribution
 		\[
 		h \cdot g = hg, \quad \forall g,h \in G
 		\]
-		\item Son \textbf{action à droite} $G \curvearrowright G$ est l'attribution
+		\item Son \textbf{action à droite}\index{action de groupe!a droite@à droite} $G \curvearrowright G$ est l'attribution
 		\[
 		h \cdot g = g h^{-1}, \quad \forall g,h \in G
 		\]	
-		\item Son \textbf{action action adjointe} $G \curvearrowright G$ est l'attribution
+		\item Son \textbf{action adjointe}\index{action de groupe!adjointe} $G \curvearrowright G$ est l'attribution
 		\[
 		h \cdot g = h g h^{-1}, \quad \forall h,g \in G
 		\]
@@ -89,45 +89,56 @@
 	\[
 	\varphi : G \to G'
 	\]
-	s'appelle \textbf{morphisme de groupe} si elle préserve les structures de groupe de $G$ et $G'$, c'est-à-dire
+	s'appelle \textbf{morphisme de groupe}\index{morphisme de groupe} si elle préserve les structures de groupe de $G$ et $G'$, c'est-à-dire
 	\[
 	\varphi(e) = e' \et \forall g_1, g_2 \in G, \quad \varphi(g_1 g_2) = \varphi(g_1) \varphi(g_2)
 	\]
-	De plus si $\varphi$ est également bijectif, alors on parlera d'isomorphisme et on pourra noté
+	De plus si $\varphi$ est également bijectif, alors on parlera d'\textbf{isomorphisme}\index{isomorphisme} et on pourra noter
 	\[
 	G \simeq G'
 	\]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}[Réciproque d'un isomorphisme] \label{prop: Réciproque d'un isomorphisme}
 	Si $\varphi : G \to G'$ est un isomorphisme alors $\varphi^{-1} : G' \to G$ est également un isomorphisme.
 \end{proposition}
 
-\prf{Soit $g, h \in G$, on a
+\prf{L'application $\varphi^{-1}$ est bijective, il reste donc à montrer que c'est un morphisme. Soit $g', h' \in G'$, et posons $g = \varphi^{-1}(g')$ et $h = \varphi^{-1}(h')$. Comme $\varphi$ est un morphisme, on a
 \[
-gh = (\varphi^{-1} \circ \varphi) (gh) = \varphi^{-1} (\varphi(gh)) = \varphi^{-1}(\varphi(g) \varphi(h))
+\varphi(gh) = \varphi(g) \varphi(h) = g'h'
 \]
-de plus comme $\varphi$ est un isomorphisme alors il existe $g', h' \in G'$ tels que $\varphi(g) = g'$ et $\varphi(h) = h'$ et donc on a
+et donc en appliquant $\varphi^{-1}$,
 \[
-\varphi^{-1}(g') \varphi^{-1}(h') = \varphi^{-1} (g' h')
+\varphi^{-1}(g'h') = gh = \varphi^{-1}(g') \varphi^{-1}(h')
 \]
-Ainsi $\varphi^{-1}$ définit bien un isomorphisme.
+De plus $\varphi^{-1}(e') = e$ car $\varphi(e) = e'$. Ainsi $\varphi^{-1}$ définit bien un isomorphisme.
 }
 
 \lecture{16 septembre}
-\begin{theoreme}
+\begin{theoreme}[Actions et morphismes vers le groupe symétrique] \label{thm: Actions et morphismes vers le groupe symétrique}
 	Donner une action de groupe $G \curvearrowright X$ est équivalent à donner un morphisme
 	\[
 	G \to S_X
 	\]
 \end{theoreme}
 
-\prf{...}
+\prf{Soit $G \curvearrowright X$ une action. Pour tout $g \in G$, l'application $\Phi_g$ est une bijection de $X$, donc $\Phi_g \in S_X$. La propriété du produit de la \autoref{def: Action de groupe} s'écrit exactement
+	\[
+	\Phi_{g_1 g_2} = \Phi_{g_1} \circ \Phi_{g_2}, \quad \forall g_1, g_2 \in G
+	\]
+	et donc $\rho : G \to S_X, \ g \mapsto \Phi_g$ est un morphisme (avec $\rho(e) = \mathrm{Id}_X$).
+	
+	Réciproquement, soit $\rho : G \to S_X$ un morphisme. On pose $g \cdot x = \rho(g)(x)$. Alors $\rho(g)$ est une bijection, $e \cdot x = \rho(e)(x) = \mathrm{Id}_X(x) = x$ et
+	\[
+	(g_1 g_2) \cdot x = \rho(g_1 g_2)(x) = \rho(g_1)\big(\rho(g_2)(x)\big) = g_1 \cdot (g_2 \cdot x)
+	\]
+	ce qui définit bien une action. Ces deux constructions sont clairement réciproques l'une de l'autre.
+}
 
 
 \subsection{Sous-groupe}
 \begin{definition}[Sous-groupe] \label{def: Sous-groupe}
-	Soit $G$ un groupe, un sous-ensemble $H \subset G$ est appelé \textbf{sous-groupe} s'il est fermé par rapport à
+	Soit $G$ un groupe, un sous-ensemble $H \subset G$ est appelé \textbf{sous-groupe}\index{sous-groupe} s'il est fermé par rapport à
 	\begin{enumerate}
 		\item $e \in H$
 		\item $\forall h \in H, \quad h^{-1} \in H$
@@ -135,8 +146,8 @@ Ainsi $\varphi^{-1}$ définit bien un isomorphisme.
 	\end{enumerate}
 \end{definition}
 
-\begin{lemme}\label{lem: Noyau trivial}
-	Un morphisme $f : G \to G'$ est injectif si et seulement si son noyau
+\begin{lemme}[Noyau trivial] \label{lem: Noyau trivial}
+	Un morphisme $f : G \to G'$ est injectif si et seulement si son \textbf{noyau}\index{noyau}
 	\[
 	\ker f = \{ g \in G \mid f(g) = e'\}
 	\]
@@ -153,34 +164,34 @@ Or on a
 \[
 \ker \Psi = \{g \in G \mid \Psi_g = \mathrm{Id}_X\} = \{ g \in G \mid g \cdot x = x, \forall x \in X\}
 \]
-Et donc il suffit de trouver une action fidèle\footnote{une action est dit \textbf{fidèle} si son noyau est juste le sous-groupe trivial.}. Or il se trouve que l'action à gauche est fidèle, en effet on a 
+Et donc il suffit de trouver une action fidèle\footnote{Une action est dite \textbf{fidèle}\index{action de groupe!fidele@fidèle} si son noyau est juste le sous-groupe trivial.}. Or il se trouve que l'action à gauche est fidèle, en effet on a 
 \[
-\ker = \{ g \in G \mid g \cdot h = h, \forall h \in G\} = \{ g \in G \mid gh = h, \forall h \in G\} = \{ g \in G \mid g = e\} = \{e\}
+\ker \Psi = \{ g \in G \mid g \cdot h = h, \forall h \in G\} = \{ g \in G \mid gh = h, \forall h \in G\} = \{ g \in G \mid g = e\} = \{e\}
 \]
 }
 
-\subsection{Relation d'équivalence induit par une action de groupe}
-\begin{definition}
+\subsection{Relation d'équivalence induite par une action de groupe}
+\begin{definition}[Orbite et stabilisateur] \label{def: Orbite et stabilisateur}
 	Soit $G \curvearrowright X$, alors cela induit une relation d'équivalence sur $X$ via
 	\[
 	x \sim y \iff \exists g \in G, \quad g \cdot x = y
 	\]
-	Et donc on peut alors parler de classe d'équivalence appelé \textbf{orbite}, et elle peut s'écrire
+	Et donc on peut alors parler des classes d'équivalence, appelées \textbf{orbites}\index{orbite}, qui s'écrivent
 	\[
 	G \cdot x = \{g \cdot x \mid g \in G\}
 	\]
-	et elle sera appelé l'orbite de $x$. De plus s'il n'y a qu'une seule orbite, alors l'action $G \curvearrowright X$ on parlera d'action \textbf{transitive}. Et finalement si $G \curvearrowright X$ est une action de groupe, alors pour tout $x \in X$ on définit son \textbf{stabilisateur} comme 
+	et cet ensemble sera appelé l'orbite de $x$. De plus s'il n'y a qu'une seule orbite, alors on dira que l'action $G \curvearrowright X$ est \textbf{transitive}\index{action de groupe!transitive}. Et finalement si $G \curvearrowright X$ est une action de groupe, alors pour tout $x \in X$ on définit son \textbf{stabilisateur}\index{stabilisateur} comme 
 	\[
 	\stab_G(x) = \{g \in G \mid g \cdot x = x\}
 	\]
-	Il est facile de voir que $\stab_G(x)$ est un sous-groupe de $G$. Une action de groupe $G \curvearrowright X$ est dit \textbf{libre} si
+	Il est facile de voir que $\stab_G(x)$ est un sous-groupe de $G$. Une action de groupe $G \curvearrowright X$ est dite \textbf{libre}\index{action de groupe!libre} si
 	\[
 	\forall x \in X, \quad \stab_G(x) = \{e\}
 	\]
 \end{definition}
 
-\begin{theoreme}[théorème de l'orbite-stabilisateur] \label{thm: théorème de l'orbite-stabilisateur}
-	Soit $G \curvearrowright X$ une action de groupe fini, alors
+\begin{theoreme}[Théorème de l'orbite-stabilisateur] \label{thm: théorème de l'orbite-stabilisateur}\index{theoreme@théorème!de l'orbite-stabilisateur}
+	Soit $G \curvearrowright X$ une action d'un groupe fini, alors
 	\[
 	\forall x \in X, \quad |G \cdot x| = \frac{|G|}{|\stab_G(x)|}
 	\]
@@ -197,9 +208,9 @@ Et donc il suffit de trouver une action fidèle\footnote{une action est dit \tex
 	\[
 	f^{-1} (h \cdot x) = \{ g \in G \mid g \cdot x = h \cdot x\} = \{ g \in G \mid h^{-1} g \cdot x = x\} = h \stab_G(x)
 	\]
-	Et donc on 
+	Et donc on a
 	\[
-	\forall x \in X, \quad |f^{-1}(h \cdot x)| = |\stab_G(x)|
+	\forall h \in G, \quad |f^{-1}(h \cdot x)| = |\stab_G(x)|
 	\]
 	Mais comme 
 	\[
@@ -209,20 +220,20 @@ Et donc il suffit de trouver une action fidèle\footnote{une action est dit \tex
 	
 }
 
-\begin{remarque} \label{rmq: théorème de l'orbite-stabilisateur}
-	De plus si $X$ est finit, alors on a
+\begin{remarque}[Partition en orbites] \label{rmq: théorème de l'orbite-stabilisateur}
+	De plus si $X$ est fini, alors on a
 	\[
 	|X| = \sum_{G \cdot x} |G \cdot x| = \sum_{G \cdot x} \frac{|G|}{|\stab_G(x)|}
 	\]
 \end{remarque}
 
-\subsection{Action à droite et Action à gauche}
-\begin{definition}
+\subsection{Actions à gauche et à droite}
+\begin{definition}[Classes à gauche et à droite] \label{def: Classes à gauche et à droite}
 	Lorsque $H$ est un sous-groupe de $G$, alors les orbites de l'action à gauche
 	\[
 	H \curvearrowright G, \quad h \cdot g = hg
 	\]
-	sont les \textbf{classe à droite}. Cela vient du fait que les orbites s'écrivent
+	sont les \textbf{classes à droite}\index{classe!a droite@à droite}. Cela vient du fait que les orbites s'écrivent
 	\[
 	Hg = \{hg \mid h \in H\}
 	\]
@@ -230,23 +241,23 @@ Et donc il suffit de trouver une action fidèle\footnote{une action est dit \tex
 	\[
 	H \curvearrowright G, \quad h \cdot g = g h^{-1}
 	\]
-	sont appelées \textbf{classe à gauche}
+	sont appelées \textbf{classes à gauche}\index{classe!a gauche@à gauche}
 	\[
 	g H = \{gh^{-1} \mid h \in H\} = \{ g h \mid h \in H\}
-	\]De plus il est facile de voir que les actions à gauche et à droite sont libre. 	
+	\]De plus il est facile de voir que les actions à gauche et à droite sont libres. 	
 	On note
 	\[
 	G / H \et H \backslash G
 	\]
-	respectivement l'ensemble des classes à gauches de $G$ par rapport à $H$ et l'ensemble des classes à droite droite de $G$ par rapport à $H$.
+	respectivement l'ensemble des classes à gauche de $G$ par rapport à $H$ et l'ensemble des classes à droite de $G$ par rapport à $H$.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}[Théorème de Lagrange] \label{prop: Théorème de Lagrange}\index{Lagrange (théorème de)}
 	Supposons que $G$ soit fini, et que $H \leq G$ est un sous-groupe quelconque alors
 	\[
 	|G / H| =  \frac{|G|}{|H|} = |H \backslash G|
 	\]
-	On désigne alors ce nombre par $[G : H]$ et on l'appelle l'\textbf{indice} du sous-groupe $H$ de $G$.
+	On désigne alors ce nombre par $[G : H]$ et on l'appelle l'\textbf{indice}\index{indice} du sous-groupe $H$ de $G$.
 \end{proposition}
 
 \prf{En effet on remarque que les actions à gauche et à droite sont libres, car
@@ -257,33 +268,33 @@ Et donc il suffit de trouver une action fidèle\footnote{une action est dit \tex
 	\[
 	\forall g \in G, \quad |H \cdot g | = |H|
 	\]
-	Mais puisque $G$ est partitionné en classes à gauche ou à droite, on conclus que le nombre de ces classes est exactement
+	Mais puisque $G$ est partitionné en classes à gauche ou à droite, on conclut que le nombre de ces classes est exactement
 	\[
 	|G/H| = |H \backslash G| = \frac{|G|}{|H|}
 	\]
 }
 \subsection{Action adjointe}
-\begin{definition}
-	On considère désormais l'action adjointe $G \curvearrowright G$, alors les orbites sont appelés \textbf{classe de conjugaison}. Plus précisément, la classe de conjugaison de $g \in G$ est l'ensemble
+\begin{definition}[Classes de conjugaison et centralisateur] \label{def: Classes de conjugaison et centralisateur}
+	On considère désormais l'action adjointe $G \curvearrowright G$, alors les orbites sont appelées \textbf{classes de conjugaison}\index{classe!de conjugaison}. Plus précisément, la classe de conjugaison de $g \in G$ est l'ensemble
 	\[
 	\{h g h^{-1} \mid h \in G\}
 	\]
-	Les éléments de la même orbites sont appelés \textbf{conjugués}. En parallèle, le stabilisateur de $g$ par rapport à l'action adjointe est appelé son \textbf{centralisateur}
+	Les éléments d'une même orbite sont appelés \textbf{conjugués}\index{conjugues@conjugués}. En parallèle, le stabilisateur de $g$ par rapport à l'action adjointe est appelé son \textbf{centralisateur}\index{centralisateur}
 	\[
 	C_G(g) = \{h \in G \mid h g h^{-1} = g\} = \{	h \in G \mid hg = gh\}
 	\]
-	Autrement dit le centralisateur correspond à l'ensemble des éléments de $G$ qui commute avec $g$.
+	Autrement dit le centralisateur correspond à l'ensemble des éléments de $G$ qui commutent avec $g$.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}[Centralisateurs d'éléments conjugués] \label{prop: Centralisateurs d'éléments conjugués}
 	Si $g_1$ et $g_2$ sont conjugués dans un groupe $G$, alors leurs centralisateurs sont isomorphes.
 \end{proposition}
 
 \prf{Si $g_1 = h g_2 h^{-1}$, alors l'application $x \mapsto h^{-1} x h$ donne un isomorphisme $C_G(g_1) \to C_G(g_2)$.
 }
 
-\begin{proposition} \label{prop: Équation de classe}
-	Soit $G$ un groupe, alors
+\begin{proposition}[Équation des classes] \label{prop: Équation de classe}\index{equation des classes@équation des classes}
+	Soit $G$ un groupe fini, alors
 	\[
 	1 = \sum_{\text{classe de conjugaison } \tilde g} \frac1{|C_G(\tilde g)|}
 	\]
@@ -313,32 +324,32 @@ On se rappelle que l'on peut définir
 \[
 D_{2n} = \{e, \sigma, \sigma^2, \ldots, \sigma^{n-1}, \tau, \sigma \tau, \sigma^2 \tau, \ldots, \sigma^{n-1} \tau\}
 \]
-où $\sigma$ désigne un rotation d'angle $\frac{2\pi}{n}$ et $\tau$ est un réflexion d'axe principale. On va regarder le cas $n=3$, on a donc
+où $\sigma$ désigne une rotation d'angle $\frac{2\pi}{n}$ et $\tau$ est une réflexion d'axe principal. On va regarder le cas $n=3$, on a donc
 \[
 D_6 = \{e, \sigma, \sigma^2, \tau, \sigma \tau, \sigma^2 \tau\}
 \]
-où $\sigma^3 = \tau^2 = e$ et $\sigma \tau = \tau \sigma^{-1}$. On remarque alors que l'on a trois classe de conjugaison
+où $\sigma^3 = \tau^2 = e$ et $\sigma \tau = \tau \sigma^{-1}$. On remarque alors que l'on a trois classes de conjugaison
 \[
 \{e\}, \quad \{\sigma, \sigma^2\} \et \{\tau, \sigma \tau, \sigma^2 \tau\}
 \]
-De plus il est facile de voir que le centralisateur est respectivement le groupe entier, les réflexions et les symétries. Ainsi par la \autoref{prop: Équation de classe} on a
+De plus il est facile de voir que les centralisateurs sont respectivement le groupe entier, le sous-groupe des rotations $\{e, \sigma, \sigma^2\}$ et le sous-groupe $\{e, \tau\}$ (pour $\tau$), d'ordres respectifs $6$, $3$ et $2$. Ainsi par la \autoref{prop: Équation de classe} on a
 \[
 1 = \frac16 + \frac13 + \frac12
 \]
 ce qui est assurément une affirmation véridique.
 
 \subsection{Groupe symétrique}
-On se rappelle que tout permutation $\sigma \in \S_n$ peut s'écrire comme un produit de cycles disjoints. La définition suivante est alors naturelle
-\begin{definition}
-	Soit $\sigma \in \S_n$ une permutation, alors le \textbf{type cyclique} de $\sigma$ sera une \emph{partition} de $n$, c'est-à-dire une collection d'entiers positifs,
+On se rappelle que toute permutation $\sigma \in \S_n$ peut s'écrire comme un produit de cycles disjoints. La définition suivante est alors naturelle
+\begin{definition}[Type cyclique] \label{def: Type cyclique}
+	Soit $\sigma \in \S_n$ une permutation, alors le \textbf{type cyclique}\index{type cyclique} de $\sigma$ sera une \emph{partition}\index{partition} de $n$, c'est-à-dire une collection d'entiers positifs,
 	\[
 	\lambda = (\lambda_1 \geqslant \lambda_2 \geqslant \ldots \geqslant \lambda_k)
 	\]
 	avec une somme totale $|\lambda| = \sum_i |\lambda_i| = n$.
 \end{definition}
 
-\begin{proposition}
-	Deux permutations $\sigma, \tau \in \S_n$ sont conjugués si et seulement s'ils ont le même type cyclique.
+\begin{proposition}[Conjugaison dans le groupe symétrique] \label{prop: Conjugaison dans le groupe symétrique}
+	Deux permutations $\sigma, \tau \in \S_n$ sont conjuguées si et seulement si elles ont le même type cyclique.
 \end{proposition}
 
 \prf{On remarque que si on considère $\sigma, \tau \in \S_n$, alors
@@ -349,14 +360,14 @@ On se rappelle que tout permutation $\sigma \in \S_n$ peut s'écrire comme un pr
 		\cdots & \tau(\sigma(i))& \cdots 
 	\end{pmatrix}
 	\]
-	Ainsi, il y a une correspondance biunivoque entre les cycles $i_1 \to i_1 \to \ldots \to i_k \to i_1$ de la permutation $\sigma$ et les cycles $\tau(i_1) \to \tau(i_2) \to \ldots \to \tau(i_k) \to \tau(i_1)$ de la permutation $\tau \sigma \tau^{-1}$. Cela montre immédiatement que toutes permutations conjuguées ont les types cycliques, mais cela montre aussi la réciproque : car toute permutation de type cyclique $\lambda$ peut être écrite comme $\tau \sigma_\lambda \tau^{-1}$ pour $\sigma_\lambda$ et $\tau$ bien choisit
+	Ainsi, il y a une correspondance biunivoque entre les cycles $i_1 \to i_2 \to \ldots \to i_k \to i_1$ de la permutation $\sigma$ et les cycles $\tau(i_1) \to \tau(i_2) \to \ldots \to \tau(i_k) \to \tau(i_1)$ de la permutation $\tau \sigma \tau^{-1}$. Cela montre immédiatement que deux permutations conjuguées ont le même type cyclique, mais cela montre aussi la réciproque : car toute permutation de type cyclique $\lambda$ peut être écrite comme $\tau \sigma_\lambda \tau^{-1}$ pour $\sigma_\lambda$ et $\tau$ bien choisis.
 }
 
-Ainsi il reste à déterminer l'ordre des centralisateurs d'un éléments donné. Mais il suffit de le faire pour le représentant $\sigma_\lambda$. On a $\tau \in C_{\S_n}(\sigma_\lambda)$ si et seulement si
+Ainsi il reste à déterminer l'ordre du centralisateur d'un élément donné. Mais il suffit de le faire pour le représentant $\sigma_\lambda$. On a $\tau \in C_{\S_n}(\sigma_\lambda)$ si et seulement si
 \[
-\tau \sigma_\lambda \tan^{-1} = \sigma_\lambda
+\tau \sigma_\lambda \tau^{-1} = \sigma_\lambda
 \] 
-Cela signifie que $\tau$ doit permuter les cycles de $\sigma_\lambda$ de longueur $i$ entre eux. Ainsi si on note $\#^i_\lambda$ le nombre de tel cycles, on peut se convaincre que
+Cela signifie que $\tau$ doit permuter les cycles de $\sigma_\lambda$ de longueur $i$ entre eux. Ainsi si on note $\#^i_\lambda$ le nombre de tels cycles, on peut se convaincre que
 \[
 |C_{\S_n}(\sigma_\lambda)| = \prod_{i \geqslant 1} i^{\#^i_\lambda} \#^i_\lambda!
 \]
@@ -375,7 +386,7 @@ ce qui est vrai.
 \lecture{23 septembre}
 \subsection{Définition de base}
 
-\begin{definition}[Sous-groupe normal] \label{def: Sous-groupe normal}
+\begin{definition}[Sous-groupe normal] \label{def: Sous-groupe normal}\index{sous-groupe!normal}
 	Soit $H \leq G$ un sous-groupe de $G$, on dira que $H$ est un sous-groupe \textbf{normal} de $G$, si les classes à gauche et les classes à droite de $G$ par rapport à $H$ sont égales, ce qui peut se réécrire comme
 	\[
 	\forall g \in G, \quad g H g^{-1} = H
@@ -383,7 +394,7 @@ ce qui est vrai.
 	et on le note $H \trianglelefteq G$.
 \end{definition}
 
-\begin{lemme}
+\begin{lemme}[Le noyau est normal] \label{lem: Le noyau est normal}
 	Si $f : G \to G'$ est un morphisme de groupe quelconque, alors $\ker f$ est un sous-groupe normal.
 \end{lemme}
 
@@ -394,8 +405,8 @@ ce qui est vrai.
 	ainsi $g h g^{-1} \in \ker f$.
 }
 
-\begin{proposition}
-	On  a deux propriétés importantes des sous-groupes normaux : 
+\begin{proposition}[Propriétés des sous-groupes normaux] \label{prop: Propriétés des sous-groupes normaux}
+	On a deux propriétés importantes des sous-groupes normaux : 
 	\begin{enumerate}
 		\item Soit $H_1, H_2 \trianglelefteq G$, alors $H_1 \cap H_2 \trianglelefteq G$,
 		
@@ -419,7 +430,7 @@ ce qui est vrai.
 }
 
 
-\begin{theoreme}[Premier théorème d'isomorphisme] \label{thm: Premier théorème d'isomorphisme}
+\begin{theoreme}[Premier théorème d'isomorphisme] \label{thm: Premier théorème d'isomorphisme}\index{theoreme@théorème!d'isomorphisme (premier)}
 	Pour tout morphisme $f : G \to G'$, on a un isomorphisme
 	\[
 	G / \ker f \simeq\Ima f
@@ -427,7 +438,7 @@ ce qui est vrai.
 	induit par $[g] \mapsto f(g)$, pour tout $g \in G$.
 \end{theoreme}
 
-\prf{Comme $H \trianglelefteq G$ est un sous-groupe normal, alors
+\prf{Comme $H = \ker f$ est un sous-groupe normal, alors
 	\[
 	G/H
 	\]
@@ -435,7 +446,7 @@ ce qui est vrai.
 	\[
 	\pi : G \to G/H, \quad g \mapsto [g]
 	\]
-	est bien une morphisme dont le noyau est naturellement $H$. Et donc si on considère le morphisme
+	est bien un morphisme dont le noyau est naturellement $H$. Et donc si on considère le morphisme
 	\[
 	[g] \mapsto f(g), \quad \forall g \in G
 	\]
@@ -446,16 +457,16 @@ ce qui est vrai.
 	\Large
 		\begin{tikzcd}[row sep=huge, column sep=huge]	
 			G & {G'} \\
-			{G/\ker f} & {\mathrm{Im} f}
+			{G/\ker f} & {\Ima f}
 			\arrow["f", from=1-1, to=1-2]
-			\arrow["\sigma"', two heads, from=1-1, to=2-1]
+			\arrow["\pi"', two heads, from=1-1, to=2-1]
 			\arrow["{\hat f}"', hook, two heads, from=2-1, to=2-2]
 			\arrow["j"', hook, from=2-2, to=1-2]
 		\end{tikzcd}
 		\caption{Premier théorème d'isomorphisme}
 \end{figure}
 
-\begin{proposition}
+\begin{proposition}[Action induite sur le quotient] \label{prop: Action induite sur le quotient}
 	Soit $G \curvearrowright X$ une action de groupe et soit $H \trianglelefteq G$ un certain sous-groupe normal agissant trivialement sur $X$, c'est-à-dire
 	\[
 	\forall h \in H, \, \forall x \in X, \quad h \cdot x = x
@@ -470,14 +481,14 @@ ce qui est vrai.
 	\[
 	[g] \cdot x = g \cdot x, \quad \forall g \in G, \forall x \in X
 	\]
-	Il reste à montrer que c'est bien définit sur les classes, or
+	Il reste à montrer que c'est bien défini sur les classes, or
 	\[
 	\forall h \in H, \quad [gh] \cdot x = (gh) \cdot x = g \cdot (h \cdot x) = g \cdot x
 	\]
-	ainsi cela ne dépend pas du représentant choisit et donc on a bien une action de groupe.
+	ainsi cela ne dépend pas du représentant choisi et donc on a bien une action de groupe.
 }
 
-\begin{remarque} \label{rmq: action fidèle induite}
+\begin{remarque}[Action fidèle induite] \label{rmq: action fidèle induite}
 	Si on prend $H = \ker(G \curvearrowright X)$, alors l'action de groupe
 	\[
 	G/H \curvearrowright X
@@ -490,20 +501,20 @@ ce qui est vrai.
 \end{remarque}
 
 \subsection{Centralisateur et normalisateur}
-\begin{definition}
-	Pour tout sous-ensemble $X$ d'un groupe $G$, on définit son \textbf{centralisateur} comme
+\begin{definition}[Centralisateur et normalisateur] \label{def: Centralisateur et normalisateur}
+	Pour tout sous-ensemble $X$ d'un groupe $G$, on définit son \textbf{centralisateur}\index{centralisateur} comme
 	\[
-	C_G(X) = \big\{ g \in G \mid  gx = xg, \forall x \in X\}
+	C_G(X) = \big\{ g \in G \mid  gx = xg, \forall x \in X\big\}
 	\]
-	ainsi son \textbf{normalisateur} comme
+	ainsi que son \textbf{normalisateur}\index{normalisateur} comme
 	\[
 	N_G(X) = \{g \in G \mid g X = Xg\}
 	\]
 	Il est clair que $C_G(X) \leq N_G(X)$ pour tout ensemble $X \subset G$.
 \end{definition}
 
-\begin{proposition}
-	Pour tout ensemble $X \subset G$, son centralisateur est un sous-groupe normal de sons normalisateur
+\begin{proposition}[Le centralisateur est normal dans le normalisateur] \label{prop: Le centralisateur est normal dans le normalisateur}
+	Pour tout ensemble $X \subset G$, son centralisateur est un sous-groupe normal de son normalisateur
 	\[
 	C_G(X) \trianglelefteq N_G(X)
 	\]
@@ -513,25 +524,25 @@ ce qui est vrai.
 	\[
 	N_G(X) \curvearrowright X, \quad g \cdot x = g x g^{-1}
 	\]
-	Le noyau de cette action est, par définition, le sous-groupe centralisateur $C_G(X)$. Étant donné que le noyau de tout action de groupe est normal, ainsi la proposition suit. De plus par la \autoref{rmq: action fidèle induite}, on obtient une action fidèle
+	Le noyau de cette action est, par définition, le sous-groupe centralisateur $C_G(X)$. Comme le noyau de toute action de groupe est normal, la proposition suit. De plus par la \autoref{rmq: action fidèle induite}, on obtient une action fidèle
 	\[
 	N_G(X) / C_G(X) \curvearrowright X
 	\]
 }
 
-\begin{definition}
-	Un \textbf{automorphisme} d'un groupe $G$ est un isomorphisme $G \to G$, et on écrit
+\begin{definition}[Automorphisme et action par automorphismes] \label{def: Automorphisme et action par automorphismes}
+	Un \textbf{automorphisme}\index{automorphisme} d'un groupe $G$ est un isomorphisme $G \to G$, et on écrit
 	\[
 	\Aut G
 	\]
-	pour le groupe des automorphismes de $G$, par rapport à la composition. De plus on dit qu'un groupe $L$ agit sur un groupe $K$ \textbf{par automorphisme}, encore noté
+	pour le groupe des automorphismes de $G$, par rapport à la composition. De plus on dit qu'un groupe $L$ agit sur un groupe $K$ \textbf{par automorphismes}\index{action de groupe!par automorphismes}, encore noté
 	\[
 	L \curvearrowright K
 	\]
 	si les bijections $\Phi_l(k) = l \cdot k$ sont des automorphismes pour tout $l \in L$.
 \end{definition}
 
-\begin{lemme}
+\begin{lemme}[Action par automorphismes du normalisateur] \label{lem: Action par automorphismes du normalisateur}
 	Si $H$ est un sous-groupe de $G$, alors l'action
 	\[
 		N_G(H) / C_G(H) \curvearrowright H
@@ -539,7 +550,7 @@ ce qui est vrai.
 	est par automorphisme.
 \end{lemme}
 
-\prf{C'est un conséquence immédiate de la formule
+\prf{C'est une conséquence immédiate de la formule
 	\[
 	g hh' g^{-1} = g h g^{-1} g h' g^{-1}
 	\]
@@ -547,16 +558,16 @@ ce qui est vrai.
 }
 
 
-\begin{definition}
-	Soit $H$ et $K$ des sous-groupes d'un groupe $G$. Alors définit les sous-ensembles
+\begin{definition}[Produit de sous-groupes] \label{def: Produit de sous-groupes}
+	Soit $H$ et $K$ des sous-groupes d'un groupe $G$. On définit alors les sous-ensembles
 	\[
 	HK = \{hk \mid h \in H, \, k \in K\} \et KH = \{kh \mid h \in H, \, k \in K\}
 	\]
-	de $G$ qui sont en générale différents.
+	de $G$ qui sont en général différents.
 \end{definition}
 
 
-\begin{proposition}
+\begin{proposition}[Produit de sous-groupes] \label{prop: Produit de sous-groupes}
 	Soit $H$ et $K$ des sous-groupes de $G$, alors
 	\begin{enumerate}
 		\item On a $HK = KH$ si et seulement si $HK$ est un sous-groupe de $G$.
@@ -572,7 +583,7 @@ ce qui est vrai.
 			hk (h_1k_1)^{-1} = h \underbrace{k k_1^{-1}}_{k_2} h_1^{-1} = \underbrace{h k_2}_{k_3 h_2} h_1^{-1} = k_3 \underbrace{h_2 h_1^{-1}}_{h_3} = k_3 h_3 \in KH = HK
 			\]
 			Ainsi par le critère de sous-groupe, $HK$ est bien un sous-groupe.
-			\item["$\impliedby$" :] Supponsons que $HK$ soit un sous-groupe, alors soit $y \in HK$ alors $y^{-1} \in HK$ et donc $y^{-1} = hk$, ainsi
+			\item["$\impliedby$" :] Supposons que $HK$ soit un sous-groupe, alors soit $y \in HK$ alors $y^{-1} \in HK$ et donc $y^{-1} = hk$, ainsi
 			\[
 			y = (hk)^{-1} = k^{-1} h^{-1} \in KH
 			\]
@@ -580,18 +591,18 @@ ce qui est vrai.
 			\[
 			y = (h^{-1} k^{-1})^{-1} \in HK
 			\]
-			et donc $KH \subset HK$. Il est résulte qe $HK = KH$ par double inclusion.
+			et donc $KH \subset HK$. Il en résulte que $HK = KH$ par double inclusion.
 		\end{enumerate}
 		
 		\item Supposons que $H$ et $K$ soient des sous-groupes normaux de $G$ alors
 		\[
 		\forall g \in G, \quad gHKg^{-1} = gHg^{-1} gKg^{-1} = HK
 		\]
-		ainsi $HK$ est bien un sous-groupe normal de $G$.
+		De plus, comme $H$ est normal, on a $hk = k (k^{-1} h k)$ avec $k^{-1}hk \in H$, donc $HK \subset KH$, et de même $KH \subset HK$. Ainsi $HK = KH$ et $HK$ est un sous-groupe par le point 1. Donc $HK$ est bien un sous-groupe normal de $G$.
 	\end{enumerate}
 }
 
-\begin{theoreme}
+\begin{theoreme}[Deuxième théorème d'isomorphisme] \label{thm: Deuxième théorème d'isomorphisme}\index{theoreme@théorème!d'isomorphisme (deuxième)}
 	Si $F$ et $H$ sont des sous-groupes de $G$ tels que $F \leq N_G(H)$, alors
 	\[
 	F /F \cap H \simeq FH/ H
@@ -609,7 +620,7 @@ ce qui est vrai.
 		\arrow["\in"{marking, allow upside down}, draw=none, from=2-3, to=1-3]
 	\end{tikzcd}
 \end{figure}
-\prf{Si on note $\phi : FH \to FH / H, \quad f$ le morphisme de projection standard, alors il est claire que $\ker \phi = H$. De plus
+\prf{Si on note $\phi : FH \to FH / H$ le morphisme de projection standard, alors il est clair que $\ker \phi = H$. De plus
 	\[
 	\ker \phi_{\mid F} = \{ f \in F \mid \phi(f) = e\} = \ker \phi \cap F = H \cap F
 	\]
@@ -622,8 +633,8 @@ ce qui est vrai.
 \lecture{30 septembre}
 \section{Suite exacte courte}
 
-\begin{definition}
-	Une \textbf{suite exacte courte}
+\begin{definition}[Suite exacte courte] \label{def: Suite exacte courte}
+	Une \textbf{suite exacte courte}\index{suite exacte courte}
 	\[
 	1 \to K \overset{f}{\to} G \overset{g}{\to} L \to 1
 	\]
@@ -633,24 +644,24 @@ ce qui est vrai.
 	\]
 \end{definition}
 
-\begin{remarque}
-	On remarque que $f$ induit un isomorphisme entre $K$ est un sous-groupe normal $H \trianglelefteq G$ puisque $H$ peut-être vu comme le noyau d'un isomorphisme. Tandis que le \autoref{thm: Premier théorème d'isomorphisme} implique que $g$ induit un isomorphisme entre $L$ et le groupe quotient $G/H$, pour cette raison, s'il existe une suite exacte courte, nous appellerons $G$ une \textbf{extension} de $L$ par $K$.
+\begin{remarque}[Extension] \label{rmq: Extension}
+	On remarque que $f$ induit un isomorphisme entre $K$ et un sous-groupe normal $H \trianglelefteq G$ puisque $H$ peut être vu comme le noyau de $g$. Tandis que le \autoref{thm: Premier théorème d'isomorphisme} implique que $g$ induit un isomorphisme entre $L$ et le groupe quotient $G/H$, pour cette raison, s'il existe une suite exacte courte, nous appellerons $G$ une \textbf{extension}\index{extension} de $L$ par $K$.
 \end{remarque}
 
-\begin{definition}
-	Si un groupe $L$ agit sur une groupe $K$ par automorphisme, alors le \textbf{produit semi-direct} correspondant
+\begin{definition}[Produit semi-direct] \label{def: Produit semi-direct}
+	Si un groupe $L$ agit sur un groupe $K$ par automorphismes, alors le \textbf{produit semi-direct}\index{produit!semi-direct} correspondant
 	\[
 	K \rtimes L = \{(k,l) \mid k \in K, \, l \in L\}
 	\]
-	est fait pour devenir un groupe avec l'élément neutre $(e,e)$ via
+	devient un groupe avec l'élément neutre $(e,e)$ via
 	\[
 	(k,l)(k',l') = (k ~ l \cdot k', ll')
 	\]
-	Ainsi les produits directs sont le cas particulier des produits semi-directs pour $\Phi_j = \mathrm{Id}_K$, pour tout $l \in L$.
+	Ainsi les \textbf{produits directs}\index{produit!direct} sont le cas particulier des produits semi-directs pour $\Phi_l = \mathrm{Id}_K$, pour tout $l \in L$.
 \end{definition}
 
-\begin{theoreme}
-	Étant donné un produit semin-direct, nous avons une suite exacte courte
+\begin{theoreme}[Suite exacte courte d'un produit semi-direct] \label{thm: Suite exacte courte d'un produit semi-direct}
+	Étant donné un produit semi-direct, nous avons une suite exacte courte
 	\[
 	1 \to K \overset{f}{\to} K \rtimes L \overset{g}{\to} L \to 1
 	\]
@@ -667,12 +678,12 @@ ce qui est vrai.
 	\]
 }
 
-\begin{definition}\label{def: Suite exactes courtes équivalentes}
-	Deux suite exactes courtes
+\begin{definition}[Suites exactes courtes équivalentes] \label{def: Suites exactes courtes équivalentes}
+	Deux suites exactes courtes
 	\[
 	1 \to K \overset{f}{\to} G \overset{g}{\to} L \to 1 \et 1 \to K \overset{f'}{\to} G' \overset{g'}{\to} L \to 1
 	\]
-	sont dites \textbf{équivalentes} s'il existe un morphisme $s : G \to G'$ qui fait commuter les carrés dans le diagramme suivant :
+	sont dites \textbf{équivalentes}\index{suite exacte courte!equivalente@équivalente} s'il existe un morphisme $s : G \to G'$ qui fait commuter les carrés dans le diagramme suivant :
 
 \begin{figure}[H]
 	\centering
@@ -695,13 +706,13 @@ ce qui est vrai.
 \end{definition}
 
 
-\begin{proposition}
-	Si deux suites exactes courtes sont équivalentes, alors le morphisme $s : G \to G'$ dans la \autoref{def: Suite exactes courtes équivalentes} doit être un isomorphisme.
+\begin{proposition}[Une équivalence est un isomorphisme] \label{prop: Une équivalence est un isomorphisme}
+	Si deux suites exactes courtes sont équivalentes, alors le morphisme $s : G \to G'$ dans la \autoref{def: Suites exactes courtes équivalentes} doit être un isomorphisme.
 \end{proposition}
 
 \prf{Soit $x \in G$ tel que $s(x) = e'$. Ainsi
 	\[
-	g(x) = g' \circ s(x) = g'(e) = e
+	g(x) = g' \circ s(x) = g'(e') = e
 	\]
 	Ainsi $x \in \ker g = \Ima f$ donc il existe $y \in K$ tel que $x = f(y)$. Ainsi
 	\[
@@ -709,23 +720,23 @@ ce qui est vrai.
 	\]
 	ainsi par injectivité de $f'$ on en déduit que $y = e$ et donc $x = e$. Ainsi $s$ est injectif.
 	
-	Similairement, soit $x' \in G'$, par surjectivité de $g$, il existe $x \in G$ tel que $g(x) = g'(x')$. Mais par commutativité du diagramme on sait que $g = s \circ g'$ et donc
+	Similairement, soit $x' \in G'$, par surjectivité de $g$, il existe $x \in G$ tel que $g(x) = g'(x')$. Mais par commutativité du diagramme on sait que $g = g' \circ s$ et donc
 	\[
 	g'(s(x)) = g'(x') \implies g'(s(x)^{-1}x') = e'
 	\]
-	ainsi $s(x)^{-1} x' \in \ker g' = \Ima f$ donc il existe $y' \in K$ tel que $f'(y') = s(x)^{-1} x'$. Or on sait que $f' = s \circ f$, et donc
+	ainsi $s(x)^{-1} x' \in \ker g' = \Ima f'$ donc il existe $y' \in K$ tel que $f'(y') = s(x)^{-1} x'$. Or on sait que $f' = s \circ f$, et donc
 	\[
 	x' = s(x) f'(y') = s(x) s(f(y')) = s(xf(y'))
 	\]
 	ce qui établit la surjectivité de $s$.
 }
 
-\begin{proposition}
+\begin{proposition}[Rétraction et produit direct] \label{prop: Rétraction et produit direct}
 	Une suite exacte courte $1 \to K \overset{f}{\to} G \overset{g}{\to} L \to 1$ est équivalente à la suite exacte courte induite par le produit direct si et seulement s'il existe un morphisme $\phi : G \to K$ tel que
 	\[
 	\phi \circ f = \mathrm{Id}_K
 	\]
-	un tel $\phi$ est appelé une \textbf{rétraction}.
+	un tel $\phi$ est appelé une \textbf{rétraction}\index{retraction@rétraction}.
 \end{proposition}
 
 \prf{Supposons que nous avons un tel morphisme $\phi$, alors le diagramme commutatif ci-dessous donne l'équivalence requise des suites exactes courtes.
@@ -748,14 +759,19 @@ ce qui est vrai.
 	\end{tikzcd}
 \]
 
+Réciproquement, supposons que les deux suites exactes courtes soient équivalentes via $s : G \to K \times L$. Par la \autoref{prop: Une équivalence est un isomorphisme}, $s$ est un isomorphisme, et la commutativité du carré de gauche donne $s(f(k)) = (k, e)$ pour tout $k \in K$. On pose alors
+\[
+\phi = \pr_K \circ s : G \to K
+\]
+qui est un morphisme comme composée de morphismes, et on a $\phi(f(k)) = \pr_K(k,e) = k$, c'est-à-dire $\phi \circ f = \mathrm{Id}_K$.
 }
 
-\begin{proposition}
-	Une suite exacte courte $1 \to K \overset{f}{\to} G \overset{g}{\to} L \to 1$ est équivalente à la suite exacte courte induite par le produits semi direct si et seulement s'il existe un morphisme $\psi :L \to G $ tel que
+\begin{proposition}[Section et produit semi-direct] \label{prop: Section et produit semi-direct}
+	Une suite exacte courte $1 \to K \overset{f}{\to} G \overset{g}{\to} L \to 1$ est équivalente à la suite exacte courte induite par le produit semi-direct si et seulement s'il existe un morphisme $\psi :L \to G $ tel que
 	\[
 	g \circ \psi = \mathrm{Id}_L
 	\]
-	Un tel $\psi$ est appelé une \textbf{section}.
+	Un tel $\psi$ est appelé une \textbf{section}\index{section}.
 \end{proposition}
 
 \prf{Supposons que nous avons un tel morphisme $\psi$, on définit alors une action
@@ -768,14 +784,14 @@ ce qui est vrai.
 	\]
 	se trouve dans $\ker g = \Ima f$, et donc peut être écrit comme $f(x)$ pour un unique $x \in K$. On définit alors
 	\[
-	\Phi : K \to K, \quad k \mapsto x
+	\Phi_l : K \to K, \quad k \mapsto x
 	\]
 	On remarque que $\Phi_\bullet$ définit bien une action de groupe $L \curvearrowright K$. On considère l'application $f \times \psi$, alors on a
 	\begin{align*}
 		(f \times \psi)((k,l)(k',l')) &= (f \times \psi)(k l \cdot k', ll') = f(k l \cdot k') \psi (ll')  = \\
 		&= 	f(k) f(l \cdot k')\psi(l) \psi(l') = f(k) \psi(l) f(k') \psi(l') = (f \times \psi)(k,l) (f \times \psi)(k',l')
 	\end{align*}
-	Ainsi $f \times \psi$ définit bine un morphisme, de plus on remarque facilement que ce diagramme est commutatif et donne l'équivalence,
+	Ainsi $f \times \psi$ définit bien un morphisme, de plus on remarque facilement que ce diagramme est commutatif et donne l'équivalence,
 	\[		
 	\begin{tikzcd}[ampersand replacement=\&]
 		1 \& K \& G \& L \& 1 \\
@@ -794,16 +810,24 @@ ce qui est vrai.
 		\arrow[from=2-4, to=2-5]
 	\end{tikzcd}
 	\]
+	Réciproquement, supposons que la suite exacte courte soit équivalente à celle du produit semi-direct $K \rtimes L$ (pour une certaine action par automorphismes). Par la \autoref{prop: Une équivalence est un isomorphisme}, on dispose d'un isomorphisme $s : G \to K \rtimes L$ tel que $g' \circ s = g$, où $g'(k,l) = l$. L'application $\iota_L : L \to K \rtimes L, \ l \mapsto (e, l)$ est un morphisme, car $l \cdot e = e$ (l'action est par automorphismes), donc
+	\[
+	(e,l)(e,l') = (e ~ l \cdot e, ll') = (e, ll')
+	\]
+	On pose alors $\psi = s^{-1} \circ \iota_L$, et on a bien
+	\[
+	g \circ \psi = g' \circ s \circ s^{-1} \circ \iota_L = g' \circ \iota_L = \mathrm{Id}_L
+	\]
 }
-	\begin{definition}
-		Un groupe est dit \textbf{abélien} si tout ces éléments commutent deux à deux, c'est-à-dire
+	\begin{definition}[Groupe abélien] \label{def: Groupe abélien}
+		Un groupe est dit \textbf{abélien}\index{groupe!abelien@abélien} si tous ses éléments commutent deux à deux, c'est-à-dire
 		\[
 		\forall g,h \in G, \quad gh = hg
 		\]
 	\end{definition}
 	
-	\begin{lemme}
-		Soient $K$ et $L$ des groupes abéliens, et considérons une action $L \curvearrowright K$ une action par morphisme. Alors
+	\begin{lemme}[Produit semi-direct abélien] \label{lem: Produit semi-direct abélien}
+		Soient $K$ et $L$ des groupes abéliens, et considérons une action $L \curvearrowright K$ par automorphismes. Alors
 		\[
 		K \rtimes L
 		\]

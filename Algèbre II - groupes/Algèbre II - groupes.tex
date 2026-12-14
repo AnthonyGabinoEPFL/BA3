@@ -1,9 +1,14 @@
 \documentclass[11pt, a4paper]{book}
-
 \usepackage{lmodern}
+\usepackage{imakeidx}
 
 %Implémentation du préambule
 \input{../shared/preamble}
+
+%Index (nommé, car le nom du fichier contient des espaces et des accents)
+
+\makeindex[name=index-algebre, intoc, title=Index]
+\AtBeginDocument{\let\indexorig\index\renewcommand{\index}{\indexorig[index-algebre]}}
 
 %Variables relatives au cours
 \newcommand{\matiere}{Algèbre II}
@@ -35,5 +40,7 @@
     \include{chapitres/chapitre-6}
 	
 	
+	
+	\printindex[index-algebre]
 	
 \end{document}

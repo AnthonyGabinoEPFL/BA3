@@ -1,15 +1,15 @@
-\chapter{Groupes résoluble}
+\chapter{Groupes résolubles}
 \lecture{28 octobre}
 
 \section{Groupes simples}
 
-\begin{definition}
-	Un groupe $G$ est dit \textbf{simple} s'il possède exactement deux sous-groupes normaux ; $1$ et $G$.
+\begin{definition}[Groupe simple] \label{def: Groupe simple}
+	Un groupe $G$ est dit \textbf{simple}\index{groupe!simple} s'il possède exactement deux sous-groupes normaux : $1$ et $G$.
 \end{definition}
 
 
-\begin{theoreme}
-	Même si le groupe symétrique $\S_n$ n'est pas simples, le sous-groupe \text{alterné} 
+\begin{theoreme}[Simplicité du groupe alterné] \label{thm: Simplicité du groupe alterné}
+	Même si le groupe symétrique $\S_n$ n'est pas simple, le sous-groupe \textbf{alterné}\index{groupe!alterne@alterné} 
 	\[
 	A_n = \ker \Big(\S_n \overset{\mathrm{sgn}}{\longrightarrow} \zn 2\Big)
 	\]
@@ -18,55 +18,55 @@
 
 \prf{Supposons par l'absurde qu'il existe un sous-groupe normal $H \trianglelefteq A_n$ non trivial. Alors on est nécessairement dans les cas suivants :
 	\begin{enumerate}
-		\item $H$ contient éléments $h$ possèdent un cycle $(a ~ b ~ c ~ d \ldots )$ de longueur $\geqslant 4$ dans sa décomposition en cycle disjoints. Alors soit $g =(a ~b~c)$, par normalité de $H$ on a $g h g^{-1} \in H$, or
+		\item $H$ contient un élément $h$ possédant un cycle $(a ~ b ~ c ~ d \ldots )$ de longueur $\geqslant 4$ dans sa décomposition en cycle disjoints. Alors soit $g =(a ~b~c)$, par normalité de $H$ on a $g h g^{-1} \in H$, or
 		\[
 		(a ~ d ~ b) = h g h^{-1} g^{-1} \in H
 		\]
-		et donc $H$ contient un cycle de longueur $3$, or on sait que tout autre cycle de longueur $3$ est conjugué à celui ci avec certain éléments de $A_n$. Ainsin $H$ contient tout les cycles de longueur $3$. De plus
+		et donc $H$ contient un cycle de longueur $3$, or on sait que tout autre cycle de longueur $3$ est conjugué à celui ci avec certains éléments de $A_n$. Ainsi $H$ contient tous les cycles de longueur $3$. De plus
 		\[
-		(a ~ b) (a ~ b) = e, \quad  (a ~ b)(a ~ c) = (c ~ b~ a) \et (a ~ b)(c ~ d) = (c ~ a ~ d)
+		(a ~ b) (a ~ b) = e, \quad  (a ~ b)(a ~ c) = (c ~ b~ a) \et (a ~ b)(c ~ d) = (a ~ c ~ b)(a ~ c ~ d)
 		\]
 		pour tout $a,b,c,d$ deux à deux distincts, ainsi on peut conclure que tout produit de deux transpositions est contenu dans $H$, ce qui implique que $H = A_n$. Ce qui est contradictoire.
 		
-		\item Ainsi, tout les éléments de $H$ sont constitués de cycles de longueur $\leqslant 3$, on peut donc écrire
+		\item Ainsi, tous les éléments de $H$ sont constitués de cycles de longueur $\leqslant 3$, on peut donc écrire
 		\[
 		h = (a ~ b ~ c) \ldots
 		\]
-		pour $h \in H$. Si $h$ fixes tout les éléments autre que $a,b,c$, alors $H$ contient un cycle de longueur $3$ et on répète le processus avec le reste. S'il existe $d \notin \{a,b, c\}$ tel que $e = h(d) \neq d$, alors on pose $g = (a ~ b ~ d)$. Et donc par normalité de $H$,
+		pour $h \in H$. Si $h$ fixe tous les éléments autres que $a,b,c$, alors $H$ contient un cycle de longueur $3$ et on répète le processus avec le reste. S'il existe $d \notin \{a,b, c\}$ tel que $e = h(d) \neq d$, alors on pose $g = (a ~ b ~ d)$. Et donc par normalité de $H$,
 		\[
 		(a ~ d ~ c ~ e ~ b) \ldots = h g h^{-1} g^{-1} \in H
 		\]
 		ce qui est contradictoire. 
 		
-		\item Et donc tout les éléments de $H$ sont constitués de cycles de longueurs $\leqslant 2$. Ainsi, on choisit
+		\item Et donc tous les éléments de $H$ sont constitués de cycles de longueurs $\leqslant 2$. Ainsi, on choisit
 		\[
 		h = (a ~ b) (c ~ d) \ldots
 		\]
 		dans $H$. S'il existe $g = (a ~ c ~ e)$ pour $e \notin \{a, b, c,d\}$, alors par normalité de $H$
 		\[
-		h g h^{-1} g^{-} = \begin{cases}
+		h g h^{-1} g^{-1} = \begin{cases}
 			(a ~ b~ d ~ e~ c) & h(e) = e \\ (b ~ d ~ f)(a ~ e ~ c) & h(e) = f \neq e
 		\end{cases}
 		\in H
 		\]
-		ce qui contradictoire.
+		ce qui est contradictoire.
 	\end{enumerate}
 }
 
 \section{Suite sous-normale et suite de composition}
-\begin{definition}
-	Une \textbf{suite sous-normale} de \textbf{longueur} $k$ d'un groupe $G$ est une collection de sous-groupes
+\begin{definition}[Suite sous-normale et suite de composition] \label{def: Suite sous-normale et suite de composition}
+	Une \textbf{suite sous-normale}\index{suite!sous-normale} de \textbf{longueur} $k$ d'un groupe $G$ est une collection de sous-groupes
 	\[
 	1 = G_0 \trianglelefteq G_1 \trianglelefteq \ldots \trianglelefteq G_{k-1} \trianglelefteq G_k = G
 	\]
-	telle que $G_{i-1}$ est un sous-groupe normal de $G_i$. De plus si tout les quotients $G_1/G_0, \ldots, G_{k}/G_{k-1}$ sont des groupes simples, alors on dira que la suite-normale est une \textbf{suite de composition} de $G$.
+	telle que $G_{i-1}$ est un sous-groupe normal de $G_i$. De plus si tous les quotients $G_1/G_0, \ldots, G_{k}/G_{k-1}$ sont des groupes simples, alors on dira que la suite sous-normale est une \textbf{suite de composition}\index{suite!de composition} de $G$.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}[Existence d'une suite de composition] \label{prop: Existence d'une suite de composition}
 	Tout groupe fini possède une suite de composition.
 \end{proposition}
 
-\prf{On raisonne par récurrence sur $G$. On considère un sous-groupe normal maximal $H \trianglelefteq G$, qui existe puisque $G$ est fini. Alors on considère le morphisme de projection
+\prf{On raisonne par récurrence sur $|G|$. On considère un sous-groupe normal maximal $H \trianglelefteq G$, qui existe puisque $G$ est fini. Alors on considère le morphisme de projection
 	\[
 	\pi : G \to G/H
 	\]
@@ -74,18 +74,18 @@
 	\[
 	\pi^{-1}(A \triangleleft G/H)
 	\]
-	serait un sous-groupe normal de $G$ strictement contenu entre $H$ et $G$. Ce qui est pas possible, puisque $H$ est supposé maximal, dont on peut conclure que $G/H$ est simple. Ainsi par récurrence, $H$ possède une suite de composition, on rajoute alors $G$. Ce qui nous donne bien une suite de composition de $G$.
+	serait un sous-groupe normal de $G$ strictement contenu entre $H$ et $G$. Ce qui n'est pas possible, puisque $H$ est supposé maximal, donc on peut conclure que $G/H$ est simple. Ainsi par récurrence, $H$ possède une suite de composition, on rajoute alors $G$. Ce qui nous donne bien une suite de composition de $G$.
 }	
 
-\begin{proposition} \label{prop: suite de composition d'un sous-groupe normal}
+\begin{proposition}[Suite de composition d'un sous-groupe normal] \label{prop: suite de composition d'un sous-groupe normal}
 	Si un groupe $G$ possède une suite de composition, alors pour tout $H \trianglelefteq G$ on peut former
 	\[
 	1 = H_0 \trianglelefteq H_1 \trianglelefteq \ldots \trianglelefteq H_{k-1} \trianglelefteq H_k = H
 	\]
-	où $H_i = H \cap G_i$. De plus si on enlève les redondances dans le suite ci-dessus, alors on obtient une suite de composition de $H$.
+	où $H_i = H \cap G_i$. De plus si on enlève les redondances dans la suite ci-dessus, alors on obtient une suite de composition de $H$.
 \end{proposition}
 
-\prf{On commence par montrer que $H_{i-1}$ est un sous-groupe normale de $H_{i}$. Ainsi soit $g \in H_i$ et $h \in H_{i-1}$, alors
+\prf{On commence par montrer que $H_{i-1}$ est un sous-groupe normal de $H_{i}$. Ainsi soit $g \in H_i$ et $h \in H_{i-1}$, alors
 	\[
 	ghg^{-1} \in H_{i-1}
 	\]
@@ -95,29 +95,29 @@
 	\[
 	H_i/H_{i-1} \overset{\varphi}{\hookrightarrow} G_i/G_{i-1}
 	\]
-	Soit $[g], [h] \in G_i/G_{i-1}$, représenté par $g \in G_i$ et $g \in H_i$, alors
+	Soit $[g], [h] \in G_i/G_{i-1}$, représentés par $g \in G_i$ et $h \in H_i$, alors
 	\[
 	ghg^{-1} \in H_i \implies [g][h][g]^{-1} \in \Ima \varphi
 	\]
-	Mais comme $G_i/G_{i-1}$ est simple, alors $\Ima \varphi$ est soit le sous-groupe trivial soit groupe entier $G_i/G_{i-1}$. Dans le premier cas, on obtient $H_{i-1} = H_i$ et dans le second
+	Mais comme $G_i/G_{i-1}$ est simple, alors $\Ima \varphi$ est soit le sous-groupe trivial soit le groupe entier $G_i/G_{i-1}$. Dans le premier cas, on obtient $H_{i-1} = H_i$ et dans le second
 	\[
 	H_i/H_{i-1} \simeq G_i/G_{i-1}
 	\]
 }
 
-\begin{proposition} \label{prop : suite de composition d'un quotient}
+\begin{proposition}[Suite de composition d'un quotient] \label{prop: suite de composition d'un quotient}
 	Si un groupe $G$ possède une suite de composition, alors pour tout $H \trianglelefteq G$, avec le groupe quotient correspondant $\bar G = G/H$, on peut former
 	\[
 	1 = \bar G_0 \trianglelefteq \bar G_1 \trianglelefteq \ldots \trianglelefteq \bar G_{k-1} \trianglelefteq \bar G_k = \bar G
 	\]
-	où $\bar G_i = H G_i/H$. De plus si on enlève les redondances dans ls suite ci-dessus, alors on obtient une suite de composition de $\bar G$.
+	où $\bar G_i = H G_i/H$. De plus si on enlève les redondances dans la suite ci-dessus, alors on obtient une suite de composition de $\bar G$.
 \end{proposition}
 
-\prf{On commence par montrer que $H G_{i-1}$ est normale en $H G_i$. Ainsi soit $hg \in HG_i$ et $h'g' \in HG_{i-1}$, alors
+\prf{On commence par montrer que $H G_{i-1}$ est normal dans $H G_i$. Ainsi soit $hg \in HG_i$ et $h'g' \in HG_{i-1}$, alors
 	\[
 	(hg)(h'g')(hg)^{-1} = hg h'g'g^{-1} h^{-1} \in hgHg' g^{-1} h^{-1} = hH \underbrace{g g' g^{-1}}_{g'' \in G_{i-1}} h^{-1} \subset H g'' H = H g''
 	\]
-	Ainsi $HG_{i-1}$ est bien un sous-groupe normale de $HG_i$, et donc $\bar G_{i-1}$ est bien un sous-groupe normal de $\bar G_i$, et donc par le troisième d'isomorphisme on a 
+	Ainsi $HG_{i-1}$ est bien un sous-groupe normal de $HG_i$, et donc $\bar G_{i-1}$ est bien un sous-groupe normal de $\bar G_i$, et donc par le troisième théorème d'isomorphisme on a 
 	\[
 	\bar G_i / \bar G_{i-1} \simeq HG_i / H G_{i-1}
 	\]
@@ -125,7 +125,7 @@
 	\[
 	\psi : G_i \to  HG_i / H G_{i-1}
 	\]
-	est naturellement surjectif et son noyau contient $G_{i-1}$. D'après le propriétés universelle du quotient, $\psi$ induit un morphisme
+	est naturellement surjectif et son noyau contient $G_{i-1}$. D'après la propriété universelle du quotient, $\psi$ induit un morphisme
 	\[
 	\tilde \psi : G_i/G_{i-1}\to HG_i / H G_{i-1}
 	\]
@@ -133,24 +133,24 @@
 	\[
 	 HG_i / H G_{i-1} \simeq (G_i/G_{i-1})/\ker \tilde \psi
 	\]
-	Or par hypothèse $G_i/G_{i-1}$ est simple, donc $\ker \tilde \psi$ est soit le groupe trivial, soit le tout le groupe, et donc
+	Or par hypothèse $G_i/G_{i-1}$ est simple, donc $\ker \tilde \psi$ est soit le groupe trivial, soit le groupe tout entier, et donc
 	\begin{enumerate}
-		\item Si $\ker \tilde \psi = G_i/G_{i-1}$, alors $HG_i / H G_{i-1}$ est trivial et donc $HG_i = H G_{i-1}$, c'est à dire $\bar G_i = \bar G_{i-1}$.
+		\item Si $\ker \tilde \psi = G_i/G_{i-1}$, alors $HG_i / H G_{i-1}$ est trivial et donc $HG_i = H G_{i-1}$, c'est-à-dire $\bar G_i = \bar G_{i-1}$.
 		\item Si $\ker \tilde \psi = \{e\}$, alors $\tilde \psi$ est un isomorphisme et donc 
 		\[
 		\bar G_i / \bar G_{i-1} \simeq HG_i / H G_{i-1} \simeq G_i/G_{i-1}
 		\]
 		est simple.
 	\end{enumerate}
-	Dans les deux cas, après une suppressions des répétitions, les quotients restants sont simples.
+	Dans les deux cas, après une suppression des répétitions, les quotients restants sont simples.
 }
 
-\begin{proposition} \label{prop: suite de composition d'une suite exacte courte}
+\begin{proposition}[Suite de composition d'une extension] \label{prop: suite de composition d'une suite exacte courte}
 	Si on suppose qu'on a une suite exacte courte
 	\[
 	1 \to K \to G \overset\pi\to L \to 1
 	\]
-	et que $K$ et $L$ possèdent une suite de composition
+	et que $K$ et $L$ possèdent des suites de composition
 	\[
 	1 = K_0 \triangleleft K_1 \triangleleft \ldots \triangleleft K_{m-1} \triangleleft K_m = K \et 1 = L_0 \triangleleft L_1 \triangleleft \ldots \triangleleft L_{n-1} \triangleleft L_n = L
 	\]
@@ -161,36 +161,36 @@
 	avec $G_i \simeq K_i$ pour $i \leqslant m$ et $G_i \simeq \pi^{-1}(L_{i-m})$ pour $i > m$.
 \end{proposition}
 
-\prf{En premier lieu, il est claire que les $m$ première inclusions sont bien des sous-groupes normaux, dont le quotient est isomorphe avec ceux de la suite de composition de $K$.
+\prf{En premier lieu, il est clair que les $m$ premières inclusions sont bien des sous-groupes normaux, dont le quotient est isomorphe avec ceux de la suite de composition de $K$.
 	
 Pour les $n$ suivantes, on sait qu'il existe la correspondance exacte
 \[
 \Big\{ K \leqslant H \leqslant G \Big\} \leftrightarrow \Big\{ \bar H \leqslant L \Big\}
 \]
-explicitement donné par $H = \pi^{-1} (\bar H)$. De là, on sait aussi que tout sous-groupe normale $\bar H \trianglelefteq \bar H'$ est en correspondance avec un sous-groupe normal $H \trianglelefteq H'$ de sorte que
+explicitement donnée par $H = \pi^{-1} (\bar H)$. De là, on sait aussi que tout sous-groupe normal $\bar H \trianglelefteq \bar H'$ est en correspondance avec un sous-groupe normal $H \trianglelefteq H'$ de sorte que
 \[
 H' /H \simeq  \bar H'/ \bar H
 \]
 ce qui montre bien que les $n$ inclusions sont des sous-groupes normaux, et donc le quotient est isomorphe à ceux de la suite de composition de $L$.
 }
 
-\begin{theoreme} \label{thm: équivalence des suites de compositions}
-	Pour tout groupe $G$, deux suites de compositions
+\begin{theoreme}[Théorème de Jordan-Hölder] \label{thm: Théorème de Jordan-Hölder}\index{Jordan-Hölder (théorème de)}
+	Pour tout groupe $G$, deux suites de composition
 	\[
 	1 = G_0 \trianglelefteq G_1 \trianglelefteq \ldots \trianglelefteq G_{k-1} \trianglelefteq G_k = G \et 1 = G_0' \trianglelefteq G_1' \trianglelefteq \ldots \trianglelefteq G_{n-1}' \trianglelefteq G_n' = G
 	\]
-	sont \textbf{équivalente}, c'est-à-dire que les quotients
+	sont \textbf{équivalentes}, c'est-à-dire que les quotients
 	\[
-	\Big\{ G_1/G_0, \ldots, G_k/G_{k-1}\} \et 	\Big\{ G_1'/G_0', \ldots, G_n'/G_{n-1}'\}
+	\Big\{ G_1/G_0, \ldots, G_k/G_{k-1}\Big\} \et 	\Big\{ G_1'/G_0', \ldots, G_n'/G_{n-1}'\Big\}
 	\]
-	sont les mêmes à permutation et isomorphismes près. En particulier $k = n$. Les classes d'isomorphismes en questions sont appelé les \textbf{facteurs de composition} de $G$.
+	sont les mêmes à permutation et isomorphismes près. En particulier $k = n$. Les classes d'isomorphisme en question sont appelées les \textbf{facteurs de composition}\index{facteurs de composition} de $G$.
 \end{theoreme}
 
-\prf{On raisonne par récurrence sur $\min(k,n)$. Dans le cas où ce nombre est $1$; c'est trivial, car c'est un groupe simple ne peux pas avoir de suite de composition de longueur $\geqslant 2$. 
+\prf{On raisonne par récurrence sur $\min(k,n)$. Dans le cas où ce nombre est $1$; c'est trivial, car un groupe simple ne peut pas avoir de suite de composition de longueur $\geqslant 2$. 
 	
-Ainsi on considère le cas où $\min(k,n) \geqslant 2$. Sans perte de généralité, on peut supposer que $G_{k-1} \neq G_{n-1}'$. Comme ils sont tout deux normal en $G$, on a que
+Ainsi on considère le cas où $\min(k,n) \geqslant 2$. Si $G_{k-1} = G_{n-1}'$, on applique directement l'hypothèse de récurrence aux deux suites de composition de $G_{k-1}$ obtenues en enlevant $G$, ce qui conclut. On peut donc supposer que $G_{k-1} \neq G_{n-1}'$. Comme ils sont tous deux normaux dans $G$, on a que
 \[
-P := G_{k-1} G_{n-1}' \et H:= G_{k-1} G_{n-1}'
+P := G_{k-1} G_{n-1}' \et H:= G_{k-1} \cap G_{n-1}'
 \]
 sont aussi normaux. Et donc par le deuxième théorème d'isomorphisme
 \[
@@ -198,89 +198,89 @@ G_{k-1} /H \simeq P / G_{n-1}' \et G_{n-1}'/H \simeq P/G_{k-1}
 \]
 Mais, on sait que $P/ G_{n-1}'$ est un sous-groupe normal de $G/G_{n-1}'$. Ainsi par simplicité, on a nécessairement $P = G$. Ainsi on a
 \[
-G_{k-1} /H \simeq G / G_{n-1}' \et G_{n-1}'/G \simeq P/G_{k-1}
+G_{k-1} /H \simeq G / G_{n-1}' \et G_{n-1}'/H \simeq G/G_{k-1}
 \]
-La \autoref{prop: suite de composition d'un sous-groupe normal} assure que $H$ hérite d'une suite de composition de $G_{k-1}$ et $G_{n-1}'$, dont les longueurs sont $\leq k-1$ et $\leq n-1$ respectivement. Ainsi par hypothèse de récurrence, ces deux suites de compositions sont équivalentes, et on note leur longueur commune par $m < \min(k-1, l-1)$. On peut alors étendre les deux suites de compositions comme suit
+La \autoref{prop: suite de composition d'un sous-groupe normal} assure que $H$ hérite d'une suite de composition de $G_{k-1}$ et $G_{n-1}'$, dont les longueurs sont $\leq k-1$ et $\leq n-1$ respectivement. On note $m$ la longueur d'une telle suite de composition de $H$. Comme $G_{k-1}/H$ et $G_{n-1}'/H$ sont simples, l'hypothèse de récurrence appliquée à $G_{k-1}$ (resp. à $G_{n-1}'$) donne $m + 1 = k - 1$ (resp. $m + 1 = n - 1$), et donc $m = k-2 = n-2$. On peut alors étendre les deux suites de compositions comme suit
 \[
-1 \triangleleft H_1' \triangleleft \ldots \triangleleft H_{m-1}' \triangleleft H \triangleleft G_{k-1} \triangleleft G \et 1 \triangleleft H_1'' \triangleleft \ldots \triangleleft H_{m-1}'' \triangleleft H \triangleleft G_{l-1} \triangleleft G
+1 \triangleleft H_1' \triangleleft \ldots \triangleleft H_{m-1}' \triangleleft H \triangleleft G_{k-1} \triangleleft G \et 1 \triangleleft H_1'' \triangleleft \ldots \triangleleft H_{m-1}'' \triangleleft H \triangleleft G_{n-1}' \triangleleft G
 \]
-Mais par les relations d'isomorphismes vues plus tôt, les suites de compositions sont alors équivalentes. De plus,l'hypothèse de récurrence pour soit $G_{k-1}$ ou $G_{n-1}'$ implique que la première suite de compositions est équivalentes à la premières parmi celle de base et que la deuxième est équivalente à la deuxième parmi celle de base. Ce qui conclut bien l'équivalence entre les deux suites de compositions initiales.
+Mais par les relations d'isomorphismes vues plus tôt, les suites de compositions sont alors équivalentes. De plus, l'hypothèse de récurrence pour soit $G_{k-1}$ ou $G_{n-1}'$ implique que la première suite de compositions est équivalentes à la premières parmi celle de base et que la deuxième est équivalente à la deuxième parmi celle de base. Ce qui conclut bien l'équivalence entre les deux suites de compositions initiales.
 }
 
 
 \section{Groupe résoluble}
 \lecture{4 novembre}
 
-\begin{definition}
-	Un groupe $G$ est dit \textbf{résoluble} s'il possède une suite sous-normale
+\begin{definition}[Groupe résoluble] \label{def: Groupe résoluble}
+	Un groupe $G$ est dit \textbf{résoluble}\index{groupe!resoluble@résoluble} s'il possède une suite sous-normale
 	\[
 	1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{k-1} \triangleleft G_k = G
 	\]
-	tel que $G_i/G_{i-1}$ soit abélien, pour tout $i$.
+	telle que $G_i/G_{i-1}$ soit abélien, pour tout $i$.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}[Non-résolubilité de $\S_n$] \label{prop: Non-résolubilité de Sn}
 	Le groupe symétrique $\S_n$ n'est pas résoluble pour $n \geqslant 5$.
 \end{proposition}
 
-\prf{Supposons que $G = \S_n$ admet une suite sous-normale avec des quotients abéliens. Puisque $\S_n$ est fini, il en va de même pour les groupes quotients $G_i/G_{i-1}$. Supposons qu'il existe $i$ tel que $G_i/G_{i-1}$ se sont pas isomorphe à $\zn p$ pour un nombre premier, alors on pourrait trouver un sous-groupe propre $1 \triangleleft \bar H \triangleleft G_i/G_{i-1}$. Et donc par le théorème de correspondance, il existerait un sous-groupe
+\prf{Supposons que $G = \S_n$ admet une suite sous-normale avec des quotients abéliens. Puisque $\S_n$ est fini, il en va de même pour les groupes quotients $G_i/G_{i-1}$. Supposons qu'il existe $i$ tel que $G_i/G_{i-1}$ ne soit pas isomorphe à $\zn p$ pour un nombre premier $p$, alors on pourrait trouver un sous-groupe propre $1 \triangleleft \bar H \triangleleft G_i/G_{i-1}$. Et donc par le théorème de correspondance, il existerait un sous-groupe
 	\[
 	G_{i-1} \triangleleft H \triangleleft G_i
 	\]
-	ce qui contredirai la maximalité de la suite sous-normale. On conclut alors que $\S_n$ admet une suite de composition dont les facteurs sont $\zn p$ pour divers $p$ premiers. Cependant cela contredirait le \autoref{thm: équivalence des suites de compositions} et fait que $\S_n$ admette la suite de composition
+	et on pourrait raffiner la suite en y insérant $H$, les nouveaux quotients restant abéliens. Comme $\S_n$ est fini, on peut raffiner ainsi la suite jusqu'à ce que tous ses quotients soient de la forme $\zn p$. On conclut alors que $\S_n$ admet une suite de composition dont les facteurs sont $\zn p$ pour divers $p$ premiers. Cependant cela contredirait le \autoref{thm: Théorème de Jordan-Hölder} et le fait que $\S_n$ admette la suite de composition
 	\[
-	1 \triangleleft A_n \triangleleft S_n
+	1 \triangleleft A_n \triangleleft \S_n
 	\]
 	Car $A_n$ est simple pour $n \geqslant 5$.
 }
 
-\begin{proposition} \label{prop: Sous-groupe et quotient de groupes résolubles}
-	Soit $G$ un groupe résoluble, alors tout sous-groupe $H \leqslant G$ est résoluble. Il en va de même pour tout quotient $G/H$. Finalement si on a la suite exacte courte de groupe
+\begin{proposition}[Stabilité de la résolubilité] \label{prop: Sous-groupe et quotient de groupes résolubles}
+	Soit $G$ un groupe résoluble, alors tout sous-groupe $H \leqslant G$ est résoluble. Il en va de même pour tout quotient $G/H$. Finalement si on a la suite exacte courte de groupes
 	\[
 	1 \to K \to G \overset\pi\to L \to 1
 	\]
 	avec $K$ et $L$ résolubles. Alors $G$ l'est aussi.	
 \end{proposition}
 
-\prf{Analogue au preuve des \autoref{prop: suite de composition d'un sous-groupe normal}, \autoref{prop : suite de composition d'un quotient} et \autoref{prop: suite de composition d'une suite exacte courte}.
+\prf{Analogue aux preuves de la \autoref{prop: suite de composition d'un sous-groupe normal}, de la \autoref{prop: suite de composition d'un quotient} et de la \autoref{prop: suite de composition d'une suite exacte courte}.
 }
 
-\begin{definition}
+\begin{definition}[Sous-groupe dérivé] \label{def: Sous-groupe dérivé}
 	Étant donné des sous-ensembles $X, Y \subset G$, on définit le sous-groupe $[X, Y] \leqslant G$ engendré par
 	\[
-	\big\{ xy x^{-1} y^{-1} \mid x \in X, ~ y \in Y\}
+	\big\{ xy x^{-1} y^{-1} \mid x \in X, ~ y \in Y\big\}
 	\]
-	Ainsi on défini le \textbf{sous-groupe dérivé} de $G$ par
+	On définit alors le \textbf{sous-groupe dérivé}\index{sous-groupe!derive@dérivé} de $G$ par
 	\[
 	[G, G]
 	\]
 \end{definition}
 
-\begin{proposition} \label{prop: groupe quotient par le sous-groupe dérvée}
+\begin{proposition}[Abélianisé] \label{prop: Groupe quotient par le sous-groupe dérivé}\index{abelianise@abélianisé}
 	Pour tout groupe $G$, le sous-groupe $[G,G]$ est un sous-groupe normal de $G$ et 
 	\[
 	G/[G,G]
 	\]
-	est abélien. De plus si $H \trianglelefteq G$ à la propriété que $G/H$ est abélien, alors $[G, G] \subset H$. Entre d'autre le sous-groupe dérivé est la plus petit groupe normale dont le quotient est abélien.
+	est abélien. De plus si $H \trianglelefteq G$ a la propriété que $G/H$ est abélien, alors $[G, G] \subset H$. Autrement dit, le sous-groupe dérivé est le plus petit sous-groupe normal dont le quotient est abélien.
 \end{proposition}
 
 \prf{Soit $aba^{-1} b^{-1} \in [G,G]$ et $g \in G$ on a
 	\[
-	g aba^{-1} b^{-1} g^{-1} = (ga^{-1})(gbg^{-1}) (ga^{-1})^{-1}(gbg^{-1})^{-1} \in [G, G]
+	g aba^{-1} b^{-1} g^{-1} = (gag^{-1})(gbg^{-1}) (gag^{-1})^{-1}(gbg^{-1})^{-1} \in [G, G]
 	\]
 	on a donc bien la normalité de $[G, G]$. Le quotient est clairement abélien puisque
 	\[
 	[a][b][a^{-1}] [b^{-1}] = [aba^{-1}b^{-1}] = e \in G/[G,G] \implies [a][b] = [b][a]
 	\]
-	Plus généralement, pour tout sous-groupe normale $H \trianglelefteq G$ tel que $G/H$ est abélien on a
+	Plus généralement, pour tout sous-groupe normal $H \trianglelefteq G$ tel que $G/H$ est abélien on a
 	\[
 	[aba^{-1} b^{-1}] = [a][b][a^{-1}][b^{-1}] = e \in G/H \implies ab a^{-1} b^{-1} \in H
 	\]
 	pour tout $a,b \in G$, ce qui montre bien que $[G, G] \subset H$.
 }
 
-\begin{theoreme} \label{thm: classification des groupes resoluble par la suite dérivée}
-	Un groupe est résoluble si et seulement si sa suite dérivée devient éventuellement triviale, c'est-à-dire si la suite définie comme
+\begin{theoreme}[Caractérisation par la suite dérivée] \label{thm: Caractérisation des groupes résolubles par la suite dérivée}
+	Un groupe est résoluble si et seulement si sa \textbf{suite dérivée}\index{suite!derivee@dérivée} finit par devenir triviale, c'est-à-dire si la suite définie comme
 	\[
 	\ldots \trianglelefteq G^{(2)} \trianglelefteq G^{(1)} \trianglelefteq G^{(0)} = G
 	\]
@@ -288,38 +288,38 @@ Mais par les relations d'isomorphismes vues plus tôt, les suites de composition
 \end{theoreme}
 
 \prf{\begin{enumerate}
-		\item[$"\implies"$ :] La \autoref{prop: groupe quotient par le sous-groupe dérvée} garantit qu'elle fournit précisément le type de suite sous-normale avec un quotient abéliens, qui caractérises les groupes résolubles.
+		\item[$"\impliedby"$ :] La \autoref{prop: Groupe quotient par le sous-groupe dérivé} garantit qu'elle fournit précisément le type de suite sous-normale avec des quotients abéliens, qui caractérisent les groupes résolubles.
 		
-		\item[$"\impliedby"$ :] Soit $G$ un groupe résoluble de suite 
+		\item[$"\implies"$ :] Soit $G$ un groupe résoluble de suite 
 		\[
 		1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{k-1} \triangleleft G_k = G
 		\]
-		alors la \autoref{prop: groupe quotient par le sous-groupe dérvée} assure que
+		alors la \autoref{prop: Groupe quotient par le sous-groupe dérivé} assure que
 		\[
 		G^{(1)} \subset G_{k-1}
 		\]
 		Prendre les sous-groupes dérivés dans l'inclusion ci-dessus implique que
 		\[
-		G^(2) \subset [G^{(1)},G^{(1)}] \subset G_{k-2}
+		G^{(2)} = [G^{(1)},G^{(1)}] \subset G_{k-2}
 		\]
 		où la seconde inclusion découle également du fait que $G_{k-1}/G_{k-2}$ est abélien. En répétant cet argument $k-2$ fois de plus, cela implique que
 		\[
 		G^{(k)} \subset G_0 = 1
 		\]
-		ce qui signifie que la suite dérivée devient éventuellement triviale à partir d'un certain rang.
+		ce qui signifie que la suite dérivée est triviale à partir d'un certain rang.
 	\end{enumerate}
 }
 
 
-\begin{definition}
-	Un groupe $G$ est dit \textbf{nilpotent} si la suite de sous-groupe définie par $G^{(0)} = G$ et
+\begin{definition}[Groupe nilpotent] \label{def: Groupe nilpotent}
+	Un groupe $G$ est dit \textbf{nilpotent}\index{groupe!nilpotent} si la suite de sous-groupes définie par $G^{\{0\}} = G$ et
 	\[
 	G^{\{i\}} = [G^{\{i-1\}}, G]
 	\]
 	devient constante $1$ à partir d'un certain rang.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}[Nilpotent implique résoluble] \label{prop: Nilpotent implique résoluble}
 	Tout groupe nilpotent est résoluble.
 \end{proposition}
 
@@ -327,5 +327,5 @@ Mais par les relations d'isomorphismes vues plus tôt, les suites de composition
 	\[
 	\ldots \trianglelefteq G^{\{2\}} \trianglelefteq G^{\{1\}} \trianglelefteq G^{\{0\}} = G
 	\]
-	se termine et donc il en va de même pour la suite dérivée et donc par le \autoref{thm: classification des groupes resoluble par la suite dérivée}, on conclut bien que $G$ est résoluble.
-}
+	se termine et donc il en va de même pour la suite dérivée et donc par le \autoref{thm: Caractérisation des groupes résolubles par la suite dérivée}, on conclut bien que $G$ est résoluble.
+}

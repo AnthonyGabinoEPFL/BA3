@@ -1,33 +1,32 @@
-\chapter{Groupe de Sylow}
+\chapter{Groupes de Sylow}
 \lecture{11 novembre}
 
 \section{Théorèmes de Sylow}
-\begin{definition}
-	Un groupe fini est un \textbf{$p$-groupe} si tous ces éléments sont d'ordre $p^n$ pour un certain $n \in \N$.
+\begin{definition}[$p$-groupe fini] \label{def: p-groupe fini}
+	Un groupe fini est un \textbf{$p$-groupe}\index{p-groupe@$p$-groupe} si tous ses éléments sont d'ordre $p^n$ pour un certain $n \in \N$.
 \end{definition}
 
-\begin{theoreme}
-	Un groupe $G$ est un $p$-groupe si et seulement si 
+\begin{theoreme}[Caractérisation des $p$-groupes finis] \label{thm: Caractérisation des p-groupes finis}
+	Un groupe fini $G$ est un $p$-groupe si et seulement si 
 	\[
 	|G| = p^N
 	\]
 \end{theoreme}
 
-\prf{Supposons que $|G| = p^N$, alors on par le théorème de Lagrange, on sait que l'ordre de $g \in G$ divise $|G|$, et donc comme $p$ est premier, elle nécessairement $\ord g = p^n$.
+\prf{Supposons que $|G| = p^N$, alors par le théorème de Lagrange, on sait que l'ordre de $g \in G$ divise $|G|$, et donc comme $p$ est premier, on a nécessairement $\ord g = p^n$.
 
-Réciproquement
-
+Réciproquement, supposons que $G$ soit un $p$-groupe et qu'un nombre premier $q \neq p$ divise $|G|$. Par le \autoref{thm: Premier théorème de Sylow}, $G$ possède un sous-groupe $Q$ d'ordre $q^m$ avec $m \geqslant 1$. Tout élément non trivial de $Q$ a un ordre qui divise $q^m$, donc qui est une puissance non triviale de $q$, ce qui contredit le fait que son ordre est une puissance de $p$. Ainsi $p$ est le seul diviseur premier de $|G|$, et donc $|G| = p^N$.
 }
 
-\begin{theoreme}[Premier théorème de Sylow]
+\begin{theoreme}[Premier théorème de Sylow] \label{thm: Premier théorème de Sylow}\index{Sylow!premier théorème de}
 	Soit $G$ un groupe fini	d'ordre
 	\[
 	|G| = p^n r
 	\]
-	pour un certain nombre premier $p$ et, $p$ et $r$ premier entre eux. Alors $G$ possède un sous-groupe d'ordre $p^n$. On appelle ce sous-groupe le \textbf{$p$-sous-groupe de Sylow}.
+	où $p$ est un nombre premier et $r$ est premier avec $p$. Alors $G$ possède un sous-groupe d'ordre $p^n$. On appelle un tel sous-groupe un \textbf{$p$-sous-groupe de Sylow}\index{Sylow!p-sous-groupe de@$p$-sous-groupe de}.
 \end{theoreme}
 
-\prf{On suppose que $n > 0$, on procède par récurrence sur $|G|$. On a alors deux possibilité
+\prf{On suppose que $n > 0$, on procède par récurrence sur $|G|$. On a alors deux possibilités
 	\begin{enumerate}
 		\item Il existe $H < G$ tel que $p \nmid [G : H]$
 		
@@ -35,56 +34,56 @@ Réciproquement
 	\end{enumerate}
 	Si on se place dans le premier cas, alors $|H| = p^n r'$ où $r' \mid r$, et donc par l'hypothèse de récurrence, $H$ a un sous-groupe d'ordre $p^n$, qui est donc le sous-groupe de $G$ que l'on cherche.
 	
-	Dans le deuxième cas, on sait que pour tout action $G \curvearrowright X$, on a
+	Dans le deuxième cas, on sait que pour toute action $G \curvearrowright X$ sur un ensemble fini, on a
 	\[
-	|G| = \sum_{G \cdot x} \frac{|G|}{| G \cdot x|}
+	|X| = \sum_{G \cdot x} \frac{|G|}{|\stab_G(x)|}
 	\]
 	et en particulier, on prend l'action de conjugaison et donc
 	\[
 	|G| = \sum_{G \cdot g} [G : C_G(g)]
 	\]
-	Or le membre de gauche est un multiple de $p$, donc il en va de même pour tout les termes de droite pour lequel $C_G(g) \neq G$. Par conséquent on en conclut que le nombre de classe de conjugaison pour les $C_g(g) = G$ est un multiple de $p$. Or on sait que
+	Or le membre de gauche est un multiple de $p$, donc il en va de même pour tous les termes de droite pour lesquels $C_G(g) \neq G$. Par conséquent on en conclut que le nombre d'éléments $g$ tels que $C_G(g) = G$ est un multiple de $p$. Or on sait que
 	\[
 	C_G(g) = G \iff g \in Z(G)
 	\]
-	et donc $p \mid |Z(g)$. Or $Z(G)$ est un groupe abélien, et donc il existe $g \in Z(G)$ d'ordre $p$. Par conséquent, le sous-groupe $H :=\langle g \rangle$ est d'ordre $p$ est est normal car $g \in Z(G)$. De plus le groupe quotient
+	et donc $p \mid |Z(G)|$. Or $Z(G)$ est un groupe abélien, et donc par le \autoref{lem: Théorème de Cauchy cas abélien} il existe $g \in Z(G)$ d'ordre $p$. Par conséquent, le sous-groupe $H :=\langle g \rangle$ est d'ordre $p$ et est normal car $g \in Z(G)$. De plus le groupe quotient
 	\[
 	\bar G := G/H
 	\]
-	est d'ordre $p^{n-1} r$. Par l'hypothèse de récurrence, $\bar G$ possède un sous-groupe $\bar K$ d'ordre $p^{n-1}$. Et donc par le théorème de correspondance, ce sous-groupe $\bar K$ correspond à un sous-groue $K \leqslant G$ d'ordre $p^n$, ce qui conclut.
+	est d'ordre $p^{n-1} r$. Par l'hypothèse de récurrence, $\bar G$ possède un sous-groupe $\bar K$ d'ordre $p^{n-1}$. Et donc par le théorème de correspondance, ce sous-groupe $\bar K$ correspond à un sous-groupe $K \leqslant G$ d'ordre $p^n$, ce qui conclut.
 }
 
 
-\begin{theoreme}[Deuxième théorème de Sylow] \label{thm: Deuxième théorème de Sylow}
-	Tous les $p$-sous-groupe de Sylow d'un groupe $G$ sont conjugués les uns aux autres
+\begin{theoreme}[Deuxième théorème de Sylow] \label{thm: Deuxième théorème de Sylow}\index{Sylow!deuxième théorème de}
+	Tous les $p$-sous-groupes de Sylow d'un groupe fini $G$ sont conjugués les uns aux autres.
 \end{theoreme}
 
 \prf{On considère deux $p$-sous-groupes de Sylow $P$ et $P'$, et considérons l'action à gauche de $P$ sur $G/P'$
 \[
 P \curvearrowright G/P'
 \]
-alors par le théorème de l'orbite-stabilisateur nons donne que
+alors le théorème de l'orbite-stabilisateur nous donne que
 \[
-r = |G/P'| = \sum_{P \cdot hP'} \frac{|P|}{|\stab_P(x)|}
+r = |G/P'| = \sum_{P \cdot hP'} \frac{|P|}{|\stab_P(hP')|}
 \]
-Comme l'ordre de $P$ est une puissance de $p$, alors toutes les orbites dans le membre de droite pour lesquelle $\stab_P(hP') \neq P$ seront un multiple de $p$. Mais comme $r$ est premier avec $p$, alors il y a aura nécessairement une orbite dont le stabilisateur est tout entier $P$. Ce qui signifie
+Comme l'ordre de $P$ est une puissance de $p$, alors toutes les orbites dans le membre de droite pour lesquelles $\stab_P(hP') \neq P$ seront un multiple de $p$. Mais comme $r$ est premier avec $p$, alors il y aura nécessairement une orbite dont le stabilisateur est tout entier $P$. Ce qui signifie
 \[
 \exists hP', \quad \stab_P(hP') = P \iff \forall g \in P, \quad g \cdot hP' = hP' \iff \forall g \in P, \quad h^{-1} g h \in P'
 \]
-Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$, comme requis.
+Et donc $P \subset h P' h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$, comme requis.
 }
-\begin{corollaire}
+\begin{corollaire}[Unicité d'un Sylow normal] \label{cor: Unicité d'un Sylow normal}
 	On en déduit que si $P \trianglelefteq G$ est un $p$-sous-groupe de Sylow normal, alors il est nécessairement unique.
 \end{corollaire}
 
-\begin{theoreme}[Troisième de théorème de Sylow] \label{thm: Troisième théorème de Sylow}
-	Le nombre $n_p$ de $p$-sous-groupe de Sylow d'un groupe $G$ possède les propriétés suivantes
+\begin{theoreme}[Troisième théorème de Sylow] \label{thm: Troisième théorème de Sylow}\index{Sylow!troisième théorème de}
+	Le nombre $n_p$ de $p$-sous-groupes de Sylow d'un groupe $G$ possède les propriétés suivantes
 	\begin{enumerate}
 		\item $n_p = [G : N_G(P)]$, où $P$ est un $p$-sous-groupe de Sylow fixé,
 		
 		\item $n_p \mid r$,
 		
-		\item $n_p = 1 \mod p$.
+		\item $n_p \equiv 1 \mod p$.
 	\end{enumerate}
 \end{theoreme}
 
@@ -94,19 +93,19 @@ Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$,
 	\]
 	On remarque alors que cette action est transitive. Et donc le \nameref{thm: théorème de l'orbite-stabilisateur} nous donne
 	\[
-	n_p = \frac{|G|}{\stab_G(P)} = [G : \stab_G(p)]
+	n_p = \frac{|G|}{|\stab_G(P)|} = [G : \stab_G(P)]
 	\]
 	or 
 	\[
-	\stab_G(P) = \{ g \in G \mid g \cdot P = P\} = \{ g \in G \mid gPg^{-1} P\} = N_G(P)
+	\stab_G(P) = \{ g \in G \mid g \cdot P = P\} = \{ g \in G \mid gPg^{-1} = P\} = N_G(P)
 	\]
-	et donc $n_p = [G, N_G(P)]$. Puisque $P \leqslant N_G(P) \leqslant G$, alors
+	et donc $n_p = [G : N_G(P)]$. Puisque $P \leqslant N_G(P) \leqslant G$, alors
 	\[
-	r = \frac{|G|}{|P|} = \underbrace{\frac{|G|}{|N_G(P)}}_{n_p} \cdot \frac{|N_G(P)|}{|P|}
+	r = \frac{|G|}{|P|} = \underbrace{\frac{|G|}{|N_G(P)|}}_{n_p} \cdot \frac{|N_G(P)|}{|P|}
 	\]
 	ainsi $n_p \mid r$.
 	
-	Finalement, on fixe un $p$-sous-groupe de Sylow $P$ et on considère la restriction de conjugaison
+	Finalement, on fixe un $p$-sous-groupe de Sylow $P$ et on considère la restriction de l'action de conjugaison
 	\[
 	P \curvearrowright \{P_1, \ldots, P_{n_p}\}
 	\]
@@ -114,17 +113,17 @@ Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$,
 	\[
 	n_p = \sum_{P \cdot P'} [P : \stab_P(P')] = 1 + \ldots + 1 + \text{multiple de $p$}
 	\]	
-	Il reste donc à caractériser les $P'$ tel que $\stab_P(P') = P$, ce qui veut dire 
+	Il reste donc à caractériser les $P'$ tels que $\stab_P(P') = P$, ce qui veut dire 
 	\[
 	\forall g \in P, \quad gP'g^{-1} = P' \iff \forall g \in P, \quad g \in N_G(P')
 	\]
 	et donc $P \leqslant N_G(P')$, or $N_G(P')$ est d'ordre $p^n r'$, alors $P$ est un sous-groupe de Sylow de $N_G(P')$ mais il en va de même pour $P'$, or $P'$ est normal dans $N_G(P')$ et donc par le \nameref{thm: Deuxième théorème de Sylow} on conclut que $P = P'$. On a donc bien
 	\[
-	n_p = 1 + \text{mutiple de $p$}
+	n_p = 1 + \text{multiple de $p$}
 	\]
 }
 
-\begin{lemme}
+\begin{lemme}[Intersection d'un Sylow avec un sous-groupe normal] \label{lem: Intersection d'un Sylow avec un sous-groupe normal}
 	Soit $H \trianglelefteq G$ un sous-groupe normal d'un groupe fini $G$. Alors pour tout $p$-sous-groupe de Sylow $P$ de $G$ alors
 	\[
 	P \cap H
@@ -132,7 +131,7 @@ Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$,
 	est un $p$-sous-groupe de Sylow de $H$.
 \end{lemme}
 
-\prf{Le deuxième théorème d'isomorphisme implique que
+\prf{Le \autoref{thm: Deuxième théorème d'isomorphisme} implique que
 	\[
 	\frac{|H|}{|H \cap P|} = \frac{|HP|}{|P|}
 	\]
@@ -140,15 +139,15 @@ Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$,
 	\[
 	[HP : P] = [H : H \cap P]
 	\]
-	Comme $HP$ est un sous-groupe de $G$, le nombre de gauche divise $[G:P]$, qui est premier avec $p$ par définition de $P$. Par conséquent, le nombre de droite sera également premier avec $p$. Ce qui garanti que l'ordre de $H \cap P$ est la puissance maximal de $p$ qui divise $|H|$.
+	Comme $HP$ est un sous-groupe de $G$, le nombre de gauche divise $[G:P]$, qui est premier avec $p$ par définition de $P$. Par conséquent, le nombre de droite sera également premier avec $p$. Ce qui garantit que l'ordre de $H \cap P$ est la puissance maximale de $p$ qui divise $|H|$.
 }
 
 \lecture{18 novembre}
 
 \section{Classification de groupes par Sylow}
 
-\begin{proposition} \label{prop: Classification usuelle de groupe par Sylow}
-	Si $p$ et $q$ sont des nombres premiers distincts tel que $p \nmid q -1$ et $q \nmid p-1$, alors tout groupe d'ordre $pq$ est isomorphe à
+\begin{proposition}[Groupes d'ordre $pq$] \label{prop: Classification usuelle de groupe par Sylow}
+	Si $p$ et $q$ sont des nombres premiers distincts tels que $p \nmid q -1$ et $q \nmid p-1$, alors tout groupe d'ordre $pq$ est isomorphe à
 	\[
 	\zn p \times \zn q
 	\]
@@ -156,9 +155,9 @@ Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$,
 
 \prf{Supposons que $|G| = pq$, par le \autoref{thm: Troisième théorème de Sylow}, on sait que
 	\[
-	n_p = 1 \mod p, \quad n_p \mid q \et n_q = 1 \mod q, \quad n_q \mid p
+	n_p \equiv 1 \mod p, \quad n_p \mid q \et n_q \equiv 1 \mod q, \quad n_q \mid p
 	\]
-	Et donc par hypothèse, on en déduit que $n_p = 1$ et $n_q = 1$, donc il existe un unique $p$-sous-groupe de Sylow $P \trianglelefteq G$ et un $q$-sous-groupe de Sylow $Q \trianglelefteq G$ tel que
+	Et donc par hypothèse, on en déduit que $n_p = 1$ et $n_q = 1$, donc il existe un unique $p$-sous-groupe de Sylow $P \trianglelefteq G$ et un unique $q$-sous-groupe de Sylow $Q \trianglelefteq G$ tel que
 	\[
 	|P| = p \et |Q| = q
 	\]
@@ -171,59 +170,66 @@ Et donc $P \subset h P h^{-1}$, mais comme $|P| = |P'|$ alors $P = h P' h^{-1}$,
 	G \simeq P \times Q \simeq \zn p \times \zn q
 	\]
 }
-\begin{lemme} \label{lem: centre d'un p-groupe}
-	SI $G$ est un $p$-groupe fini non trivial, alors $Z(G)$ est non trivial
+\begin{lemme}[Centre d'un $p$-groupe] \label{lem: centre d'un p-groupe}
+	Si $G$ est un $p$-groupe fini non trivial, alors $Z(G)$ est non trivial.
 \end{lemme}
 
+\prf{On peut écrire
+	\[
+	|G| = |Z(G)| + \sum |\tilde g |
+	\]
+	où $\tilde g$ sont des classes de conjugaison de cardinalité $ > 1$. Cependant, comme $|G| = p^n$ et que la cardinalité de toute classe de conjugaison divise $|G|$, alors $|Z(G)|$ est un multiple de $p$. Comme $e \in Z(G)$, on a $|Z(G)| \geqslant 1$, donc $|Z(G)| \geqslant p > 1$.
+}
 
-\begin{proposition} \label{prop: Classification des groupes d'ordre p^2}
+
+\begin{proposition}[Groupes d'ordre $p^2$] \label{prop: Classification des groupes d'ordre p^2}
 	Si $p$ est un nombre premier, alors tout groupe d'ordre $p^2$ est isomorphe soit à
 	\[
 	\zn{p^2} \ou \zn p \times \zn p
 	\]
 \end{proposition}
 
-\prf{Par hypothèse de primalité de $p$ on en déduit que 
+\prf{Par le \autoref{lem: centre d'un p-groupe}, $Z(G)$ est non trivial, et par le théorème de Lagrange son ordre divise $p^2$. On en déduit que 
 	\[
 	|Z(G)| = p^2 \ou |Z(G)| = p
 	\]
-	Si $|Z(G)| = p$, alors on $g \in G \backslash Z(G)$, alors on a les inclusions strictes
+	Si $|Z(G)| = p$, alors soit $g \in G \setminus Z(G)$, on a les inclusions strictes
 	\[
 	Z(G) < C_G(g) < G
 	\]
 	Et donc on a
 	\[
-	\frac{|H|}{|Z(G)|} \in \Z_{> 1} \et \frac{|G|}{|H|} \in \Z_{> 1} 
+	\frac{|C_G(g)|}{|Z(G)|} \in \Z_{> 1} \et \frac{|G|}{|C_G(g)|} \in \Z_{> 1} 
 	\]
-	ce qui est impossible car $\frac{|G|}{|Z(G)|} = \frac{p^2}{p} = p$. Donc nécessairement $|Z(G)| = p^2$ 
+	ce qui est impossible car $\frac{|G|}{|Z(G)|} = \frac{p^2}{p} = p$. Donc nécessairement $|Z(G)| = p^2$, c'est-à-dire $Z(G) = G$, et donc $G$ est abélien. Par la \autoref{prop: Classification des p-groupes abéliens finis}, $G$ est un produit de groupes $\Z/p^{d_i}\Z$ avec $\sum_i d_i = 2$, donc $G \simeq \zn{p^2}$ ou $G \simeq \zn p \times \zn p$.
 }
 
-\begin{proposition}
-	Si $p$ et $q$ sont des nombres premiers distincts tels que $p-1 \nmid q$ et $q \nmid p^2 -1$, alors tout groupe d'ordre $p^2q$ est isomorphe soit à
+\begin{proposition}[Groupes d'ordre $p^2q$] \label{prop: Groupes d'ordre p^2q}
+	Si $p$ et $q$ sont des nombres premiers distincts tels que $p \nmid q-1$ et $q \nmid p^2 -1$, alors tout groupe d'ordre $p^2q$ est isomorphe soit à
 	\[
 	\zn{p^2} \times \zn q\ou \zn p \times \zn p \times \zn q
 	\]
 \end{proposition}
 
-\prf{Comme dans la preuve de la \autoref{prop: Classification usuelle de groupe par Sylow}, il existe un unique $p$-sous-groupe de Sylow $P$ et un unique $q$-sous-groupe de Sylow $Q$. Mais d'après le \autoref{thm: Troisième théorème de Sylow} et les hypothèses sur $p$ et $q$, ces groupes doivent nécessairement être normaux et l'intersection entre $P$ et $Q$ est trivial. Par conséquent,
+\prf{Comme dans la preuve de la \autoref{prop: Classification usuelle de groupe par Sylow}, il existe un unique $p$-sous-groupe de Sylow $P$ et un unique $q$-sous-groupe de Sylow $Q$. Mais d'après le \autoref{thm: Troisième théorème de Sylow} et les hypothèses sur $p$ et $q$, ces groupes doivent nécessairement être normaux et l'intersection entre $P$ et $Q$ est triviale. Par conséquent,
 \[
 PQ \simeq P \times Q 
 \]
 est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: Classification usuelle de groupe par Sylow}, et la preuve est complétée par la classification des groupes d'ordre $p^2$ dans la \autoref{prop: Classification des groupes d'ordre p^2}.}
 
-\begin{theoreme} \label{thm: Classification des groupes d'ordre 12}
+\begin{theoreme}[Classification des groupes d'ordre 12] \label{thm: Classification des groupes d'ordre 12}
 	Tout groupe d'ordre $12$ est isomorphe soit à
 	\[
-	\zn 4 \times \zn 3 \ou \zn 2 \times \zn 2 \times \zn 4 \ou A_4 \ou D_{12}
+	\zn 4 \times \zn 3 \ou \zn 2 \times \zn 2 \times \zn 3 \ou A_4 \ou D_{12}
 	\]
-	ou au \textbf{groupe dicyclique} qui est définit au cours de la preuve.
+	ou au \textbf{groupe dicyclique}\index{groupe!dicyclique} qui est défini au cours de la preuve.
 \end{theoreme}
 
-\prf{Supposons que $|G| = 12$, on considère alors le nombre $n_3$ de $3$-sous-groupe de Sylow. Par le \autoref{thm: Troisième théorème de Sylow}, on sait que
+\prf{Supposons que $|G| = 12$, on considère alors le nombre $n_3$ de $3$-sous-groupes de Sylow. Par le \autoref{thm: Troisième théorème de Sylow}, on sait que
 	\[
 	n_3 \mid 4 \et n_3 \equiv 1 \mod 3
 	\]
-	Ainsi $n_3 = 1$ ou $n_3 = 4$. On se place dans le cas $n_3 = 4$, on note $P_1, P_2, P_3, P_4$ les $4$ $3$-sous-groupe de Sylow. Comme ils sont d'ordre $3$, ces sous-groupes ne peuvent s'intersecter que trivialement, ce qui signifie que notre groupe contient au moins $2 \times 4 = 8$ élément d'ordre $3$. De plus, on considère l'action
+	Ainsi $n_3 = 1$ ou $n_3 = 4$. On se place dans le cas $n_3 = 4$, on note $P_1, P_2, P_3, P_4$ les $4$ $3$-sous-groupes de Sylow. Comme ils sont d'ordre $3$, ces sous-groupes ne peuvent s'intersecter que trivialement, ce qui signifie que notre groupe contient au moins $2 \times 4 = 8$ éléments d'ordre $3$. De plus, on considère l'action
 	\[
 	G \curvearrowright \big\{ P_1, P_2, P_3, P_4 \big\}, \quad g \cdot P_i = g P_i g^{-1}
 	\]
@@ -231,11 +237,11 @@ est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: C
 	\[
 	4 = n_3 = [G : N_G(P_i)]
 	\]
-	donc $N_G(P_i) = P_i$ pour tout $i$. Et donc le noyau de $f$ doit être contenu dans $P_i$ pour tout $i$, mais comme ils s'intersectent trivialement, on a nécessairement $\ker f = \{e\}$. Et donc, $G$ est isomorphe au sous-groupe $\Ima f$ de $S_4$. Or on sait que $G$ contient au moins $8$ élément d'ordre $3$. Mais le groupe $S_4$, les seuls éléments d'ordre $3$ sont les cycles de longueurs $3$, qui sont tous contenu dans le groupe alterné $A_4$. Par conséquent, le sous-groupe
+	donc $N_G(P_i) = P_i$ pour tout $i$. Et donc le noyau de $f$ doit être contenu dans $P_i$ pour tout $i$, mais comme ils s'intersectent trivialement, on a nécessairement $\ker f = \{e\}$. Et donc, $G$ est isomorphe au sous-groupe $\Ima f$ de $S_4$. Or on sait que $G$ contient au moins $8$ éléments d'ordre $3$. Mais dans le groupe $S_4$, les seuls éléments d'ordre $3$ sont les cycles de longueur $3$, qui sont tous contenus dans le groupe alterné $A_4$. Par conséquent, le sous-groupe
 	\[
 	\Ima f \cap A_4
 	\]
-	a un ordre d'au moins $8$. Cependant, comme l'ordre de ce sous-groupes doit diviser $12 = |A_4|$, la seule option est que $\Im f = A_4$, ce qui implique bien que
+	a un ordre d'au moins $8$. Cependant, comme l'ordre de ce sous-groupe doit diviser $12 = |A_4|$, la seule option est que $\Ima f = A_4$, ce qui implique bien que
 	\[
 	G \simeq A_4
 	\]
@@ -247,11 +253,11 @@ est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: C
 	\[
 	G \simeq \zn 3 \rtimes L
 	\]
-	pour une certaine action $L \curvearrowright \zn 3$ par automorphisme. Si cette action est triviale, alors les deux possibilité
+	pour une certaine action $L \curvearrowright \zn 3$ par automorphisme. Si cette action est triviale, alors on a les deux possibilités
 	\[
 	L \simeq \zn 4 \et L \simeq \zn 2 \times \zn 2
 	\]
-	ce qui nous les deux première options du \autoref{thm: Classification des groupes d'ordre 12}. D'autre part, il reste à classifier les actions non trivial de $L$ par automorphismes sur $\zn 3$. Or le seul automorphisme non trivial de $\zn 3$ est 
+	ce qui nous donne les deux premières options du \autoref{thm: Classification des groupes d'ordre 12}. D'autre part, il reste à classifier les actions non triviales de $L$ par automorphismes sur $\zn 3$. Or le seul automorphisme non trivial de $\zn 3$ est 
 	\[
 	\Phi(k) = 2k \mod 3
 	\]
@@ -261,43 +267,43 @@ est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: C
 	\]
 	ou 
 	\[
-	\zn 4 \curvearrowright \zn 3, \quad [a] \cdot k = \Phi^a(k) \implies G = \mathrm{Dic}_{12}
+	\zn 4 \curvearrowright \zn 3, \quad [a] \cdot k = \Phi^a(k) \implies G \simeq \mathrm{Dic}_{12}
 	\]
 }
 
 \section{Groupe nilpotent}
 
-\begin{proposition}
-	Un groupe $G$ est nilpotent si et seulement s'il possède une \textbf{suite centrale}
+\begin{proposition}[Caractérisation par une suite centrale] \label{prop: Caractérisation par une suite centrale}
+	Un groupe $G$ est nilpotent si et seulement s'il possède une \textbf{suite centrale}\index{suite!centrale}
 	\[
 	1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{k-1} \triangleleft G_k = G
 	\]
-	c'est à dire une suite dans laquelle chaque $G_{i-1}$ est un sous-groupe normal de $G$, et chaque quotient $G_i/G_{i-1}$ est contenu dans le centre de $G/G_{i-1}$.
+	c'est-à-dire une suite dans laquelle chaque $G_{i-1}$ est un sous-groupe normal de $G$, et chaque quotient $G_i/G_{i-1}$ est contenu dans le centre de $G/G_{i-1}$.
 \end{proposition}
 
 \prf{La condition que $G_i/G_{i-1} \leqslant Z(G/G_{i-1})$ est équivalent à demander que
 	\[
 	[G_i, G] \leqslant G_{i-1}
 	\]
-	pour tout $i \in \llbracket 1, k \rrbracket$. Si $G$ est nilpotent, alors la suite dérivée
+	pour tout $i \in \llbracket 1, k \rrbracket$. Si $G$ est nilpotent, alors la suite
 	\[
-	\ldots \trianglelefteq G^{(2)} \trianglelefteq  G^{(1)}\trianglelefteq  G^{(0)} = G
+	\ldots \trianglelefteq G^{\{2\}} \trianglelefteq  G^{\{1\}}\trianglelefteq  G^{\{0\}} = G
 	\]
-	fourni une instance particulière de la suite centrale requise. Réciproquement, si nous avons une suite centrale, par récurrence on a
+	fournit une instance particulière de la suite centrale requise. Réciproquement, si nous avons une suite centrale, par récurrence on a
 	\[
 	G^{\{i\}}\leqslant G_{k-i}
 	\]
 	et donc par conséquent, on a $G^{\{k\}} = 1$, ce qui signifie bien que $G$ est nilpotent.
 }
 
-\begin{proposition}
+\begin{proposition}[Stabilité de la nilpotence] \label{prop: Stabilité de la nilpotence}
 	Tout sous-groupe d'un groupe nilpotent est nilpotent, au même titre que tout quotient d'un groupe nilpotent est nilpotent.
 \end{proposition}
 
 \prf{La preuve est analogue à celle de la \autoref{prop: Sous-groupe et quotient de groupes résolubles}.}
 
 
-\begin{proposition} \label{prop: Suite exacte courte de groupe nilpotent}
+\begin{proposition}[Extension centrale d'un groupe nilpotent] \label{prop: Suite exacte courte de groupe nilpotent}
 	Supposons que nous ayons une suite exacte courte
 	\[
 	1 \to K \to G \overset\pi\to L \to 1
@@ -309,11 +315,11 @@ est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: C
 	\[
 		1 = L_0 \triangleleft L_1 \triangleleft \ldots \triangleleft L_{k-1} \triangleleft L_k = L
 	\]
-	dans laquelle les quotients $L_i/L_{i-1}$ est contenu dans le centre de $L/L_{i-1}$. En suite on pose
+	dans laquelle les quotients $L_i/L_{i-1}$ sont contenus dans le centre de $L/L_{i-1}$. Ensuite on pose
 	\[
 	G_{i+1} = \pi^{-1} (L_i)
 	\]
-	pour tout $i \in \llbracket 1,k \rrbracket$. Ainsi
+	pour tout $i \in \llbracket 0,k \rrbracket$. Ainsi
 	\[
 		1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{k} \triangleleft G_{k+1} = G
 	\]
@@ -328,39 +334,28 @@ est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: C
 	résulte du fait que $G_1 = K$ est contenu dans le centre de $G$.
 }
 
-\begin{lemme} \label{lem: Non trivialité du centre d'un p-groupe fini}
-	Si $G$ est un $p$-groupe fini, alors $Z(G)$ est non trivial.
-\end{lemme}
-
-\prf{On peut écrire
-	\[
-	|G| = |Z(G)| + \sum |\tilde g |
-	\]
-	où $\tilde g$ sont des classes de conjugaison de cardinalité $ > 1$. Cependant, comme $|G| = p^n$ et que la cardinalité de tout classe de conjugaison divise $|G|$, alors $|Z(G)$ est un multiple de $p$
-}
-
-\begin{proposition} \label{prop: tout p-goupe fini est nilpotent}
+\begin{proposition}[Les $p$-groupes finis sont nilpotents] \label{prop: Tout p-groupe fini est nilpotent}
 	Pour tout nombre premier $p$, tout $p$-groupe fini est nilpotent.
 \end{proposition}
 
-\prf{On raisonne par récurrence sur l'ordre de $G$. D'après le \autoref{lem: Non trivialité du centre d'un p-groupe fini}, on a $|Z(G)| > 1$, donc
+\prf{On raisonne par récurrence sur l'ordre de $G$. D'après le \autoref{lem: centre d'un p-groupe}, on a $|Z(G)| > 1$, donc
 	\[
 	G/Z(G)
 	\]
 	est un $p$-groupe d'ordre strictement inférieur à celui de $G$. Par récurrence, $G/Z(G)$ est donc nilpotent. Et donc par la \autoref{prop: Suite exacte courte de groupe nilpotent}, on conclut bien que $G$ est nilpotent.
 }
 
-\begin{proposition} \label{prop: propriété du normalisateur}
-	Tout groupe nilpotent $G$ possède la \textbf{propriété du normalisateur}, c'est-à-dire que pour tout sous-groupe $H < G$, on a
+\begin{proposition}[Propriété du normalisateur] \label{prop: propriété du normalisateur}
+	Tout groupe nilpotent $G$ possède la \textbf{propriété du normalisateur}\index{normalisateur!propriete du@propriété du}, c'est-à-dire que pour tout sous-groupe $H < G$, on a
 	\[
 	H \subsetneq N_G(H)
 	\]
-	En d'autre terme, \textbf{les normalisateurs des sous-groupes croissent strictement}.
+	En d'autres termes, \textbf{les normalisateurs des sous-groupes croissent strictement}.
 \end{proposition}
 
 \prf{Soit $G$ un groupe nilpotent, et considérons un sous-groupe quelconque $H < G$. Considérons la suite normale 
 	\[
-	\ldots \trianglelefteq G^{(2)} \trianglelefteq  G^{(1)}\trianglelefteq  G^{(0)} = G
+	\ldots \trianglelefteq G^{\{2\}} \trianglelefteq  G^{\{1\}}\trianglelefteq  G^{\{0\}} = G
 	\]
 	et un entier naturel $i$ tel que
 	\[
@@ -370,7 +365,7 @@ est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: C
 	\[
 	G^{\{i-1\}} \subset N_G(H)
 	\]
-	car pour tout $g \in C^{\{i-1\}}$ et tout $h \in H$, on a 
+	car pour tout $g \in G^{\{i-1\}}$ et tout $h \in H$, on a 
 	\[
 	gh g^{-1} h^{-1} \in G^{\{i\}} \subset H \implies g  h g^{-1}  \in H
 	\]
@@ -382,7 +377,7 @@ est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: C
 }
 
 
-\begin{theoreme}
+\begin{theoreme}[Caractérisation des groupes nilpotents finis] \label{thm: Caractérisation des groupes nilpotents finis}
 	Un groupe fini $G$ est nilpotent si et seulement s'il peut être écrit comme
 	\[
 	G \simeq P_1 \times \ldots \times P_k
@@ -405,7 +400,7 @@ est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: C
 		\]
 		est un isomorphisme. En effet
 		\begin{itemize}
-			\item Pour tout $i \neq j$, tout $g_i \in P_i$ commutent avec tout $g_j \in P_j$. En effet, la normalité de $P_i$ et $P_j$ implique que le commutateur $g_i g_j g_i^{-1} g_j^{-1}$ appartient à la fois à $P_i$ et $P_j$. Cependant, tout élément dans l'intersection $P_i \cap P_j$ aurait un ordre divisant à la fois une puissance de $p_i$ et une puissance de $p_j$, et donc l'ordre devrait être $1$. Ainsi $\tau$ est bien un morphisme d groupe.
+			\item Pour tout $i \neq j$, tout $g_i \in P_i$ commutent avec tout $g_j \in P_j$. En effet, la normalité de $P_i$ et $P_j$ implique que le commutateur $g_i g_j g_i^{-1} g_j^{-1}$ appartient à la fois à $P_i$ et $P_j$. Cependant, tout élément dans l'intersection $P_i \cap P_j$ aurait un ordre divisant à la fois une puissance de $p_i$ et une puissance de $p_j$, et donc l'ordre devrait être $1$. Ainsi $\tau$ est bien un morphisme de groupes.
 			
 			\item  Si $g_1 \ldots g_k = g_1' \ldots g_k'$ pour divers $g_i, g_i' \in P_i$, alors le point précédent implique que
 			\[
@@ -413,21 +408,21 @@ est vérifiée pour les mêmes raisons que dans la preuve de la \autoref{prop: C
 			\]
 			Or l'ordre de $x$ divise une puissance de $p_1\ldots p_{k-1}$, tandis que l'ordre de $y$ divise une puissance de $p_k$. Mais comme $x = y$ et les $p_i$ sont distincts, alors l'ordre vaut nécessairement $1$, et donc $g_k' = g_k$. Par analogie on montre que, $g_i' = g_i$. Ainsi $\tau$ est bien injectif.
 			
-			\item Finalement on remarque le domaine et le codomaine de $\tau$ ont le même ordre; cela découle du fait que l'ordre d'un $p$-groupe de Sylow est, par définition, la puissance maximale de $p$ qui divise l'ordre d'un groupe.
+			\item Finalement on remarque que le domaine et le codomaine de $\tau$ ont le même ordre ; cela découle du fait que l'ordre d'un $p$-sous-groupe de Sylow est, par définition, la puissance maximale de $p$ qui divise l'ordre d'un groupe.
 		\end{itemize}
-		Il reste à montrer que l'hypothèse comme quoi $H_i = G$ pour tout $i$ est bien vérifiée. Par l'absurde supposons que l'un de ces $H_i$ est un sous-groupe propre de $G$, alors la \autoref{prop: propriété du normalisateur}, on a l'existence d'un $g \in N_G(H_i) - H_i$, et donc
+		Il reste à montrer que l'hypothèse comme quoi $H_i = G$ pour tout $i$ est bien vérifiée. Par l'absurde supposons que l'un de ces $H_i$ est un sous-groupe propre de $G$, alors par la \autoref{prop: propriété du normalisateur}, il existe un $g \in N_G(H_i) - H_i$, et donc
 		\[
 		g P_i g^{-1} \subset g H_i g^{-1} = H_i	
 		\]
-		et donc on conclut que $gP_ig^{-1}$ et $P_i$ sont tous deux des $p_i$-sous-groupes de Sylow de $H_i$. Par le \autoref{thm: Deuxième théorème de Sylow}, il existe $h \in H$ tel que
+		et donc on conclut que $gP_ig^{-1}$ et $P_i$ sont tous deux des $p_i$-sous-groupes de Sylow de $H_i$. Par le \autoref{thm: Deuxième théorème de Sylow}, il existe $h \in H_i$ tel que
 		\[
-		g P_i g^{-1}m = h P_i h^{-1} \times (h^{-1} g) P_i = P_i (h^{-1} g)
+		g P_i g^{-1} = h P_i h^{-1} \implies (h^{-1} g) P_i = P_i (h^{-1} g)
 		\]
-		ce qui implique que $h^{-1} g \in H_i$ et donc que $g_i \in H_i$. Cela contredit le fait que $g_i \in N_G(H_i) - H_i$.
+		ce qui implique que $h^{-1} g \in H_i$ et donc que $g \in H_i$. Cela contredit le fait que $g \in N_G(H_i) - H_i$.
 		\item[$"\impliedby :"$] Conséquence immédiate du fait que si $P$ et $Q$ sont nilpotents alors
 		\[
 		P \times Q
 		\]
-		l'est aussi, ainsi que de la \autoref{prop: tout p-goupe fini est nilpotent}.
+		l'est aussi, ainsi que de la \autoref{prop: Tout p-groupe fini est nilpotent}.
 	\end{enumerate}
 }
