@@ -1,6 +1,10 @@
 \documentclass[10pt, a4paper]{book}
 \usepackage{lmodern}
 
+%Index (chargé avant hyperref pour avoir des liens cliquables)
+\usepackage{imakeidx}
+
+
 %Implémentation du préambule
 \input{../shared/preamble}
 
@@ -9,8 +13,8 @@
 \newcommand{\nomprof}{Hairer Martin}
 \newcommand{\identification}{MATH-220}
 
-
-
+\makeindex[name=index-probas, intoc, title=Index]
+\AtBeginDocument{\let\indexorig\index\renewcommand{\index}{\indexorig[index-probas]}}
 
 \begin{document}
 	\input{../shared/titlepage}
@@ -32,6 +36,6 @@
 	\include{chapitres/chapitre-4}
 	\include{chapitres/chapitre-5}
 	
-	
-	
+	\printindex[index-probas]
+		
 \end{document}

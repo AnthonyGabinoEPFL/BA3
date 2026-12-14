@@ -2,47 +2,47 @@
 
 \lecture{8 septembre}
 \section{Définition mathématique d'un espace de probabilité}
-\begin{definition}[Espace de probabilité] \label{def: Espaca de probabilité}
-	Un \textbf{espace de probabilité} est triplet $(\Omega, \F, \P)$ où
+\begin{definition}[Espace de probabilité] \label{def: Espace de probabilité}
+	Un \textbf{espace de probabilité}\index{espace de probabilité} est un triplet $(\Omega, \F, \P)$ où
 	\begin{enumerate}
-		\item $\Omega$  est un ensemble 
+		\item $\Omega$  est un ensemble
 		\item $\F$ est un sous-ensemble de $\mathcal P(\Omega)$ satisfaisant
 		\begin{enumerate}
 			\item $\emptyset \in \F$
 			\item Si $A \in \F$, alors $A^c \in \F$
 			\item Si $A_1, A_2, \ldots \in \F$ alors $\bigcup_{i \geqslant 1} A_i  \in \F$
 		\end{enumerate}
-		$\F$ est appelé \textbf{collection des événements} ou $\textbf{$\sigma$-algèbre}$ et tout $A \in \F$ est appelé un \textbf{événement}.
+		$\F$ est appelé \textbf{collection des événements} ou \textbf{$\sigma$-algèbre}\index{sigma-algebre@$\sigma$-algèbre} et tout $A \in \F$ est appelé un \textbf{événement}\index{evenement@événement}.
 		\item Et finalement, on a une fonction $\P : \F \to [0,1]$ satisfaisant $\P(\Omega) = 1$ et pour $A_1, A_2, \ldots \in \F$ deux à deux disjoints alors
-		\begin{equation} \label{eq: sigma additivité}
+		\begin{equation} \label{eq: sigma-additivité}
 		\P\bigg( \bigcup_{i \geqslant 1} A_i \bigg) = \sum_{i \geqslant 1} \P(A_i)
 		\end{equation}
-		Une telle fonction $\P$ est appelé \textbf{mesure de probabilité}.
-		
+		Une telle fonction $\P$ est appelée \textbf{mesure de probabilité}\index{mesure de probabilité}\index{sigma-additivite@$\sigma$-additivité}.
+
 	\end{enumerate}
-	
+
 \end{definition}
 
-\begin{remarque}
-	Implicitement si on spécifie pas la $\sigma$-algèbre d'un ensemble $\Omega$ alors on parlera toujours de la $\sigma$-algèbre \textbf{Borélienne} qui est la $\sigma$-algèbre engendrée par tous les ouverts de $\Omega$. 
+\begin{remarque}[$\sigma$-algèbre borélienne] \label{rmq: Sigma-algèbre borélienne par défaut}
+	Implicitement, si on ne spécifie pas la $\sigma$-algèbre d'un ensemble $\Omega$, alors on parlera toujours de la $\sigma$-algèbre \textbf{borélienne}\index{sigma-algebre@$\sigma$-algèbre!borélienne} qui est la $\sigma$-algèbre engendrée par tous les ouverts de $\Omega$.
 \end{remarque}
 
 \lecture{15 septembre}
-\section{Quelquess propriétés basiques d'un espace de probabilité}
+\section{Quelques propriétés basiques d'un espace de probabilité}
 
-\begin{proposition}
-	Pour n'importe quelle séquence d'événement $E_1 \supset E_2 \supset \ldots$ avec $\bigcap_{i \geqslant 1} E_i = \emptyset$, alors on a 
+\begin{proposition}[Continuité et $\sigma$-additivité] \label{prop: Continuité de la mesure et sigma-additivité}
+	Pour n'importe quelle suite d'événements $E_1 \supset E_2 \supset \ldots$ avec $\bigcap_{i \geqslant 1} E_i = \emptyset$, on a
 	\[
-	\P (E_i) \underset{i \to \infty}{\longrightarrow}  0 
+	\P (E_i) \underset{i \to \infty}{\longrightarrow}  0
 	\]
-	si et seulement si on a la \hyperref[eq: sigma additivité]{$\sigma$-additivité}.
+	si et seulement si on a la \hyperref[eq: sigma-additivité]{$\sigma$-additivité}.\index{continuité de la mesure}
 \end{proposition}
 
-\prf{Supposons qu'on ait que $A_j \cap A_i = \emptyset$ pour tout $i \neq j$. Alors on pose $A = \bigcup_{i\geqslant i} A_i$, alors on pose
+\prf{Supposons qu'on ait $A_j \cap A_i = \emptyset$ pour tout $i \neq j$. On pose $A = \bigcup_{i\geqslant 1} A_i$, puis
 	\[
 	E_0 = A \et E_n = A \backslash \bigg(\bigcup_{i=1}^n A_i \bigg)
 	\]
-	Donc par hypothèse 
+	Donc par hypothèse
 	\[
 	\lim_{n \to \infty} \P(E_n) = 0
 	\]
@@ -50,43 +50,43 @@
 	\[
 	\P(E_n) = \P(A) - \sum_{i=1}^n \P(A_i)
 	\]
-	et donc par limite on a bien
+	et donc par passage à la limite on a bien
 	\[
-	\P(A) = \sum_{i \geqslant 1}^\infty \P(A_i)
+	\P(A) = \sum_{i \geqslant 1} \P(A_i)
 	\]
 	La réciproque est analogue.
 }
 
-\begin{proposition}
-	Si $\Omega$ est dénombrable %\footnote{on peut rajouter comme hypothèse supplémentaire que pour tout $x \in \Omega$ il existe $E \in \F$ tel que $x \in E$ et $E$ est fini.} 
-	et $\F$ est une $\sigma$-algèbre alors il existe $E_1, E_2, \ldots$ dans $\F$ deux à deux disjoints tel que pour tout $E \in \F$	on peut écrire,
+\begin{proposition}[Atomes d'une $\sigma$-algèbre sur un ensemble dénombrable] \label{prop: Atomes d'une sigma-algèbre sur un ensemble dénombrable}
+	Si $\Omega$ est dénombrable %\footnote{on peut rajouter comme hypothèse supplémentaire que pour tout $x \in \Omega$ il existe $E \in \F$ tel que $x \in E$ et $E$ est fini.}
+	et $\F$ est une $\sigma$-algèbre, alors il existe $E_1, E_2, \ldots$ dans $\F$ deux à deux disjoints tels que pour tout $E \in \F$	on peut écrire
 	\[
 	E = \bigcup_{i \in I_E} E_i
 	\]
 \end{proposition}
 
-\prf{Soit $x \in \Omega$ alors on pose
+\prf{Soit $x \in \Omega$, on pose
 	\[
 	E_x = \bigcap \{ E \in \F \mid x \in E\} \in \F
 	\]
-	On a que si $x,y \in \Omega$ alors soit $E_x = E_y$ soit $E_x \cap E_y = \emptyset$. Ainsi soit $E \in \F$ quelconque, on se demande si 
+	On a que si $x,y \in \Omega$ alors soit $E_x = E_y$ soit $E_x \cap E_y = \emptyset$. Ainsi, soit $E \in \F$ quelconque, on se demande si
 	\[
 	E = \bigcup_{x \in E} E_x
 	\]
-	Si c'était faux alors il existe $x,y$ tel que $y \in E_x$ mais $y \not \in E$. Alors cela contredirait la minimalité de $E_x$ ce qui est absurde.
+	Si c'était faux, alors il existerait $x,y$ tels que $y \in E_x$ mais $y \not \in E$. Cela contredirait la minimalité de $E_x$, ce qui est absurde.
 }
 
 \lecture{22 septembre}
 \section{Variable aléatoire}
 \begin{definition}[Variable aléatoire] \label{def: Variable aléatoire}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité. On dit qu'un fonction $X : \Omega \to \R$ est une \textbf{variable aléatoire} si
+	Soit $(\Omega, \F, \P)$ un espace de probabilité. On dit qu'une fonction $X : \Omega \to \R$ est une \textbf{variable aléatoire}\index{variable aléatoire} si
 	\[
 	\forall a < b \in \R, \quad X^{-1}(]a,b[) := \{ \omega \in \Omega \mid X(\omega) \in ]a,b[\} \in \F
 	\]
 \end{definition}
 
-\begin{theoreme}
-	Soit $X : \Omega \to \R$ une fonction, alors $X$ est un variable aléatoire si et seulement si
+\begin{theoreme}[Caractérisation des variables aléatoires] \label{thm: Caractérisation des variables aléatoires par les demi-droites}
+	Soit $X : \Omega \to \R$ une fonction, alors $X$ est une variable aléatoire si et seulement si
 	\[
 	\forall b \in \R, \quad \{ X < b \} := \{ \omega \in \Omega \mid X(\omega) < b\} \in \F
 	\]
@@ -100,55 +100,55 @@
 	\[
 	X^{-1}(]a,b[) = \{X > a \}\cap \{X < b\} \in \F
 	\]
-	Ainsi $X$ est bien une variable aléatoire. Réciproquement supposons que $X$ soit un variable aléatoire on a
+	Ainsi $X$ est bien une variable aléatoire. Réciproquement, supposons que $X$ soit une variable aléatoire, on a
 	\[
 	\{X < b\} = \bigcup_{n \geqslant 1} X^{-1}(]b-n, b[) \in \F
 	\]
 }
 
 \subsection{Loi d'une variable aléatoire}
-On se demande maintenant comment comparer deux variables aléatoire $X, Y$. Premièrement on remarque que
-\begin{lemme}
+On se demande maintenant comment comparer deux variables aléatoires $X, Y$. Premièrement on remarque que
+\begin{lemme}[Loi d'une variable aléatoire] \label{lem: Loi d'une variable aléatoire}
 	Soit $(\Omega, \F, \P)$ un espace de probabilité et $X : \Omega \to \R$ une variable aléatoire, alors on définit la mesure de probabilité $\P_X$ induite sur $(\R, \F_B)$ par
 	\[
-	\forall F \in \F_B \footnote{$\F_B$ désigne la plus petite $\sigma$-algèbre de $\Rn$ qui contient tout les ouverts et qu'on appelle généralement \textbf{tribu de Borel}}, \quad \P_X(F) := \P(X^{-1}(F))
+	\forall F \in \F_B \footnote{$\F_B$ désigne la plus petite $\sigma$-algèbre de $\R$ qui contient tous les ouverts et qu'on appelle généralement \textbf{tribu de Borel}\index{tribu de Borel}.}, \quad \P_X(F) := \P(X^{-1}(F))
 	\]
-	Cette mesure de probabilité $\P_X$ est appelé \textbf{loi (ou distribution) d'un variable aléatoire} $X$.
+	Cette mesure de probabilité $\P_X$ est appelée \textbf{loi (ou distribution) de la variable aléatoire} $X$.\index{loi d'une variable aléatoire}
 \end{lemme}
 
 \prf{On doit montrer qu'il s'agit bien d'une mesure de probabilité,
 	 \begin{enumerate}
 	 	\item On a $\P_X(\R) = \P(X^{-1}(\R)) = \P(\Omega) = 1$.
-	 	\item De la même manière $\forall F \in F_B, \quad \P(X^{-1}(F)) \in [0,1]$
-	 	\item Et finalement il reste l'additivité, ainsi soit $F_1, F_2, \ldots \in \F_B$ deux à deux disjoints, alors
+	 	\item De la même manière $\forall F \in \F_B, \quad \P(X^{-1}(F)) \in [0,1]$
+	 	\item Et finalement il reste l'additivité, ainsi soient $F_1, F_2, \ldots \in \F_B$ deux à deux disjoints, alors
 	 	\[
 	 	\P_X \bigg( \bigcup_{i \geqslant 1} F_i \bigg) = \P \bigg( X^{-1} \bigg( \bigcup_{i \geqslant 1} F_i \bigg)\bigg) = \P \bigg( \bigcup_{i \geqslant 1} X^{-1} (F_i) \bigg) = \sum_{i \geqslant 1} \P(X^{-1} (F_i)) = \sum_{i \geqslant 1} \P_X(F_i)
 	 	\]
 	 \end{enumerate}
 }
 
-\begin{definition}
-	Soit $X, Y$ deux variables aléatoires, alors on dit que $X$ et $Y$ sont \textbf{égales en loi (equal in law)}, noté $X \sim Y$ si
+\begin{definition}[Égalité en loi, partout, presque partout] \label{def: Égalité en loi, partout et presque partout}
+	Soient $X, Y$ deux variables aléatoires, alors on dit que $X$ et $Y$ sont \textbf{égales en loi (equal in law)}\index{egalite@égalité!en loi}, noté $X \sim Y$ si
 	\[
 	\forall E \in \F_B, \quad \P_X(E) = \P_Y(E)
 	\]
-	Mais cette notion est relativement faible, c'est pour ça que l'on a deux autres notions de comparaison. 
-	Ainsi, soit $X, Y : \Omega \to \R$ deux variables aléatoires définit, alors on dit que $X$ et $Y$ sont \textbf{partout égale (everywhere equal)} si
+	Mais cette notion est relativement faible, c'est pour ça que l'on a deux autres notions de comparaison.
+	Ainsi, soient $X, Y : \Omega \to \R$ deux variables aléatoires, alors on dit que $X$ et $Y$ sont \textbf{partout égales (everywhere equal)}\index{egalite@égalité!partout} si
 	\[
 	\forall \omega \in \Omega, \quad  X(\omega) = Y(\omega)
 	\]
-	Similairement on dit que $X$ et $Y$ sont \textbf{égale presque partout (almost surely equal)} si
+	Similairement on dit que $X$ et $Y$ sont \textbf{égales presque partout (almost surely equal)}\index{egalite@égalité!presque partout} si
 	\[
 	\P(\{ \omega \in \Omega \mid X(\omega) = Y(\omega)\}) = 1
 	\]
 \end{definition}
 
-\begin{remarque}
-	Il est claire qu'être partout égale implique d'être égale presque partout, mais la réciproque est fausse. De même, il est claire qu'être égale en loi n'implique pas d'être égale presque partout. Et finalement
+\begin{remarque}[Comparaison des notions d'égalité] \label{rmq: Comparaison des notions d'égalité}
+	Il est clair qu'être partout égales implique d'être égales presque partout, mais la réciproque est fausse. De même, il est clair qu'être égales en loi n'implique pas d'être égales presque partout. Et finalement :
 \end{remarque}
 
-\begin{theoreme}
-	Soit $X,Y : \Omega \to \R$ égale presque partout, alors elles sont égale en loi.
+\begin{theoreme}[Presque partout implique en loi] \label{thm: Égalité presque partout implique égalité en loi}
+	Soient $X,Y : \Omega \to \R$ égales presque partout, alors elles sont égales en loi.
 \end{theoreme}
 \begin{figure}[H]
 	\centering

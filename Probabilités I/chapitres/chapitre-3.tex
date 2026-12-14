@@ -1,10 +1,10 @@
-\chapter{Variable et vecteurs aléatoires}
+\chapter{Variables et vecteurs aléatoires}
 
 \lecture{27 octobre}
 
-\section{Fonction de répartition (CDF) d'un variable aléatoire}
-\begin{definition}
-	On dit qu'un fonction $f : \R \to [0,1]$ est un \textbf{fonction de répartition (CDF)} si elle satisfait les conditions suivantes
+\section{Fonction de répartition (CDF) d'une variable aléatoire}
+\begin{definition}[Fonction de répartition] \label{def: Fonction de répartition}
+	On dit qu'une fonction $F : \R \to [0,1]$ est une \textbf{fonction de répartition (CDF)}\index{fonction de répartition} si elle satisfait les conditions suivantes
 	\begin{enumerate}
 		\item $F$ est croissante
 		\item $F(x) \underset{x \to -\infty}{\to} 0$ et $F(x) \underset{x \to \infty}{\to} 1$
@@ -12,75 +12,67 @@
 	\end{enumerate}
 \end{definition}
 
-\begin{proposition}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité et soit $X$ un variable aléatoire, alors la fonction
+\begin{proposition}[CDF d'une variable aléatoire] \label{prop: La CDF d'une variable aléatoire est une fonction de répartition}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité et soit $X$ une variable aléatoire, alors la fonction
 	\[
 	F_X(x) := \P_X(]-\infty,x])
 	\]
-	est un fonction de répartition (CDF).
+	est une fonction de répartition (CDF).
 \end{proposition}
 
-\prf{On pose $F_X(x) = \P(X \in ]-\infty, x])$. Alors comme $]-\infty, x] \subset ]-\infty, y]$ pour tout $x \leqslant y$, alors basiquement la $F_X$ est croissante puisque on sait que 
+\prf{On pose $F_X(x) = \P(X \in ]-\infty, x])$. Alors comme $]-\infty, x] \subset ]-\infty, y]$ pour tout $x \leqslant y$, $F_X$ est croissante puisqu'on sait que
 	\[
 	A_1 \subset A_2 \implies \P(A_1) \leqslant \P(A_2)
 	\]
-	Au niveau de la continuité, soit $(x_n)_{n \geqslant 1}$ une suite dans $[x, \infty[$ convergente vers $x$. Alors on pose
+	Au niveau de la continuité à droite, comme $F_X$ est croissante, il suffit de considérer une suite $(x_n)_{n \geqslant 1}$ décroissante dans $[x, \infty[$ convergente vers $x$. On pose alors
 	\[
-	A_n = \bigcap_{1 \leqslant k \leqslant n} ]-\infty, x_k]
+	A_n = ]-\infty, x_n]
 	\]
-	On naturellement $\bigcap_{n \geqslant 1} A_n = ]-\infty, x]$. Par continuité de $\P$, on a
+	Les $A_n$ forment une suite décroissante d'ensembles et on a naturellement $\bigcap_{n \geqslant 1} A_n = ]-\infty, x]$. Par continuité de $\P_X$, on a donc
 	\[
-	\P_X(A_n) \to \P_X(]-\infty, x])
+	F_X(x_n) = \P_X(A_n) \to \P_X(]-\infty, x]) = F_X(x)
 	\]
-	mais comme $x_n \to x$, alors pour $n$ assez grand on a 
-	\[
-	F_X(x) \leqslant F_X(x_n) \leqslant \P_X(A_{m_m})
-	\]
-	et donc par le théorème des gendarmes on conclut bien que
-	\[
-	F_X(x_n) \to F_X(x)
-	\]
-	d'où la continuité.
+	d'où la continuité à droite.
 }
 
 
-\begin{theoreme}
+\begin{theoreme}[Correspondance entre CDF et lois] \label{thm: Correspondance entre fonctions de répartition et lois}
 	Toute fonction de répartition $F$ donne lieu à une \emph{unique} loi de variable aléatoire $X$ de sorte que
 	\[
 	F_X(x) = \P_X(]-\infty, x])
 	\]
-	En d'autres termes les CDF sont en correspondances avec les mesures de probabilités $\P$ sur $(\R, \F_B)$.
+	En d'autres termes, les CDF sont en correspondance avec les mesures de probabilité $\P$ sur $(\R, \F_B)$.
 \end{theoreme}
 
-\prf{On admet le cas générale, on va juste faire une esquisse de comment un peut construire une variable aléatoire $X$ en utilisant l'intervalle $[0,1]$ muni de la mesure uniforme. Dans ce but, pour $F$ une CDF, on définit $X_F : [0,1] \to \R$ comme
+\prf{On admet le cas général, on va juste faire une esquisse de comment on peut construire une variable aléatoire $X$ en utilisant l'intervalle $[0,1]$ muni de la mesure uniforme. Dans ce but, pour $F$ une CDF, on définit $X_F : [0,1] \to \R$ comme
 	\[
 	X_F(y) := \inf\{ x \in \R \mid F(x) > y\}
 	\]
 	Alors $X_F$ est clairement croissante et donc mesurable. Et donc $X_F$ est une variable aléatoire. Mais
 	\[
-	\P_U(\{y \mid X_F(y) < x \}) = \P_u(\{y \mid \inf\{\mid z \in \R \mid F(z) > y\} \leqslant x \})) = \P_U(]0,F(X)]) = F(x)
+	\P_U(\{y \mid X_F(y) \leqslant x \}) = \P_U(\{y \mid \inf\{ z \in \R \mid F(z) > y\} \leqslant x \}) = \P_U(]0,F(x)]) = F(x)
 	\]
-	et donc $F$ est bien une fonction de répartition induit par la variable aléatoire $X_F$. 
+	et donc $F$ est bien la fonction de répartition induite par la variable aléatoire $X_F$.
 }
 
-\begin{lemme}
-	Soit $X$ une variable aléatoire sur un espace de probabilité $(\Omega, \F, \P)$ et $F_X$ la CDF induite, alors pour tout $x < y\in \R$,
+\begin{lemme}[Probabilités calculées à partir de la CDF] \label{lem: Probabilités calculées à partir de la CDF}
+	Soit $X$ une variable aléatoire sur un espace de probabilité $(\Omega, \F, \P)$ et $F_X$ la CDF induite, alors pour tous $x < y\in \R$,
 	\begin{enumerate}
 		\item $\P(X < x) = F_X(x^-)$
 		\item $\P(X > x) = 1 - F_X(x)$
 		\item $\P(X \in ]x,y[) = F_X(y^-) - F_X(x)$
 		\item $\P(X = x) = F_X(x) - F_X(x^-)$
-	\end{enumerate}	
+	\end{enumerate}
 \end{lemme}
 
-\begin{definition}
-	Un variable aléatoire est dite \textbf{discrète} si sa CDF $F_X$ est constante par morceaux avec un nombre au plus dénombrable de saut. Est dite \textbf{continue} si sa CDF $F_X$ est continue.
+\begin{definition}[Variable aléatoire discrète, continue] \label{def: Variable aléatoire discrète et continue}
+	Une variable aléatoire est dite \textbf{discrète}\index{variable aléatoire!discrète} si sa CDF $F_X$ est constante par morceaux avec un nombre au plus dénombrable de sauts. Elle est dite \textbf{continue}\index{variable aléatoire!continue} si sa CDF $F_X$ est continue.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}[Caractérisation des v.a.\ discrètes et continues] \label{prop: Caractérisation des variables aléatoires discrètes et continues}
 	Soit $X$ une variable aléatoire, alors
 	\begin{enumerate}
-		\item $X$ est discrète si et seulement si il existe un ensemble dénombrable $S \subset \Rn$ tel que
+		\item $X$ est discrète si et seulement si il existe un ensemble dénombrable $S \subset \R$ tel que
 		\[
 		\P(X \in S) = \P_X(S) = 1
 		\]
@@ -92,90 +84,90 @@
 \end{proposition}
 
 \lecture{3 novembre}
-\section{Exemples de variable aléatoire discrète}
+\section{Exemples de variables aléatoires discrètes}
 
-\begin{exemple} Les exemples les plus importantes sont
+\begin{exemple}[Lois discrètes usuelles] \label{ex: Lois discrètes usuelles} Les exemples les plus importants sont
 	\begin{enumerate}
-		\item Soit $p \in [0,1]$. Une variable aléatoire $X : \Omega \to \{0,1\}$ suit la \textbf{loi de Bernoulli de paramètre} $p$, notée $X \sim \B (p)$ si,
+		\item Soit $p \in [0,1]$. Une variable aléatoire $X : \Omega \to \{0,1\}$ suit la \textbf{loi de Bernoulli de paramètre} $p$\index{loi!de Bernoulli}, notée $X \sim \B (p)$ si
 		\[
 		\P(X = 1) = p \et \P(X = 0) = 1 -p
 		\]
-		
-		\item Soit $S$ un ensemble fini de cardinal $n$. Une variable aléatoire $X : \Omega \to S$ suit une \textbf{loi uniforme} sur $S$, notée $X \sim \mathcal U(S)$ si
+
+		\item Soit $S$ un ensemble fini de cardinal $n$. Une variable aléatoire $X : \Omega \to S$ suit une \textbf{loi uniforme}\index{loi!uniforme discrète} sur $S$, notée $X \sim \mathcal U(S)$ si
 		\[
 		\forall x \in S, \quad \P(X = x) = \frac1n
 		\]
 		\item Soit $n \in \mathbb{N}^*$ et $p \in [0, 1]$. Une variable aléatoire
-		$X : \Omega \to \llbracket 0, n \rrbracket$ suit la \textbf{loi binomiale}
+		$X : \Omega \to \llbracket 0, n \rrbracket$ suit la \textbf{loi binomiale}\index{loi!binomiale}
 		de paramètres $n$ et $p$, notée $X \sim \mathcal{B}(n, p)$, si
 		\[
 		\forall k \in \llbracket 0, n \rrbracket, \quad
 		\mathbb{P}(X = k) = \binom{n}{k}\, p^k (1-p)^{n-k}.
 		\]
 		\item Soit $p \in \, ]0, 1]$. Une variable aléatoire $X : \Omega \to \mathbb{N}^*$
-		suit la \textbf{loi géométrique} de paramètre $p$, notée
+		suit la \textbf{loi géométrique}\index{loi!géométrique} de paramètre $p$, notée
 		$X \sim \mathcal{G}(p)$, si
 		\[
 		\forall k \in \mathbb{N}^*, \quad
 		\mathbb{P}(X = k) = (1-p)^{k-1}\, p.
 		\]
-		\begin{lemme}
-			On dit qu'un variable aléatoire	$X$ prenant des valeurs dans $\N$ est \textbf{sans mémoire} si pour tout $k,l \in \N$,
+		\begin{lemme}[Absence de mémoire de la loi géométrique] \label{lem: Absence de mémoire de la loi géométrique}
+			On dit qu'une variable aléatoire	$X$ prenant des valeurs dans $\N$ est \textbf{sans mémoire}\index{absence de mémoire} si pour tous $k,l \in \N$,
 			\[
 			\P(X > k + l \mid X > k) = \P(X > l)
 			\]
 			Toute variable aléatoire géométrique est sans mémoire, et dans les faits ce sont les seuls exemples de variables aléatoires prenant des valeurs dans $\N$ sans mémoire.
 		\end{lemme}
 		\item Soit $\lambda > 0$. Une variable aléatoire $X : \Omega \to \mathbb{N}$
-		suit la \textbf{loi de Poisson} de paramètre $\lambda$, notée
+		suit la \textbf{loi de Poisson}\index{loi!de Poisson} de paramètre $\lambda$, notée
 		$X \sim \mathcal{P}(\lambda)$, si
 		\[
 		\forall k \in \mathbb{N}, \quad
 		\mathbb{P}(X = k) = e^{-\lambda}\, \frac{\lambda^k}{k!}.
 		\]
-		\begin{lemme}
-			Si on considère la distribution binomial $\B(n, \lambda/n))$. Alors 
+		\begin{lemme}[Approximation de la loi binomiale par la loi de Poisson] \label{lem: Approximation de la loi binomiale par la loi de Poisson}
+			Si on considère la distribution binomiale $\B(n, \lambda/n)$, alors
 			\[
 			\B(n, \lambda/n) \underset{n \to \infty}{\longrightarrow} \mathcal P(\lambda)
 			\]
-			Dans le sens où pour tout $k \in \N$, on a
+			dans le sens où pour tout $k \in \N$, on a
 			\[
 			\P(\B(n, \lambda/n) = k) \to e^{-\lambda}\, \frac{\lambda^k}{k!}
 			\]
 		\end{lemme}
-		
+
 		\prf{Par définition, pour $n \in \N$ et $k \in \N$, on a
 			\[
-			\P(\B(n, \lambda/n) = k) = \binom{n}{k} \frac{\lambda^k}{n^k} \left(1 - \lambda\right)^{n-k} \to e^{-\lambda} \frac{\lambda^k}{k!}
+			\P(\B(n, \lambda/n) = k) = \binom{n}{k} \frac{\lambda^k}{n^k} \left(1 - \frac{\lambda}{n}\right)^{n-k} \to e^{-\lambda} \frac{\lambda^k}{k!}
 			\]
 		}
-		
-		\begin{lemme}
-			Soit $X_1 \sim \mathcal P(\lambda)$ et $X_2 \sim \mathcal P(\lambda_2)$ alors
+
+		\begin{lemme}[Somme de lois de Poisson] \label{lem: Somme de deux lois de Poisson}
+			Soient $X_1 \sim \mathcal P(\lambda_1)$ et $X_2 \sim \mathcal P(\lambda_2)$ indépendantes, alors
 			\[
 			X_1 + X_2 \sim \mathcal P(\lambda_1 + \lambda_2)
 			\]
 		\end{lemme}
 	\end{enumerate}
-	
+
 \end{exemple}
 
 \section{Variables aléatoires continues}
 
 Une variable aléatoire $X$ est \emph{continue} si $F_X$ n'a pas de sauts ; on a alors $\mathbb{P}(X = x) = 0$ pour tout $x \in \mathbb{R}$.
 
-\begin{definition}[Densité]\label{def:densite}
-	Soit $f_X : \mathbb{R} \to [0,\infty)$ intégrable avec $\int_{\mathbb{R}} f_X(x)\,dx = 1$. On dit que $X$ a pour densité $f_X$ si
+\begin{definition}[Densité] \label{def: Densité d'une variable aléatoire}
+	Soit $f_X : \mathbb{R} \to [0,\infty)$ intégrable avec $\int_{\mathbb{R}} f_X(x)\,dx = 1$. On dit que $X$ a pour \textbf{densité}\index{densité} $f_X$ si
 	\[
 	F_X(t) = \int_{-\infty}^{t} f_X(x)\,dx \qquad \forall t \in \mathbb{R}.
 	\]
 \end{definition}
 
-\begin{remarque}
+\begin{remarque}[Variables continues sans densité] \label{rmq: Variables aléatoires continues sans densité}
 	Il existe des variables aléatoires continues sans densité.
 \end{remarque}
 
-\begin{proposition}\label{prop:proprietes-densite}
+\begin{proposition}[Propriétés de la densité] \label{prop: Propriétés de la densité}
 	Soit $X$ de densité $f_X$.
 	\begin{enumerate}
 		\item $F_X$ ainsi définie est une fonction de répartition ; deux v.a.\ de même densité ont même loi.
@@ -190,36 +182,36 @@ Une variable aléatoire $X$ est \emph{continue} si $F_X$ n'a pas de sauts ; on a
 
 \subsection{Exemples}
 
-\begin{exemple}[Loi uniforme sur {$[a,b]$}]
-	$U \sim U_{[a,b]}$ a pour densité $f_U(x) = \frac{1}{b-a}\mathbf{1}_{[a,b]}(x)$.
-	Sur $[0,1]$ : $F_U(x) = \mathbf{1}_{x \geq 0}\min\{x,1\}$, et $\mathbb{P}_U$ est la mesure de Lebesgue sur $[0,1]$.
+\begin{exemple}[Loi uniforme sur {$[a,b]$}] \label{ex: Loi uniforme continue}
+	$U \sim U_{[a,b]}$ a pour densité $f_U(x) = \frac{1}{b-a}\mathbbm{1}_{[a,b]}(x)$.\index{loi!uniforme continue}
+	Sur $[0,1]$ : $F_U(x) = \mathbbm{1}_{x \geq 0}\min\{x,1\}$, et $\mathbb{P}_U$ est la mesure de Lebesgue sur $[0,1]$.
 \end{exemple}
 
-\begin{exemple}[Loi exponentielle]
-	Pour $\lambda > 0$, $X \sim \mathrm{Exp}(\lambda)$ a pour densité $f_X(x) = \lambda e^{-\lambda x}\mathbf{1}_{x \geq 0}$.
+\begin{exemple}[Loi exponentielle] \label{ex: Loi exponentielle}
+	Pour $\lambda > 0$, $X \sim \mathrm{Exp}(\lambda)$ a pour densité $f_X(x) = \lambda e^{-\lambda x}\mathbbm{1}_{x \geq 0}$.\index{loi!exponentielle}
 	C'est l'analogue continu de la loi géométrique (temps d'attente).
 \end{exemple}
 
-\begin{proposition}[Absence de mémoire]\label{prop:sans-memoire}
-	Une v.a.\ continue $X$ avec $\mathbb{P}(X>0)=1$ est \emph{sans mémoire} si
+\begin{proposition}[Absence de mémoire de la loi exponentielle] \label{prop: Absence de mémoire de la loi exponentielle}
+	Une v.a.\ continue $X$ avec $\mathbb{P}(X>0)=1$ est \emph{sans mémoire}\index{absence de mémoire} si
 	$\mathbb{P}(X > x + y \mid X > y) = \mathbb{P}(X > x)$ pour tous $x, y > 0$.
 	La loi exponentielle est sans mémoire, et c'est la seule loi continue sans mémoire.
 \end{proposition}
 
-\begin{exemple}[Loi gaussienne]
-	Pour $\mu \in \mathbb{R}$, $\sigma > 0$, $N \sim \mathcal{N}(\mu,\sigma^2)$ a pour densité
+\begin{exemple}[Loi gaussienne] \label{ex: Loi gaussienne}
+	Pour $\mu \in \mathbb{R}$, $\sigma > 0$, $N \sim \mathcal{N}(\mu,\sigma^2)$ a pour densité\index{loi!gaussienne}
 	\[
 	f_N(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\Big(-\frac{(x-\mu)^2}{2\sigma^2}\Big).
 	\]
-	$\mathcal{N}(0,1)$ est la \emph{gaussienne standard}. Sa fonction de répartition $\Phi_{\mu,\sigma^2}$ n'a pas de forme explicite.
+	$\mathcal{N}(0,1)$ est la \emph{gaussienne standard}\index{loi!gaussienne!standard}. Sa fonction de répartition $\Phi_{\mu,\sigma^2}$ n'a pas de forme explicite.
 \end{exemple}
 
-\begin{lemme}\label{lem:gauss-affine}
+\begin{lemme}[Transformation affine d'une gaussienne] \label{lem: Transformation affine d'une gaussienne}
 	Si $X \sim \mathcal{N}(0,1)$, alors $\sigma X + \mu \sim \mathcal{N}(\mu,\sigma^2)$.
 \end{lemme}
 
-\begin{theoreme}[TCL, version informelle]\label{thm:tcl-informel}
-	Soient $X_1, X_2, \dots$ i.i.d., symétriques ($X_i$ et $-X_i$ ont même loi) et bornées, et $S_n = \sum_{i=1}^n X_i$. Alors pour tout intervalle $(a,b)$,
+\begin{theoreme}[TCL, version informelle] \label{thm: Théorème central limite (version informelle)}
+	Soient $X_1, X_2, \dots$ i.i.d., symétriques ($X_i$ et $-X_i$ ont même loi) et bornées, et $S_n = \sum_{i=1}^n X_i$. Alors pour tout intervalle $(a,b)$,\index{théorème central limite}
 	\[
 	\mathbb{P}\Big(\tfrac{S_n}{\sqrt{n}} \in (a,b)\Big) \xrightarrow[n\to\infty]{} \mathbb{P}(N \in (a,b)),
 	\]
@@ -229,26 +221,26 @@ Une variable aléatoire $X$ est \emph{continue} si $F_X$ n'a pas de sauts ; on a
 \lecture{10 novembre}
 \section{Vecteurs aléatoires}
 
-\begin{definition}
-	Soit $(\Omega,\mathcal F, \mathbb P)$ un espace de probabilité. On dit que $(X_1, \ldots, X_n)$ est un \textbf{vecteur aléatoire} si et seulement si chacun des $X_i$ est une variable aléatoire. La loi $\P_{X_i}$ de chaque variable aléatoire $X_i$ s'appelle sa \textbf{loi marginale}.
+\begin{definition}[Vecteur aléatoire et lois marginales] \label{def: Vecteur aléatoire et lois marginales}
+	Soit $(\Omega,\mathcal F, \mathbb P)$ un espace de probabilité. On dit que $(X_1, \ldots, X_n)$ est un \textbf{vecteur aléatoire}\index{vecteur aléatoire} si et seulement si chacun des $X_i$ est une variable aléatoire. La loi $\P_{X_i}$ de chaque variable aléatoire $X_i$ s'appelle sa \textbf{loi marginale}\index{loi!marginale}.
 \end{definition}
 
-\begin{lemme}
-	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire définit un espace de probabilité $(\Omega, \mathcal F, \mathbb P)$. Alors $(X_1,\ldots, X_n)$, vu comme un vecteur, est une variable aléatoire à valeurs dans $(\Rn, \F_{\mathcal B})$, c'est-à-dire que l'application
+\begin{lemme}[Loi conjointe] \label{lem: Loi conjointe d'un vecteur aléatoire}
+	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire défini sur un espace de probabilité $(\Omega, \mathcal F, \mathbb P)$. Alors $(X_1,\ldots, X_n)$, vu comme un vecteur, est une variable aléatoire à valeurs dans $(\Rn, \F_{\mathcal B})$, c'est-à-dire que l'application
 	\[
 	\omega \in (\Omega, \F) \mapsto (X_1(\omega), \ldots, X_n(\omega)) \in (\Rn, \mathcal F_{\mathcal B})
 	\]
-	est mesurable. En particulier, un vecteur aléatoire induit une mesure de probabilité $\P_{\overline X}$ sur $(\Rn, \F_{\B})$, appelé la \textbf{loi conjointe} du vecteur $\overline X$.
+	est mesurable. En particulier, un vecteur aléatoire induit une mesure de probabilité $\P_{\overline X}$ sur $(\Rn, \F_{\B})$, appelée la \textbf{loi conjointe}\index{loi!conjointe} du vecteur $\overline X$.
 \end{lemme}
 
 \prf{Elle dépasse le cadre de ce cours.}
 
 
-\begin{lemme}
+\begin{lemme}[Sommes et produits de composantes] \label{lem: Sommes et produits des composantes d'un vecteur aléatoire}
 	Soit $\overline X$ un vecteur aléatoire dans $\Rn$ et $\overline a$ un vecteur fixé quelconque de $\Rn$. Alors $\sum_{i=1}^n a_i X_i$ est une variable aléatoire. De même $\prod_{i=1}^n X_i$ est une variable aléatoire.
 \end{lemme}
 
-\prf{D'après ce que précède,  $\overline X$ est une application mesurable de $(\Omega, \F)$ vers $(\Rn, \F_{\B})$. Or désormais $\Phi : \Rn \to \R$ donnée par $\Phi(\overline x) = \sum_{i=1}^n a_i x_i$ est continue de $(\Rn, \tau_{\mathcal B})$ vers $(\Rn, \tau_{\mathcal B})$, et en particulier est mesurable. De plus, on vérifie directement que si 
+\prf{D'après ce qui précède,  $\overline X$ est une application mesurable de $(\Omega, \F)$ vers $(\Rn, \F_{\B})$. Or désormais $\Phi : \Rn \to \R$ donnée par $\Phi(\overline x) = \sum_{i=1}^n a_i x_i$ est continue de $(\Rn, \tau_{\mathcal B})$ vers $(\R, \tau_{\mathcal B})$, et en particulier est mesurable. De plus, on vérifie directement que si
 	\[
 	f_1 : (\Omega, \F) \to (\Omega_1, \F_1) \et f_2 : (\Omega_1, \mathcal F_1) \to (\Omega_2, \F_2)
 	\]
@@ -261,13 +253,13 @@ Une variable aléatoire $X$ est \emph{continue} si $F_X$ n'a pas de sauts ; on a
 
 \subsection{Fonction de répartition conjointe}
 
-\begin{definition}
-	Toute fonction $F : \Rn \to [0,1]$ est appelé \text{fonction de répartition conjointe} (CDF) si elle satisfait les conditions suivantes
+\begin{definition}[Fonction de répartition conjointe] \label{def: Fonction de répartition conjointe}
+	Toute fonction $F : \Rn \to [0,1]$ est appelée \textbf{fonction de répartition conjointe} (CDF)\index{fonction de répartition!conjointe} si elle satisfait les conditions suivantes
 	\begin{enumerate}
 		\item $F$ est non-décroissante en chacune de ses coordonnées,
-		\item $F(x_1, \ldots, x_n) \to 1$ lorsque tous $x_i \to \infty$,
+		\item $F(x_1, \ldots, x_n) \to 1$ lorsque tous les $x_i \to \infty$,
 		\item $F(x_1, \ldots, x_n) \to 0$ lorsqu'au moins un des $x_i \to - \infty$,
-		\item $F$ est continue à droite, dans le sens où pour toute suite $(x_{1,m}, \ldots, x_{n,m})_{m \geqslant 1}$ telle que pour tout $m \geqslant 1$, on sait
+		\item $F$ est continue à droite, dans le sens où pour toute suite $(x_{1,m}, \ldots, x_{n,m})_{m \geqslant 1}$ telle que pour tout $m \geqslant 1$, on ait
 		\[
 		x_{i,m} \geqslant x_i \et x_{i,m} \underset{m \to \infty}\to x_i
 		\]
@@ -282,38 +274,35 @@ Une variable aléatoire $X$ est \emph{continue} si $F_X$ n'a pas de sauts ; on a
 	\end{enumerate}
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}[CDF conjointe d'un vecteur aléatoire] \label{prop: La CDF conjointe d'un vecteur aléatoire est une fonction de répartition conjointe}
 	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire défini sur un espace de probabilité $(\Omega, \F, \P)$. Alors
 	\[
-	F_{\overline X} (x_1, \ldots, x_n) \coloneq \P_{\overline X} (X_1 \leqslant x_1, \ldots, X_n \leqslant x_n)
+	F_{\overline X} (x_1, \ldots, x_n) \coloneq \P (X_1 \leqslant x_1, \ldots, X_n \leqslant x_n)
 	\]
 	définit une fonction de répartition conjointe.
 \end{proposition}
 
 \prf{cf. série d'exo}
 
-\begin{theoreme}[Existence et unicité de vecteurs aléatoires via la CDF. conjointe]
+\begin{theoreme}[Existence et unicité de vecteurs aléatoires via la CDF conjointe] \label{thm: Existence et unicité de vecteurs aléatoires via la CDF conjointe}
 	Toute CDF conjointe	donne lieu à une loi conjointe unique d'un vecteur aléatoire.
 \end{theoreme}
 
-\begin{lemme}
-	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire défini sur un espace de probabilité $(\Omega, \F, \P)$. Alors on dit que $X_1, \ldots, X_n$ sont \textbf{mutuellement indépendantes} si et seulement si
+\begin{lemme}[Indépendance et CDF conjointe] \label{lem: Indépendance et CDF conjointe}
+	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire défini sur un espace de probabilité $(\Omega, \F, \P)$. Alors $X_1, \ldots, X_n$ sont \textbf{mutuellement indépendantes}\index{indépendance!et CDF conjointe} si et seulement si
 	\[
-	\forall \overline x = (x_1, \ldots, x_n) \in \Rn, \quad F_{\overline X} (x_1, \ldots, x_n) = F_{X_1}(x_1) \cdots F_{X_n}(x_n) 
+	\forall \overline x = (x_1, \ldots, x_n) \in \Rn, \quad F_{\overline X} (x_1, \ldots, x_n) = F_{X_1}(x_1) \cdots F_{X_n}(x_n)
 	\]
 \end{lemme}
 
-\begin{definition}
-	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire et soit $f_{\overline X}$ une fonction non-négative de $\Rn \to [0, \infty[$ d'intégrale totale égale à $1$. on dit que $f_{\overline X}$ est la densité conjointe de $\overline X$ si et seulement si, pour tout boîte $]a_1, b_1] \times \ldots \times ]a_n, b_n]$,
+\begin{definition}[Densité conjointe] \label{def: Densité conjointe}
+	Soit $\overline X = (X_1, \ldots, X_n)$ un vecteur aléatoire et soit $f_{\overline X}$ une fonction non-négative de $\Rn \to [0, \infty[$ d'intégrale totale égale à $1$. On dit que $f_{\overline X}$ est la \textbf{densité conjointe}\index{densité!conjointe} de $\overline X$ si et seulement si, pour toute boîte $]a_1, b_1] \times \ldots \times ]a_n, b_n]$,
 	\[
-	\P_{\overline X}(X_1 \in ]a_1, b_1], \ldots, X_n \in ]a_n, b_n]) = \int_{]a_1, b_1] \times \ldots \times ]a_n, b_n]} f_{\overline X}(\bm x) \, \mathrm d \bm x
+	\P(X_1 \in ]a_1, b_1],\ldots, X_n \in ]a_n, b_n]) = \int_{]a_1, b_1] \times \ldots \times ]a_n, b_n]} f_{\overline X}(\bm x) \, \mathrm d \bm x
 	\]
-	De plus en faisant tendre $a_i \to \infty$, on peut poser
+	De plus, en faisant tendre $a_i \to -\infty$, on peut poser
 	\[
 	F_{\overline X} (t_1, \ldots, t_n) =\int_{]-\infty, t_1] \times \ldots \times ]-\infty, t_n]} f_{\overline X}(\bm x) \, \mathrm d \bm x
 	\]
 	On peut alors vérifier que cela définit bien une CDF.
 \end{definition}
-
-
-

@@ -1,9 +1,9 @@
 \chapter{Théorèmes limites}
 \lecture{8 décembre}
 
-\section{Collection infinies d'événements et de variables aléatoires}
+\section{Collections infinies d'événements et de variables aléatoires}
 
-\begin{lemme}
+\begin{lemme}[Union d'événements indépendants presque sûre] \label{lem: Union presque sûre d'événements indépendants}
 	Soient $E_1, E_2, \ldots$ des événements indépendants de probabilités $p_i$. Alors
 	\[
 	\P \Bigg( \bigcup_{i \geqslant 1} E_i \Bigg) = 1 \iff \prod_{i=1}^\infty (1 - p_i) = 0
@@ -12,12 +12,12 @@
 
 \prf{cf. série d'exo}
 
-\begin{proposition} \label{prop: Borel-Cantelli}
-	Soit $(E_n)_{n \in \N}$ une suite quelconque d'événements. Si $\sum_{n \geqslant 1} \P(E_n) < \infty$, alors presque sûrement, seuls un nombre fini des événements $E_i$ se produisent, i.e
+\begin{proposition}[Lemme de Borel-Cantelli] \label{prop: Lemme de Borel-Cantelli}
+	Soit $(E_n)_{n \in \N}$ une suite quelconque d'événements. Si $\sum_{n \geqslant 1} \P(E_n) < \infty$, alors presque sûrement, seul un nombre fini des événements $E_n$ se produisent, i.e.\index{lemme de Borel-Cantelli}
 	\[
 	\P \Bigg( \bigcap_{m \geqslant 1} \bigcup_{n \geqslant m} E_n \Bigg) = 0
 	\]
-	De plus si on suppose que les termes de la suites mutuellement indépendants, si $\sum_{n \geqslant 1} \P(E_n) = \infty$, alors presque sûrement, une infinité des $E_i$ se produisent, i.e
+	De plus, si on suppose que les événements de la suite sont mutuellement indépendants et si $\sum_{n \geqslant 1} \P(E_n) = \infty$, alors presque sûrement, une infinité des $E_n$ se produisent, i.e.
 	\[
 	\P \Bigg( \bigcap_{m \geqslant 1} \bigcup_{n \geqslant m} E_n \Bigg) = 1
 	\]
@@ -27,11 +27,11 @@
 	\[
 	\P \Bigg( \bigcap_{m \geqslant 1} \bigcup_{n \geqslant m} E_n \Bigg) \leqslant\P \Bigg(\bigcup_{n \geqslant n_0} E_n \Bigg) \leqslant \sum_{n \geqslant n_0} \P(E_n) \underset{n_0 \to \infty}{\longrightarrow} 0
 	\]
-	Et pour le deuxième point ; cf. série d'exo.
+	Et pour le deuxième point : cf. série d'exo.
 }
 
-\begin{corollaire}
-	Soient $E_1, E_2, \ldots $ des événements mutuellement indépendants. Alors
+\begin{corollaire}[Loi du zéro-un de Borel] \label{cor: Loi du zéro-un de Borel}
+	Soient $E_1, E_2, \ldots $ des événements mutuellement indépendants. Alors\index{loi du zéro-un de Borel}
 	\[
 	\P \Bigg( \bigcap_{m \geqslant 1} \bigcup_{n \geqslant m} E_n \Bigg) \in \{0,1\}
 	\]
@@ -41,23 +41,23 @@
 
 \subsection{Convergence presque sûre et loi des grands nombres}
 
-On commence par définir un mode de convergence relativement faible,
-\begin{definition}
-	Soit $(X_n)_{n \geqslant 1}$ une suite de variables aléatoires, s'il existe $X$ tel que
+On commence par définir un mode de convergence relativement faible.
+\begin{definition}[Convergence en probabilité] \label{def: Convergence en probabilité}
+	Soit $(X_n)_{n \geqslant 1}$ une suite de variables aléatoires. S'il existe $X$ tel que
 	\[
 	\forall \varepsilon > 0, \quad \P\big(|X_n - X| > \varepsilon \big) \ntoinfty 0
 	\]
-	alors on dit que la suite $(X_n)_{n \geqslant 1}$ \textbf{converge en probabilité} vers $X$.
+	alors on dit que la suite $(X_n)_{n \geqslant 1}$ \textbf{converge en probabilité}\index{convergence!en probabilité} vers $X$.
 \end{definition}
 
 \begin{theoreme}[Loi faible des grands nombres (WLLN)] \label{thm: Loi faible des grands nombres}
-	Soit $(X_n)_{n \geqslant 1}$ une suite de variables aléatoires indépendantes et identiquement distribuées IDD, et intégrables. Alors,
+	Soit $(X_n)_{n \geqslant 1}$ une suite de variables aléatoires indépendantes et identiquement distribuées (i.i.d.), et intégrables. Alors,\index{loi des grands nombres!faible}
 	\[
 	\forall \varepsilon > 0, \quad \P \Big( \Big|\frac{1}{n} \sum_{i=1}^n X_i - \E(X_1) \Big| > \varepsilon\Big) \ntoinfty 0
 	\]
 \end{theoreme}
 
-\prf{Supposons $\E(X_i^2) < C$. Alors $\E(|S_n - \E(X_1)|^2)$ est bien définie et l'on peut écrire
+\prf{Posons $S_n = \frac1n \sum_{i=1}^n X_i$ et supposons $\E(X_i^2) < C$. Alors $\E(|S_n - \E(X_1)|^2)$ est bien définie et l'on peut écrire
 	\[
 	\E(|S_n - \E(X_1)|^2) = \sum_{i,j \leqslant n} n^{-2} \E[(X_i - \E(X_1)) (X_j - \E(X_1)) ]
 	\]
@@ -69,53 +69,53 @@ On commence par définir un mode de convergence relativement faible,
 	\[
 	\E(|S_n - \E(X_1)|^2) = n^{-2} \sum_{i=1}^n \Var(X_i) \leqslant n^{-1} C \ntoinfty 0.
 	\]
-	Or par la \autoref{lem: Inégatlié de Chebyschev}, on a
+	Or par le \autoref{lem: Inégalité de Markov}, on a
 	\[
 	\P(|S_n - \E(X_1)| > \varepsilon) \leqslant \frac{\E(|S_n - \E(X_1)|^2)}{\varepsilon^2}\leqslant \varepsilon^{-2} C n^{-1} \ntoinfty 0
 	\]
 }
 
-\begin{definition}
-	On dit qu'une suite $(X_n)_{n \geqslant 1}$ \textbf{converge presque sûrement} vers $X$ si
+\begin{definition}[Convergence presque sûre] \label{def: Convergence presque sûre}
+	On dit qu'une suite $(X_n)_{n \geqslant 1}$ \textbf{converge presque sûrement}\index{convergence!presque sûre} vers $X$ si
 	\[
-	\P \big( \big\{\omega \in \Omega \mid X_n(\omega) \to X(w) \big\}\big) = 1
+	\P \big( \big\{\omega \in \Omega \mid X_n(\omega) \to X(\omega) \big\}\big) = 1
 	\]
 \end{definition}
 
-\begin{lemme} \label{lem: lemme de la loi forte des grands nombres}
+\begin{lemme}[Critère de convergence presque sûre] \label{lem: Critère de convergence presque sûre}
 	Soit $(X_n)_{n \geqslant 1}$ une suite de variables aléatoires. S'il existe une suite décroissante $(a_n)_{n \geqslant 1}$ qui tend vers $0$ telle que, pour les événements
 	\[
-	E_n \coloneqq \{ \omega \in \Omega \mid |X_n(\omega) - X | > a_n\}
+	E_n \coloneqq \{ \omega \in \Omega \mid |X_n(\omega) - X(\omega) | > a_n\}
 	\]
 	on ait $\sum_{n \geqslant 1}\P(E_n) < \infty$, alors $X_n$ converge presque sûrement vers $X$.
 \end{lemme}
 
 \prf{On remarque que
 	\[
-	\big\{\omega \in \Omega \mid X_n(\omega)  \nrightarrow X(w) \big\} \subset \bigcap_{m \geqslant 1} \bigcup_{n \geqslant m} E_n
+	\big\{\omega \in \Omega \mid X_n(\omega)  \nrightarrow X(\omega) \big\} \subset \bigcap_{m \geqslant 1} \bigcup_{n \geqslant m} E_n
 	\]
-	Mais comme $\sum_{n \geqslant 1} \P(E_n) < \infty$, on conclut par la \autoref{prop: Borel-Cantelli}.
+	Mais comme $\sum_{n \geqslant 1} \P(E_n) < \infty$, on conclut par la \autoref{prop: Lemme de Borel-Cantelli}.
 }
 
-\begin{theoreme}[Loi forte des grands nombres (SLLN)]
-	Soit $(X_n)_{n \geqslant 1}$ une suite de variables aléatoires indépendantes et identiquement distribuées IDD, et intégrables. Alors,
+\begin{theoreme}[Loi forte des grands nombres (SLLN)] \label{thm: Loi forte des grands nombres}
+	Soit $(X_n)_{n \geqslant 1}$ une suite de variables aléatoires indépendantes et identiquement distribuées (i.i.d.), et intégrables. Alors,\index{loi des grands nombres!forte}
 	\[
 	\P \Big( \big\{ \omega \in \Omega \mid \frac1n \sum_{i=1}^n X_i(\omega) \to \E(X_1) \big\}\Big) = 1
 	\]
 \end{theoreme}
 
 \prf{
-	Supposons que pour une constante $C > 0$ on ait $\E X_i^4 < C$. En augmentant $C$, on peut supposer aussi que $\E(X_i - \E X_i)^4 < C$. Alors $\E(|S_n - \E X_1|^4)$ est bien définie et
+	Posons $S_n = \frac1n \sum_{i=1}^n X_i$ et supposons que pour une constante $C > 0$ on ait $\E X_i^4 < C$. En augmentant $C$, on peut supposer aussi que $\E(X_i - \E X_i)^4 < C$. Alors $\E(|S_n - \E X_1|^4)$ est bien définie et
 	\[
 	\E\big(|S_n - \E X_1|^4\big) = \sum_{i,j,k,l \leq n} n^{-4}\, \E\big[(X_i - \E X_1)(X_j - \E X_1)(X_k - \E X_1)(X_l - \E X_1)\big].
 	\]
-	Si un indice apparaît une seule fois (par exemple $i = 1$ et $j = k = l = 2$), alors, comme dans la preuve du \autoref{thm: Loi faible des grands nombres}
+	Si un indice apparaît une seule fois (par exemple $i = 1$ et $j = k = l = 2$), alors, comme dans la preuve du \autoref{thm: Loi faible des grands nombres},
 	\[
 	\E\big[(X_i - \E X_1)(X_j - \E X_1)(X_k - \E X_1)(X_l - \E X_1)\big] = 0,
 	\]
-	par indépendance et parce que $\E(X_i - \E X_1) = 0$. Ainsi,
+	par indépendance et parce que $\E(X_i - \E X_1) = 0$. Les termes restants sont ceux où les indices sont égaux deux à deux, ce qui arrive de trois façons pour $i \neq j$. Ainsi,
 	\[
-	\E\big(|S_n - \E X_1|^4\big) = n^{-4} \sum_{i,j \leq n} \E\big[(X_i - \E X_1)^2 (X_j - \E X_1)^2\big].
+	\E\big(|S_n - \E X_1|^4\big) \leq 3 n^{-4} \sum_{i,j \leq n} \E\big[(X_i - \E X_1)^2 (X_j - \E X_1)^2\big].
 	\]
 	Par Cauchy--Schwarz,
 	\[
@@ -123,31 +123,31 @@ On commence par définir un mode de convergence relativement faible,
 	\]
 	Donc
 	\[
-	\E\big(|S_n - \E X_1|^4\big) \leq C n^{-2}.
+	\E\big(|S_n - \E X_1|^4\big) \leq 3C n^{-2}.
 	\]
-	Appliquons maintenant le \autoref{lem: lemme de la loi forte des grands nombres} avec $a_n = n^{-1/8}$. Par l'inégalité de Markov,
+	Appliquons maintenant le \autoref{lem: Critère de convergence presque sûre} avec $a_n = n^{-1/8}$. Par l'inégalité de Markov,
 	\begin{align*}
 		\mathbb{P}(E_n) &= \mathbb{P}\big(|S_n - \E X_1| > n^{-1/8}\big) = \mathbb{P}\big(|S_n - \E X_1|^4 > n^{-1/2}\big) \\
-		&\leq \frac{\E|S_n - \E X_1|^4}{n^{-1/2}} \leq C n^{-3/2}.
+		&\leq \frac{\E|S_n - \E X_1|^4}{n^{-1/2}} \leq 3C n^{-3/2}.
 	\end{align*}
-	Ainsi $\sum_{n \geq 1} \mathbb{P}(E_n) < \infty$, et le \autoref{lem: lemme de la loi forte des grands nombres} donne la convergence presque sûre de $S_n$ vers $\E X_1$.
+	Ainsi $\sum_{n \geq 1} \mathbb{P}(E_n) < \infty$, et le \autoref{lem: Critère de convergence presque sûre} donne la convergence presque sûre de $S_n$ vers $\E X_1$.
 }
 \lecture{15 décembre}
 \subsection{Convergence en loi}
-\begin{definition} \label{def: Convergence en loi}
-	On dit qu'une suite $(X_n)_{n \in \N}$ \textbf{convergence en loi} si
+\begin{definition}[Convergence en loi] \label{def: Convergence en loi}
+	On dit qu'une suite $(X_n)_{n \in \N}$ \textbf{converge en loi}\index{convergence!en loi} vers $X$ si
 	\[
-	\forall g \in C^0, \quad \E(g(X_n)) \ntoinfty \E(g(X)) \qquad  \ou  \qquad \forall t \in \R, \quad F_{X_n}(t) \to F_X(t)
+	\forall g \in C^0 \text{ bornée}, \quad \E(g(X_n)) \ntoinfty \E(g(X)) \qquad  \ou  \qquad \forall t \text{ point de continuité de } F_X, \quad F_{X_n}(t) \to F_X(t)
 	\]
 \end{definition}
 
-\begin{proposition} \label{prop: équivalence de la convergence en loi}
-	Les deux définition de la convergence en loi de la  \autoref{def: Convergence en loi} sont équivalentes.
+\begin{proposition}[Équivalence des deux définitions] \label{prop: Équivalence des deux définitions de la convergence en loi}
+	Les deux définitions de la convergence en loi de la \autoref{def: Convergence en loi} sont équivalentes.
 \end{proposition}
 
 \prf{
 	Comme dans la preuve du \autoref{thm: Caractérisation de l'égalité en loi par l'espérance}, on considère des approximations continues de l'indicatrice $\mathbbm{1}_{\{x \leq t\}}$ par au-dessus et par en-dessous. L'approximation par au-dessus est définie par : $g_{t,\epsilon}(x) = 1$ pour $x \leq t$, $g_{t,\epsilon}(x) = 0$ pour $x \geq t + \epsilon$, et $g_{t,\epsilon}$ est linéaire sur $[t, t+\epsilon]$. L'approximation par en-dessous est $f_{t,\epsilon}(x) := g_{t-\epsilon,\epsilon}(x)$.
-	
+
 	Par hypothèse, pour tout $\epsilon > 0$, on a $\E(f_{t,\epsilon}(X_n)) \to \E(f_{t,\epsilon}(X))$ et $\E(g_{t,\epsilon}(X_n)) \to \E(g_{t,\epsilon}(X))$. De plus, par monotonie de l'espérance,
 	\[
 	\E(f_{t,\epsilon}(X_n)) \leq F_{X_n}(t) \leq \E(g_{t,\epsilon}(X_n)).
@@ -159,43 +159,43 @@ On commence par définir un mode de convergence relativement faible,
 	Si $t$ est un point de continuité de $F_X$, alors lorsque $\epsilon \to 0$ on a à la fois $\E(g_{t,\epsilon}(X)) \to F_X(t)$ et $\E(f_{t,\epsilon}(X)) \to F_X(t)$, ce qui force $\liminf_n F_{X_n}(t) = \limsup_n F_{X_n}(t) = F_X(t)$, i.e.\ $F_{X_n}(t) \to F_X(t)$.
 }
 
-\section{Théorème centrale limite}
+\section{Théorème central limite}
 
-\begin{lemme} \label{lem: lemme du TCL}
-	Soient $X_1, X_2, \ldots$ des variables aléatoires. Si pour toute fonction $g: \R  \to \R$ de classe $C^3$ dont les dérivées jusqu'à l'ordre $3$ sont uniformément bornées, on a 
+\begin{lemme}[Convergence en loi par fonctions test $C^3$] \label{lem: Convergence en loi par fonctions test C3}
+	Soient $X_1, X_2, \ldots$ des variables aléatoires et $X$ une variable aléatoire de fonction de répartition $F_X$ continue. Si pour toute fonction $g: \R  \to \R$ de classe $C^3$ dont les dérivées jusqu'à l'ordre $3$ sont uniformément bornées, on a
 	\[
 	\E(g(X_n)) \ntoinfty \E(g(X))
 	\]
 	alors $X_n$ converge en loi vers $X$.
 \end{lemme}
 
-\prf{On procède en approchant $F_X(t)$ et $F_{X_n}(t)$ par $\E(g_t(X))$ et $E(g_t(X_n))$ pour des fonctions $g_t$ bien choisies, exactement comme dans la preuve de la \autoref{prop: équivalence de la convergence en loi}. Comme la limite est une gaussienne, sa fonction de répartition est continue, et il faut montrer la convergence pour tout $t \in \R$.
+\prf{On procède en approchant $F_X(t)$ et $F_{X_n}(t)$ par $\E(g_t(X))$ et $\E(g_t(X_n))$ pour des fonctions $g_t$ bien choisies, exactement comme dans la preuve de la \autoref{prop: Équivalence des deux définitions de la convergence en loi}. Comme la limite est une gaussienne, sa fonction de répartition est continue, et il faut montrer la convergence pour tout $t \in \R$.
 }
 
-\begin{proposition}\label{prop: Principe d'échange de Lindeberg}
-	Soient $X_1, X_2, \ldots$ des variables aléatoires indépendantes et identiquement distribuées IDD de moyenne nulle et de variance $1$, avec $\E(|X_i|^3) < \infty$. Soit $Y$ une gausienne standard. Si on pose
+\begin{proposition}[Principe d'échange de Lindeberg] \label{prop: Principe d'échange de Lindeberg}
+	Soient $X_1, X_2, \ldots$ des variables aléatoires indépendantes et identiquement distribuées (i.i.d.) de moyenne nulle et de variance $1$, avec $\E(|X_i|^3) < \infty$. Soit $Y$ une gaussienne standard. Si on pose\index{principe d'échange de Lindeberg}
 	\[
 	S_n \coloneqq n^{-1/2} \sum_{i=1}^n X_i
 	\]
-	Alors, pour toute fonction $f: \R  \to \R$ de classe $C^3$ dont les dérivées jusqu'à l'ordre $3$ sont uniformément bornées, on a
+	alors, pour toute fonction $f: \R  \to \R$ de classe $C^3$ dont les dérivées jusqu'à l'ordre $3$ sont uniformément bornées, on a
 	\[
 	|\E f(S_n) - \E f(Y)| \ntoinfty 0
 	\]
 \end{proposition}
 
-\begin{theoreme}
-	Soient $X_1, X_2, \ldots$ des variables aléatoires indépendantes et identiquement distribuées de variance finie $\sigma^2$, alors
+\begin{theoreme}[Théorème central limite] \label{thm: Théorème central limite}
+	Soient $X_1, X_2, \ldots$ des variables aléatoires indépendantes et identiquement distribuées de variance finie $\sigma^2$, alors\index{théorème central limite}
 	\[
 	n^{-1/2} \sum_{i=1}^n (X_i - \E(X_i))
 	\]
-	converge en loi vers $\mathcal N(0,1)$.
+	converge en loi vers $\mathcal N(0,\sigma^2)$.
 \end{theoreme}
 
 \prf{Si $\Var(X_i) = \sigma^2$, alors
 	\[
 	\hat X_i \coloneqq \frac{X_i -\E(X_i)}{\sigma}
 	\]
-	a une moyenne de $0$ et une variance de $1$. Et donc par la \autoref{prop: Principe d'échange de Lindeberg} et du \autoref{lem: lemme du TCL} on obtient que
+	a une moyenne de $0$ et une variance de $1$. Et donc par la \autoref{prop: Principe d'échange de Lindeberg} et le \autoref{lem: Convergence en loi par fonctions test C3}, on obtient que
 	\[
 	n^{-1/2} \sum_{i=1}^n \hat X_i
 	\]

@@ -3,32 +3,32 @@
 
 \section{Probabilité conditionnelle}
 
-\begin{definition}[Probabilité conditionnelle]
-	Soit $(\Omega, \F, \P)$ un espace de probabilité et $E \in \F$ tel que $\P(E) > 0$. Alors pour tout $F \in \F$, on définit la \textbf{probabilité conditionnelle} de $F$ sachant $E$ comme,
+\begin{definition}[Probabilité conditionnelle] \label{def: Probabilité conditionnelle}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité et $E \in \F$ tel que $\P(E) > 0$. Alors pour tout $F \in \F$, on définit la \textbf{probabilité conditionnelle}\index{probabilité conditionnelle} de $F$ sachant $E$ comme
 	\[
 	\P (F \mid E) := \frac{\P(F \cap E)}{\P(E)}
 	\]
 \end{definition}
 
-\begin{lemme}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité et $E \in \F$ tel que $\P(E) > 0$. Alors $\P(\bullet \mid E)$ définit une mesure de probabilité sur $(\Omega, \F)$, appelé la \textbf{mesure de probabilité conditionnelle} sachant $E$.
+\begin{lemme}[Mesure de probabilité conditionnelle] \label{lem: Mesure de probabilité conditionnelle}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité et $E \in \F$ tel que $\P(E) > 0$. Alors $\P(\bullet \mid E)$ définit une mesure de probabilité sur $(\Omega, \F)$, appelée la \textbf{mesure de probabilité conditionnelle}\index{mesure de probabilité!conditionnelle} sachant $E$.
 \end{lemme}
 
-\prf{En premier lieu, on remarque que $\P$ est bien définit pour tout $F \in \F$. Après cela, on a
+\prf{En premier lieu, on remarque que $\P(\bullet \mid E)$ est bien défini pour tout $F \in \F$. Après cela, on a
 	\[
 	\P(\emptyset \mid E) = \frac{\P(\emptyset)}{\P(E)} = 0 \et \P(\Omega \mid E)= \frac{\P(E)}{\P(E)} = 1
 	\]
-	Et finalement, soit $F_1, F_2, \ldots \in \F$ deux à deux disjoints, alors $E \cap F_1, E \cap F_2, \ldots$ le sont aussi, et donc
+	Et finalement, soient $F_1, F_2, \ldots \in \F$ deux à deux disjoints, alors $E \cap F_1, E \cap F_2, \ldots$ le sont aussi, et donc
 	\[
 	\P \Bigg( \bigcup_{i \geqslant 1} F_i \mid E \Bigg) = \frac{\P \Big( \bigcup_{i\geqslant 1} F_i \cap E\Big) }{\P(E)} = \frac{ \P\Big(\bigcup_{i\geqslant 1} (F_i \cap E)\Big)}{\P(E)} = \sum_{i \geqslant 1} \frac{\P(F_i \cap E)}{\P(E)} = \sum_{i \geqslant 1} \P(F_i \mid E)
 	\]
 	et donc l'additivité suit.
 }
 
-\subsection{Règle de Baye}
+\subsection{Règle de Bayes}
 
-\begin{proposition}
-	Soit $(\Omega, \F, \P)$ espace de probabilité et $E, F$ de probabilité positive stricte. Alors
+\begin{proposition}[Règle de Bayes] \label{prop: Règle de Bayes}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité et $E, F$ deux événements de probabilité strictement positive. Alors\index{règle de Bayes}
 	\[
 	\P(E \mid F) = \frac{\P(F \mid E) \P(E)}{\P(F)}
 	\]
@@ -38,97 +38,97 @@
 	\[
 	\P(F) \P(E \mid F) = \P(E) \P(F \mid E)
 	\]
-	ce qui est évident vrai, puisque par la définition de la probabilité conditionnelle on a
+	ce qui est évidemment vrai, puisque par la définition de la probabilité conditionnelle on a
 	\[
 	\P(E) \P(F \mid E) = \P(F \cap E) = \P(E \cap F) = \P(F) \P(E \mid F)
 	\]
 	et donc la règle de Bayes suit.
 }
 
-\subsection{Loi de probabilité totale}
+\subsection{Loi des probabilités totales}
 
-\begin{proposition}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité. De plus soit $(E_i)_{i \in I}$ une collection d'événements deux à deux disjoints et de probabilité positive stricte telle que $\Omega = \bigcup_{i \in I} E_i$, alors pour tout $F \in \F$ on a
+\begin{proposition}[Loi des probabilités totales] \label{prop: Loi des probabilités totales}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité. De plus, soit $(E_i)_{i \in I}$ une collection d'événements deux à deux disjoints et de probabilité strictement positive telle que $\Omega = \bigcup_{i \in I} E_i$, alors pour tout $F \in \F$ on a\index{loi des probabilités totales}
 	\[
 	\P(F) = \sum_{i \in I} \P(F \mid E_i) \P(E_i).
 	\]
 \end{proposition}
 
-\prf{On a naturellement $\P(F) = \P(F \cap \Omega) = \P \big(F \cap \big( \bigcup_{i \in I} E_i \big) \big)$. Mais comme les $E_i$ sont disjoints, alors $F \cap E_i$ le sont aussi, et donc on a
+\prf{On a naturellement $\P(F) = \P(F \cap \Omega) = \P \big(F \cap \big( \bigcup_{i \in I} E_i \big) \big)$. Mais comme les $E_i$ sont disjoints, alors les $F \cap E_i$ le sont aussi, et donc on a
 	\[
 	\P(F) = \P \Big( \bigcup_{i \in I} (F \cap E_i)\Big) = \sum_{i \in I} \P(F \cap E_i)
 	\]
-	mais comme, par définition des probabilité conditionnelle, on a $\P(F \cap E_i) = \P(F \mid E_i) \P(E_i)$ alors la proposition suit.
+	mais comme, par définition de la probabilité conditionnelle, on a $\P(F \cap E_i) = \P(F \mid E_i) \P(E_i)$, alors la proposition suit.
 }
 
-\section{Indépendances des événements}
-\begin{definition}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité. On dit que deux événements $E$ et $F$ sont \textbf{indépendants} si
+\section{Indépendance des événements}
+\begin{definition}[Événements indépendants] \label{def: Indépendance de deux événements}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité. On dit que deux événements $E$ et $F$ sont \textbf{indépendants}\index{indépendance!de deux événements} si
 	\[
 	\P(E \cap F) = \P(E) \P(F)
 	\]
 \end{definition}
 
-\begin{remarque}
+\begin{remarque}[Interprétation de l'indépendance] \label{rmq: Interprétation de l'indépendance}
 	On remarque facilement que si $\P(E) > 0$, alors on retrouve la notion intuitive d'indépendance, c'est-à-dire
 	\[
 	\P(F \mid E) = \P(F)
 	\]
 \end{remarque}
 
-\begin{definition}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité et soit $(E_i)_{i \in I}$ une collection d'événement. Alors on dira que les événement $(E_i)_{i \in I}$ sont \textbf{mutuellement indépendants} si pour toute partie finie $I_1 \subset I$ on a
+\begin{definition}[Indépendance mutuelle d'événements] \label{def: Indépendance mutuelle d'événements}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité et soit $(E_i)_{i \in I}$ une collection d'événements. Alors on dira que les événements $(E_i)_{i \in I}$ sont \textbf{mutuellement indépendants}\index{indépendance!mutuelle d'événements} si pour toute partie finie $I_1 \subset I$ on a
 	\[
 	\P\Big( \bigcap_{i \in I_1} E_i\Big) = \prod_{i \in I_1} \P(E_i)
 	\]
-	Ce qui est un notion beaucoup plus forte que l'indépendance deux à deux.
+	Ce qui est une notion beaucoup plus forte que l'indépendance deux à deux.
 \end{definition}
 
-\begin{definition}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité et, soit $(E_i)_{i \in I}$ et $(F_j)_{j \in J}$. Alors on dira que les deux collections sont indépendantes si,
+\begin{definition}[Indépendance de deux collections d'événements] \label{def: Indépendance de deux collections d'événements}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité et soient $(E_i)_{i \in I}$ et $(F_j)_{j \in J}$ deux collections d'événements. Alors on dira que les deux collections sont \textbf{indépendantes}\index{indépendance!de deux collections} si
 	\[
-	\forall i \in J, \forall j \in J, \quad \P(E_i \cap F_j) = \P(E_i) \P(F_j)
+	\forall i \in I, \forall j \in J, \quad \P(E_i \cap F_j) = \P(E_i) \P(F_j)
 	\]
 \end{definition}
 
-\begin{lemme}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité alors
+\begin{lemme}[Propriétés élémentaires de l'indépendance] \label{lem: Propriétés élémentaires de l'indépendance}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité, alors
 	\begin{enumerate}
 		\item Si $E$ est un événement tel que $\P(E) = 1$, alors il est indépendant de tout autre événement $F \in \F$,
-		
+
 		\item Si $E$ et $F$ sont indépendants, alors $E^c$ et $F$ le sont. En particulier, tout événement avec $\P(E) = 0$ est indépendant de tout autre événement.
-		
-		\item Finalement, si $E$ est indépendant avec lui, alors $\P(E) \in \{0,1\}$
+
+		\item Finalement, si $E$ est indépendant de lui-même, alors $\P(E) \in \{0,1\}$
 	\end{enumerate}
 \end{lemme}
 
-\section{Indépendances des variables aléatoires}
+\section{Indépendance des variables aléatoires}
 \lecture{6 octobre}
 
-\begin{definition}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité et soit $(X_i)_{i \in I}$ une famille de variable aléatoire. Alors on dira que cette famille est \textbf{mutuellement indépendante} si pour toute partie finie $J \subset I$ et toute collection d'intervalle $(]a_j, b_j[)_{j \in J}$ on a
+\begin{definition}[Indépendance mutuelle de variables aléatoires] \label{def: Indépendance mutuelle de variables aléatoires}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité et soit $(X_i)_{i \in I}$ une famille de variables aléatoires. Alors on dira que cette famille est \textbf{mutuellement indépendante}\index{indépendance!de variables aléatoires} si pour toute partie finie $J \subset I$ et toute collection d'intervalles $(]a_j, b_j[)_{j \in J}$ on a
 	\[
 	\P \Big( \bigcap_{j \in J} \big\{X_j \in ]a_j, b_j[ \big\}\Big) = \prod_{j \in J} \P \big(X_j \in ]a_j, b_j[\big)
 	\]
-	De manière équivalente on a que $(X_i)_{i \in I}$ est mutuellement indépendante si pour tout $m \geqslant 2$ et $a_j \in \R$ on a
+	De manière équivalente, on a que $(X_i)_{i \in I}$ est mutuellement indépendante si pour toute partie finie $J \subset I$ et tous $a_j \in \R$ on a
 	\[
-	\P \Big( \bigcap_{1 \leqslant j \leqslant m} \big\{X_j \leqslant a_j \big\}\Big) = \prod_{1 \leqslant j \leqslant m} \P \big(X_j  \leqslant a_j\big)
+	\P \Big( \bigcap_{j \in J} \big\{X_j \leqslant a_j \big\}\Big) = \prod_{j \in J} \P \big(X_j  \leqslant a_j\big)
 	\]
 \end{definition}
 
-\begin{lemme}
-	Soit $(\Omega, \F, \P)$ un espace de probabilité discret et $X_1, \ldots X_n$ des variables aléatoires. Alors $X_1, \ldots X_n$ sont mutuellement indépendant si et seulement si pour tout $s_1, \ldots, s_n \in \R$ on a
+\begin{lemme}[Indépendance de variables aléatoires discrètes] \label{lem: Indépendance de variables aléatoires discrètes}
+	Soit $(\Omega, \F, \P)$ un espace de probabilité discret et $X_1, \ldots, X_n$ des variables aléatoires. Alors $X_1, \ldots, X_n$ sont mutuellement indépendantes si et seulement si pour tous $s_1, \ldots, s_n \in \R$ on a
 	\[
 	\P \Big(\bigcap_{i=1}^n \big\{ X_i = s_i \big\} \Big) = \prod_{i=1}^n \P(X_i = s_i)
 	\]
 \end{lemme}
 
-\section{Indépendance et produit d'espace de probabilité}
-Si on considère des espaces de probabilités $(\Omega_i,\F_i, \P_i)$, et qu'on essaie de construire un \textbf{espace de probabilité produit} on a alors besoin d'un ensemble, d'une $\sigma$-algèbre et d'une mesure ;
+\section{Indépendance et produit d'espaces de probabilité}
+Si on considère des espaces de probabilité $(\Omega_i,\F_i, \P_i)$, et qu'on essaie de construire un \textbf{espace de probabilité produit}\index{espace de probabilité!produit}, on a alors besoin d'un ensemble, d'une $\sigma$-algèbre et d'une mesure :
  \begin{enumerate}
- 	\item (Ensemble) Il est naturel de définir $\Omega_\Pi$ comme l'ensemble de toute les suites $(\omega_i)_{i \in \N}$ tel que $\omega_i \in \Omega_i$ pour tout $i$.
- 	
- 	\item ($\sigma$-algèbre) On considère $\F_\Pi$ de sorte que tout événement $E \subset F$ puisse s'écrire comme 
+ 	\item (Ensemble) Il est naturel de définir $\Omega_\Pi$ comme l'ensemble de toutes les suites $(\omega_i)_{i \in \N}$ telles que $\omega_i \in \Omega_i$ pour tout $i$.
+
+ 	\item ($\sigma$-algèbre) On considère $\F_\Pi$ de sorte que tout événement $E \in \F_\Pi$ puisse s'écrire comme
  	\[
  	E = E_1 \times E_2 \times \ldots
  	\]
@@ -140,57 +140,57 @@ Si on considère des espaces de probabilités $(\Omega_i,\F_i, \P_i)$, et qu'on 
  	\[
  	\P(E) = \lim_{n \to \infty} \prod_{j=1}^n \P_j (E_j)
  	\]
- 	Par contre cette mmusre
+ 	Par contre cette mesure n'est a priori définie que sur les événements de cette forme ; il faut encore montrer qu'elle s'étend de manière unique à toute la $\sigma$-algèbre $\F_\Pi$, ce qui est l'objet du théorème suivant.
  \end{enumerate}
-\begin{theoreme}
-	Soit $((\Omega_i,\F_i, \P_i))_{i \geqslant 1}$ une collection d'espace de probabilité. Alors il existe une unique mesure de probabilité $\P_\Pi$ sur $(\Omega_\Pi, \F_\Pi)$ de sorte que pour toute partie fini $J \subset \N$ et tout événement $E$ de la forme $E = \{ \omega \in \Omega_{\Pi} \mid \omega_i \in E_i, ~\forall i \in J\}$ pour $E_i \in \F_i$ on a
+\begin{theoreme}[Existence et unicité de la mesure produit] \label{thm: Existence et unicité de la mesure produit}
+	Soit $((\Omega_i,\F_i, \P_i))_{i \geqslant 1}$ une collection d'espaces de probabilité. Alors il existe une unique mesure de probabilité $\P_\Pi$ sur $(\Omega_\Pi, \F_\Pi)$ de sorte que pour toute partie finie $J \subset \N$ et tout événement $E$ de la forme $E = \{ \omega \in \Omega_{\Pi} \mid \omega_i \in E_i, ~\forall i \in J\}$ pour $E_i \in \F_i$ on a
 	\[
 	\P_{\Pi}(E) =  \prod_{i \in J} \P_i(E_i)
 	\]
-	On appelle une telle mesure, la \textbf{mesure de produit} induit par la collection $((\Omega_i,\F_i, \P_i))_{i \geqslant 1 }$
+	On appelle une telle mesure la \textbf{mesure produit}\index{mesure de probabilité!produit} induite par la collection $((\Omega_i,\F_i, \P_i))_{i \geqslant 1 }$.
 \end{theoreme}
 
-\prf{Ce théorème est admit, la preuve sera donné en 3ème année.}
+\prf{Ce théorème est admis, la preuve sera donnée en 3ème année.}
 
 
-\begin{lemme} \label{lem: Existence de la mesure de probabilité produit}
-	Soit $((\Omega_i,\F_i, \P_i))_{i \geqslant 1}$ une collection d'espace de probabilité discret. Alors la mesure de probabilité produit $\P_\Pi$ sur $(\Omega_\Pi, \F_\Pi)$ existe et est unique.
+\begin{lemme}[Mesure produit dans le cas discret] \label{lem: Existence de la mesure de probabilité produit}
+	Soit $((\Omega_i,\F_i, \P_i))_{i \geqslant 1}$ une collection d'espaces de probabilité discrets. Alors la mesure de probabilité produit $\P_\Pi$ sur $(\Omega_\Pi, \F_\Pi)$ existe et est unique.
 \end{lemme}
 
-\prf{cf séries}
+\prf{cf. série d'exo}
 
-\subsection{Espace de probabilité d'une variable aléatoire indépendante}
+\subsection{Espace de probabilité de variables aléatoires indépendantes}
 
-\begin{theoreme}
-	Si on considère une collection de variables aléatoires $(X_i)_{i \geqslant 1}$, alors on peut trouver un espace de probabilité commun $(\Omega, \F, \P)$ et une collection de variables aléatoires $(\tilde X_i)_{i \geqslant 1}$ défini sur $(\Omega, \F, \P)$ tel que
+\begin{theoreme}[Existence de copies indépendantes] \label{thm: Existence de copies indépendantes de variables aléatoires}
+	Si on considère une collection de variables aléatoires $(X_i)_{i \geqslant 1}$, alors on peut trouver un espace de probabilité commun $(\Omega, \F, \P)$ et une collection de variables aléatoires $(\tilde X_i)_{i \geqslant 1}$ définies sur $(\Omega, \F, \P)$ telles que
 	\begin{enumerate}
-		\item Pour tout $i \geqslant 1$, $\tilde X_i$ est de même loi que $X$,
-		
-		\item Les variables aléatoires $(\tilde X_i)_{i \geqslant 1}$ sont mutuellement indépendante.
+		\item Pour tout $i \geqslant 1$, $\tilde X_i$ est de même loi que $X_i$,
+
+		\item Les variables aléatoires $(\tilde X_i)_{i \geqslant 1}$ sont mutuellement indépendantes.
 	\end{enumerate}
 \end{theoreme}
 
-\prf{On fait la preuve uniquement dans le cas d'espace de probabilité discret. Soit $((\Omega_i,\F_i, \P_i))_{i \geqslant 1}$ des espaces de probabilités discret et des variables aléatoires $X_i : \Omega_i \to \R$. Alors par le \autoref{lem: Existence de la mesure de probabilité produit}, on peut construire un espace de probabilité produit que l'on note $(\Omega_\Pi, \F_\Pi, \P_\Pi)$.
-	
+\prf{On fait la preuve uniquement dans le cas d'espaces de probabilité discrets. Soient $((\Omega_i,\F_i, \P_i))_{i \geqslant 1}$ des espaces de probabilité discrets et des variables aléatoires $X_i : \Omega_i \to \R$. Alors par le \autoref{lem: Existence de la mesure de probabilité produit}, on peut construire un espace de probabilité produit que l'on note $(\Omega_\Pi, \F_\Pi, \P_\Pi)$.
+
 Désormais, on définit $\tilde X_i (\omega_1, \ldots, \omega_n) := X_i(\omega_i)$. Alors
 \[
 \P_{\tilde X_i}(E) = \P_\Pi(\Omega_1 \times \Omega_2 \times \ldots \times X_i^{-1}(E) \times \ldots  \times \Omega_n) = \P_{X_i}(E)
 \]
 Ainsi $\tilde X_i$ et $X_i$ sont de même loi.
 
-Finalement, on remarque que 
+Finalement, on remarque que
 \[
-\{\omega \in \Omega_\Pi \mid \tilde X_i(\omega) \in E_i\} = \{\Omega_1 \times \Omega_2 \times \ldots \times X_i^{-1}(E) \times \ldots  \times \Omega_n\}
+\{\omega \in \Omega_\Pi \mid \tilde X_i(\omega) \in E_i\} = \Omega_1 \times \Omega_2 \times \ldots \times X_i^{-1}(E_i) \times \ldots  \times \Omega_n
 \]
 et donc
 \[
 \P_\Pi \Big(\bigcap_{i=1}^n \big\{ \tilde X_i \in E_i \big\}\Big) = \P_\Pi \Big( \prod_{i=1}^n X_i^{-1}(E_i) \Big)
 \]
-Par la définition de mesure de probabilité produit et, comme $\tilde X_i$ et $X_i$ sont de même loi on a bien
+Par la définition de la mesure de probabilité produit et, comme $\tilde X_i$ et $X_i$ sont de même loi, on a bien
 \[
 \P_\Pi \Big(\bigcap_{i=1}^n \big\{ \tilde X_i \in E_i \big\}\Big) = \prod_{i=1}^n \P_\Pi\big(\{\tilde X_i \in E_i\}\big)
 \]
-d'où indépendance mutuelle.
+d'où l'indépendance mutuelle.
 }
 
 \lecture{13 octobre}
