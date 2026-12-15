@@ -1,6 +1,9 @@
 \documentclass[11pt, a4paper]{book}
 \usepackage{lmodern}
 
+%Index (chargé avant hyperref pour avoir des liens cliquables)
+\usepackage{imakeidx}
+
 %Implémentation du préambule
 \input{../shared/preamble}
 
@@ -8,6 +11,10 @@
 \newcommand{\matiere}{Topologie I - Topologie générale}
 \newcommand{\nomprof}{Hess Bellwald Kathryn}
 \newcommand{\identification}{MATH-220}
+
+%index nommé (imakeidx ne gère pas les espaces/accents du nom de fichier)
+\makeindex[name=index-topologie, intoc, title=Index]
+\AtBeginDocument{\let\indexorig\index\renewcommand{\index}{\indexorig[index-topologie]}}
 
 
 \begin{document}
@@ -28,6 +35,8 @@
 	\include{chapitres/chapitre-2}
 	\include{chapitres/chapitre-3}
 	\include{chapitres/chapitre-4}
+	
+	\printindex[index-topologie]
 	
 	
 	

@@ -4,29 +4,27 @@
 \section{Topologie et base}
 
 \begin{definition}[Espace topologique] \label{def: Espace topologique}
-	Soit $X$ un ensemble, une \textbf{topologie} sur $X$ est un sous-ensemble $\T \subset \mathcal P(X)$ tel que
+	Soit $X$ un ensemble, une \textbf{topologie}\index{topologie} sur $X$ est un sous-ensemble $\T \subset \mathcal P(X)$ tel que
 	\begin{enumerate}
 		\item[(T1)] \label{def: T1} $\emptyset, X \in \T$
 		\item[(T2)] \label{def: T2} $\forall \mathcal A \subset \T, \quad \bigcup_{U \in \mathcal A} U \in \T$
 		\item[(T3)] \label{def: T3} $\forall U_1, \ldots, U_n \in \T, \quad \bigcap_{i=1}^n U_i \in \T$
 	\end{enumerate}
-	le couple $(X, \T)$ est alors appelé un \textbf{espace topologique} et les éléments de $\T$ sont appelés des \textbf{ouverts} de $(X, \T)$.
+	le couple $(X, \T)$ est alors appelé un \textbf{espace topologique}\index{espace!topologique} et les éléments de $\T$ sont appelés des \textbf{ouverts}\index{ouvert} de $(X, \T)$.
 \end{definition}
 
-\begin{exemple}
+\begin{exemple}[Topologies usuelles] \label{ex: Topologies usuelles}
 	Tout ensemble $X$ possède les topologies suivantes
 	\begin{enumerate}
-		\item La \textbf{topologie grossière} définie par
+		\item La \textbf{topologie grossière}\index{topologie!grossière} définie par
 		\[
 		\Tgr = \{ \emptyset, X\}
 		\]
-		\item La \textbf{topologie discrète} définie par
+		\item La \textbf{topologie discrète}\index{topologie!discrète} définie par
 		\[
 		\Tdis = \mathcal P(X)
 		\]
-		\
-	
-	 \item Mais il existe une topologie moins intuitive qu'on appelle \textbf{topologie du complément fini} que l'on définit par
+		\item Il existe aussi une topologie moins intuitive, appelée \textbf{topologie du complément fini}\index{topologie!du complément fini}, que l'on définit par
 	\[
 	\Tcomp = \{ U \in \mathcal P(X) \mid \# U^c < \infty\} \cup \{\emptyset\}
 	\]
@@ -52,29 +50,29 @@
 		\[
 		\#\bigg(\bigcap_{i=1}^n U_i \bigg)^c = \#\bigcup_{i=1}^n U_i^c \leqslant \sum_{i=1}^n \# U_i^c < \infty
 		\]
-		Ainsi $(X, \Tcomp)$ est bien une topologie.
+		Ainsi $\Tcomp$ est bien une topologie sur $X$.
 		
 	\end{enumerate}
 \end{enumerate}
 
 \end{exemple}
 
-\begin{definition}
-	Soient $\T, \T'$ des topologies sur $X$. Si $\T \subset \T'$, alors on dit que $\T'$ est plus \textbf{fine} que $\T$. Si aucune des topologies n'est incluse dans l'autre, alors on dira qu'elles sont \textbf{incomparables}.
+\begin{definition}[Comparaison de topologies] \label{def: Comparaison de topologies}
+	Soient $\T, \T'$ des topologies sur $X$. Si $\T \subset \T'$, alors on dit que $\T'$ est plus \textbf{fine}\index{topologie!plus fine} que $\T$. Si aucune des topologies n'est incluse dans l'autre, alors on dira qu'elles sont \textbf{incomparables}\index{topologie!incomparable}.
 \end{definition}
 
 \subsection{Les bases topologiques}
 
 \begin{definition}[Base topologique] \label{def: Base topologique}
-	Soit $X$ un ensemble. Une \textbf{base de topologie} est un sous-ensemble $\mathcal B \subset \mathcal P(X)$ qui vérifie
+	Soit $X$ un ensemble. Une \textbf{base de topologie}\index{base de topologie} est un sous-ensemble $\mathcal B \subset \mathcal P(X)$ qui vérifie
 	\begin{enumerate}
 		\item[(B1)] \label{def: B1} On a $X = \bigcup_{B \in \mathcal B} B$,
 		\item[(B2)] \label{def: B2} Pour tout $B_1, B_2 \in \mathcal B$, on a que pour tout $x \in B_1 \cap B_2$, il existe un $B_3 \in \mathcal B$ tel que 
 		\[
 		x \in B_3 \subset B_1 \cap B_2
 		\]
-		Il est facile de voir qu'une topologie $\T$ sur $X$ est aussi une base de topologie. Par contre la réciproque est généralement fausse.
 	\end{enumerate}
+	Il est facile de voir qu'une topologie $\T$ sur $X$ est aussi une base de topologie. Par contre la réciproque est généralement fausse.
 \end{definition}
 
 \begin{figure}[H]
@@ -84,14 +82,14 @@
 	\label{fig: Illustration d'une base topologique}
 \end{figure}
 
-\begin{definition} \label{def: Topologie engendrée}
-	Soit $\B$ une base de topologie sur $X$, alors on définit la \textbf{topologie engendrée} par $\B$ comme
+\begin{definition}[Topologie engendrée] \label{def: Topologie engendrée}
+	Soit $\B$ une base de topologie sur $X$, alors on définit la \textbf{topologie engendrée}\index{topologie!engendrée} par $\B$ comme
 	\[
 	\T_\B = \left\{ \bigcup_{V \in \mathcal A} V \mid \mathcal A \subset \B \right\}
 	\]
 \end{definition}
 
-\begin{lemme}
+\begin{lemme}[La topologie engendrée est une topologie] \label{lem: La topologie engendrée est une topologie}
 	$\T_\B$ est bien une topologie sur $X$.
 \end{lemme}
 
@@ -124,34 +122,34 @@
 		\[
 		U_1 \cap U_2 = \bigcup_{V \in \mathcal A_1} V \cap \bigcup_{V' \in \mathcal A_2} V' = \bigcup_{V \in \mathcal A_1, \, V' \in \mathcal A_2} (V \cap V')
 		\]
-		or par définition de la base on a
+		or par \BD, pour tout $x \in V \cap V'$ il existe $V_x \in \B$ tel que $x \in V_x \subset V \cap V'$, et donc
 		\[
-		V \cap V' = \bigcap_{x \in V \cap V'} V_x
+		V \cap V' = \bigcup_{x \in V \cap V'} V_x
 		\]
 		d'où 
 		\[
-		U_1 \cap U_2 = \bigcup_{V \in \mathcal A_1, \, V' \in \mathcal A_2}\bigcap_{x \in V \cap V'} V_x \in \T_\B
+		U_1 \cap U_2 = \bigcup_{V \in \mathcal A_1, \, V' \in \mathcal A_2}\bigcup_{x \in V \cap V'} V_x \in \T_\B
 		\]
 	\end{enumerate}
 	Ainsi la topologie engendrée $\TB$ est bien une topologie.
 }
 
-\begin{theoreme}[Caractérisation de la topologie engendrée]
+\begin{theoreme}[Caractérisation de la topologie engendrée] \label{thm: Caractérisation de la topologie engendrée}
 	Soit $\B$ une base de topologie sur un ensemble $X$, alors
 	\[
-	\T_\B = \{U \in \mathcal P(X) \mid \forall x \in U, \, \exists B \in \B, \, x \in B \subset U\}
+	\T_\B = \T' := \{U \in \mathcal P(X) \mid \forall x \in U, \, \exists B \in \B, \, x \in B \subset U\}
 	\]
 \end{theoreme}
 
-\prf{Soit $U = \bigcup_{V\in \mathcal A} V \in \T_\B$, alors pour tout $x \in U$ il existe $V \in \mathcal A \subset \B$ tel que $x \in V$. Ainsi $\T_\B \subset \T'$.
+\prf{Soit $U = \bigcup_{V\in \mathcal A} V \in \T_\B$, alors pour tout $x \in U$ il existe $V \in \mathcal A \subset \B$ tel que $x \in V \subset U$. Ainsi $\T_\B \subset \T'$.
 	
-	Réciproquement, soit $U \in \T'$, alors pour tout $x \in U$, il existe $V_x$ tel que $x \in V_x \subset U$ et donc par conséquent $U = \bigcup_{x \in U} V_x \in \T_\B$.
+	Réciproquement, soit $U \in \T'$, alors pour tout $x \in U$, il existe $V_x \in \B$ tel que $x \in V_x \subset U$ et donc par conséquent $U = \bigcup_{x \in U} V_x \in \T_\B$.
 }
 
 \lecture{5 octobre}
 
-\begin{lemme}
-	Soit $(X,d)$ un espace métrique, on définit les boules ouvertes
+\begin{lemme}[Base des boules ouvertes] \label{lem: Base des boules ouvertes}
+	Soit $(X,d)$ un espace métrique, on définit les \textbf{boules ouvertes}\index{boule ouverte}
 	\[
 	B_d(x,r) = \{y \in X \mid d(x,y) < r\}
 	\]
@@ -168,7 +166,7 @@
 	\[
 	X = \bigcup_{x \in X} B_d(x,r)
 	\]
-	\item[\BD :] De plus soit $B_d(x_1, r_1)$ et $B_d(x_2, r_2)$ deux boules, alors si on considère
+	\item[\BD :] De plus soient $B_d(x_1, r_1)$ et $B_d(x_2, r_2)$ deux boules et soit $x \in B_d(x_1, r_1) \cap B_d(x_2, r_2)$, alors si on considère
 	\[
 	r = \min\{ r_1 - d(x, x_1), r_2 - d(x, x_2)\}
 	\]
@@ -178,7 +176,7 @@
 	\]
 	pour $i =1,2$. 
 \end{enumerate}
-Ainsi on pose $\mathcal T_d = \mathcal T_{\mathcal B_d}$ la \textbf{topologie métrique} sur $X$ induite par la métrique $d$. Par la suite si $X = \Rn$ et $d = d_{euc}$, on écrit $\T_{st} = \T_{d_{euc}}$ la \textbf{topologie standard}.
+Ainsi on pose $\mathcal T_d = \mathcal T_{\mathcal B_d}$ la \textbf{topologie métrique}\index{topologie!métrique} sur $X$ induite par la métrique $d$. Par la suite si $X = \Rn$ et $d = d_{euc}$, on écrit $\Tst = \T_{d_{euc}}$ la \textbf{topologie standard}\index{topologie!standard}.
 }
 
 \begin{lemme}[Comparaison de bases] \label{lem: Comparaison de bases}
@@ -220,26 +218,26 @@ Soit $(X, \T)$ un espace topologique, soit $\mathcal C \subset \T$, alors $\math
 			\forall x \in X, \, \exists C \in \mathcal C, \quad x \in C \subset X
 			\]
 			d'où le recouvrement.
-			\item[\BD :] Soient $C_1, C_2 \in \mathcal C$ et soit $x \in C_1 \cap C_2$, mais comme $C_1$ et $C_2$ sont des ouverts, alors $C_1 \cap C_2$ est aussi un ouvert, et donc par hypothèse on a pour $x \in C_1 \cap C_2$, et on en déduit qu'il existe $C_3 \in \mathcal C$ tel que
+			\item[\BD :] Soient $C_1, C_2 \in \mathcal C$ et soit $x \in C_1 \cap C_2$, mais comme $C_1$ et $C_2$ sont des ouverts, alors $C_1 \cap C_2$ est aussi un ouvert, et donc, par hypothèse appliquée à l'ouvert $C_1 \cap C_2$ et à $x$, il existe $C_3 \in \mathcal C$ tel que
 			\[
 			x \in C_3 \subset C_1 \cap C_2
 			\]
-			Il nous reste à montrer que $\T \subset \T_{\mathcal C}$. Les hypothèses sur $\mathcal C$ impliquent, par le \autoref{lem: Comparaison de bases} que $\T = \T_\T \subset \T_{\mathcal C}$.
 		\end{enumerate}
+		Ainsi $\mathcal C$ est une base de topologie. Il nous reste à montrer que $\T_{\mathcal C} = \T$. D'une part, comme $\mathcal C \subset \T$ et que $\T$ est stable par réunion, on a $\T_{\mathcal C} \subset \T$. D'autre part, les hypothèses sur $\mathcal C$ impliquent, par le \autoref{lem: Comparaison de bases}, que $\T = \T_\T \subset \T_{\mathcal C}$.
 	\end{enumerate}
 }
 
 \section{Les sous-bases de la topologie}
 
-\begin{definition}
-	Soit $X$ un ensemble. Une \textbf{sous-base de topologie} $\SB$ est un sous-ensemble de $\mathcal P(X)$ tel que
+\begin{definition}[Sous-base de topologie] \label{def: Sous-base de topologie}
+	Soit $X$ un ensemble. Une \textbf{sous-base de topologie}\index{sous-base de topologie} $\SB$ est un sous-ensemble de $\mathcal P(X)$ tel que
 	\begin{enumerate}
 		\item[(S1)] \label{def: S1} $X = \bigcup_{S \in \SB} S$
 	\end{enumerate}	
 \end{definition}
 
-\begin{lemme} \label{lem: Base engendré par une sous-base de topologie}
-	Étant donné une sous-base de topologie sur $X$, alors la collection
+\begin{lemme}[Base engendrée par une sous-base] \label{lem: Base engendrée par une sous-base de topologie}
+	Étant donné une sous-base de topologie $\SB$ sur $X$, alors la collection
 	\[
 	\B_\SB = \{ S_1 \cap \ldots  \cap S_n \mid S_i \in \SB, \, n \geqslant 1\}
 	\]
@@ -268,21 +266,21 @@ Soit $(X, \T)$ un espace topologique, soit $\mathcal C \subset \T$, alors $\math
 \section{Autour de la notion de fermé}
 
 \begin{definition}[Ensemble fermé] \label{def: Ensemble fermé}
-	Soit $(X, \T)$ un espace topologique. Soit $A \subset X$, alors $A$ est dit \textbf{fermé par rapport à la topologie} $\T$ si $A^c \in \T$.
+	Soit $(X, \T)$ un espace topologique. Soit $A \subset X$, alors $A$ est dit \textbf{fermé par rapport à la topologie}\index{ferme@fermé} $\T$ si $A^c \in \T$.
 \end{definition}
 
-\begin{exemple}
+\begin{exemple}[Fermés des topologies grossière et discrète] \label{ex: Fermés des topologies grossière et discrète}
 	On a
 	\begin{enumerate}
-	 \item Si on considère la topologie grossière $(X, \T_{gr})$ alors les seuls fermés sont $X$ et $\emptyset$ donc $\emptyset$ et $X$ sont à la fois ouverts et fermés. 
+	 \item Si on considère la topologie grossière $(X, \Tgr)$ alors les seuls fermés sont $X$ et $\emptyset$ donc $\emptyset$ et $X$ sont à la fois ouverts et fermés. 
 	
-	Mais plus généralement, pour tout espace topologique $\T$ sur $X$ alors $\emptyset$ et $X$ sont ouverts et fermés.
+	Mais plus généralement, pour toute topologie $\T$ sur $X$, $\emptyset$ et $X$ sont ouverts et fermés.
 	
-	 \item Maintenant si on considère la topologie discrète $\T_{disc}$ alors tout $A \subset X$ est fermé et ouvert.
+	 \item Maintenant si on considère la topologie discrète $\Tdis$ alors tout $A \subset X$ est fermé et ouvert.
 	\end{enumerate}
 \end{exemple}
 
-\begin{proposition}
+\begin{proposition}[Propriétés des fermés] \label{prop: Propriétés des fermés}
 	Soit $(X, \T)$ un espace topologique, alors
 	\begin{enumerate}
 		\item $\emptyset, \, X$ sont fermés par rapport à $\T$
@@ -302,24 +300,24 @@ De plus, soient $A_1, \ldots, A_n$ des fermés par rapport à $\T$, alors
 \[
 \left(\bigcup_{i = 1}^n A_i\right)^c = \bigcap_{i=1}^n A_i^c \in \T
 \]
-Donc $\bigcup A_i$ est bien fermé
+Donc $\bigcup A_i$ est bien fermé.
 }
 
-\begin{definition}
+\begin{definition}[Intérieur et adhérence] \label{def: Intérieur et adhérence}
 	Soit $(X, \T)$ un espace topologique, et $A \subset X$, alors on définit
 	\begin{enumerate}
-		\item L'\textbf{intérieur} de $A$ comme
+		\item L'\textbf{intérieur}\index{interieur@intérieur} de $A$ comme
 		\[
 		\Int A := \mathring A := \bigcup_{\{U \mid U \in \T, \, U \subset A\}} U
 		\]
-		\item L'\textbf{adhérence} de $A$ comme
+		\item L'\textbf{adhérence}\index{adherence@adhérence} de $A$ comme
 		\[
 		\overline A = \bigcap_{ \{C \mid C \text{ fermé}, \, A \subset C\}} C 
 		\]
 	\end{enumerate}
 \end{definition}
 
-\begin{remarque}
+\begin{remarque}[Inclusions entre intérieur et adhérence] \label{rmq: Inclusions entre intérieur et adhérence}
 	On a toujours les inclusions
 	\[
 	\Int A \subset A \subset \overline A 
@@ -328,10 +326,10 @@ Donc $\bigcup A_i$ est bien fermé
 \end{remarque}
 
 
-\begin{theoreme}
+\begin{theoreme}[Caractérisation de l'adhérence] \label{thm: Caractérisation de l'adhérence}
 	Soient $(X, \T)$ un espace topologique et $\B$ une base de $\T$. Alors pour tout $A \subset X$,
 	\[
-	\overline A = \{x \in X \mid \forall B \in \B, \, x \in B, \quad A \cap B \neq \emptyset\}
+	\overline A = \{x \in X \mid \forall B \in \B, \quad x \in B \implies A \cap B \neq \emptyset\}
 	\]
 \end{theoreme}
 
@@ -340,6 +338,8 @@ Donc $\bigcup A_i$ est bien fermé
 	(A \cap B)^c = \emptyset^c = X
 	\]
 	or $(A \cap B)^c = A^c \cup B^c$. Mais comme $A \subset X$ et $A \cap A^c = \emptyset$, on en déduit que $A \subset B^c$ et donc on devrait avoir $x \in B^c$ ce qui est contradictoire. Par conséquent, on a bien $A \cap B \neq \emptyset$.
+	
+	Réciproquement, soit $x \notin \overline A$. Alors il existe un fermé $C$ tel que $A \subset C$ et $x \notin C$. Ainsi $X \backslash C \in \T$ contient $x$, donc il existe $B \in \B$ tel que $x \in B \subset X \backslash C$. Comme $A \subset C$, on a $A \cap B = \emptyset$, donc $x$ n'appartient pas à l'ensemble de droite.
 }
 
 \section{Les applications continues}
@@ -351,18 +351,18 @@ Donc $\bigcup A_i$ est bien fermé
 	\[
 	f : X \to X'
 	\]
-	est \textbf{continue par rapport} à $\T$ et $\T'$ si pour tout $U' \in \T'$, on a $f^{-1}(U') \in \T$. On écrira alors
+	est \textbf{continue par rapport} à $\T$ et $\T'$\index{continuite@continuité!topologique} si pour tout $U' \in \T'$, on a $f^{-1}(U') \in \T$. On écrira alors
 	\[
 	\text{"$f :(X, \T) \to (X', \T')$ est continue"}
 	\]
 \end{definition}
-Tout comme la continuité standard, il est possible d'énoncer une version locale de cette définition
+Tout comme la continuité standard, il est possible d'énoncer une version locale de cette définition.
 
 \begin{definition}[Continuité locale] \label{def: Continuité locale}
-	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques. Une application $f : X \to X'$ est \textbf{continue en $x$ par rapport} à $\T$ et $\T'$ si pour tout $U' \in \T'$ tel que $f(x) \in U'$, il existe $U \in \T$ tel que $x \in U \subset f^{-1}(U')$.
+	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques. Soit $x \in X$. Une application $f : X \to X'$ est \textbf{continue en $x$ par rapport}\index{continuite@continuité!en un point} à $\T$ et $\T'$ si pour tout $U' \in \T'$ tel que $f(x) \in U'$, il existe $U \in \T$ tel que $x \in U \subset f^{-1}(U')$.
 \end{definition}
 
-\begin{lemme}
+\begin{lemme}[Continuité globale et continuité locale] \label{lem: Continuité globale et continuité locale}
 	Sous les conditions de la \autoref{def: Continuité globale} et de la \autoref{def: Continuité locale}, une application $f : (X, \T) \to (X', \T')$ est continue si et seulement si $f$ est continue en tout $x \in X$.
 \end{lemme}
 
@@ -375,7 +375,7 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 }
 
 \subsection{Caractérisation de la continuité par les sous-bases}
-\begin{lemme} \label{lem: Caractérisation de la continuité par les sous-bases}
+\begin{lemme}[Caractérisation de la continuité par les sous-bases] \label{lem: Caractérisation de la continuité par les sous-bases}
 	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques. Soit $\mathcal S'$ une sous-base de $\T'$. Alors une application $f : X \to X'$ est continue par rapport à $\T$ et $\T'$ si et seulement si $f^{-1}(S') \in \T$ pour tout $S' \in \mathcal S'$.
 \end{lemme}
 
@@ -407,12 +407,12 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 	\end{enumerate}
 }
 
-\begin{lemme}
+\begin{lemme}[Continuité métrique et continuité topologique] \label{lem: Continuité métrique et continuité topologique}
 	Soient $(X, d)$ et $(X', d')$ des espaces métriques. Une application $f : (X, d) \to (X', d')$ est continue dans le sens de la métrique si et seulement si l'application $f : (X, \T_d) \to (X', \T_{d'})$ est continue dans le sens topologique.
 \end{lemme}
 
 \subsection{Caractérisation de la continuité par les fermés}
-\begin{theoreme} \label{thm: Caractérisation par les fermés}
+\begin{theoreme}[Caractérisation de la continuité par les fermés] \label{thm: Caractérisation de la continuité par les fermés}
 	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques. Soit $f : X \to X'$ une application. Alors les affirmations suivantes sont équivalentes : 
 	\begin{enumerate}
 		\item $f : (X, \T) \to (X', \T')$ est continue,
@@ -426,19 +426,19 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 		\begin{equation} \label{eq: adhérence}
 		U \cap A \neq \emptyset
 		\end{equation}
-		Or par continuité de $f$, si $U' \in \T'$, alors $f^{-1}(U') \in \T$. De plus comme $f(x) = y$, on sait que $x \in f^{-1} (U')$ pour un certain $U' \in \T'$. Mais par \eqref{eq: adhérence}, on a $A \cap f^{-1}(U') \neq \emptyset$, et donc en appliquant $f$ on a
+		Or par continuité de $f$, si $U' \in \T'$, alors $f^{-1}(U') \in \T$. Soit $U' \in \T'$ tel que $y \in U'$. Comme $f(x) = y$, on a $x \in f^{-1} (U') \in \T$. Mais par \eqref{eq: adhérence}, on a $A \cap f^{-1}(U') \neq \emptyset$, et donc en appliquant $f$ on a
 		\[
 		\emptyset \neq f(A \cap f^{-1}(U')) = f(A) \cap f(f^{-1}(U')) \subset f(A) \cap U'
 		\]
-		d'où $y \in \overline{f(A)}$. Ainsi on a montré $f(\overline A) \subset \overline{f(A)}$.
+		Ceci étant vrai pour tout ouvert $U'$ contenant $y$, on en déduit par la \autoref{thm: Caractérisation de l'adhérence} (avec la base $\T'$) que $y \in \overline{f(A)}$. Ainsi on a montré $f(\overline A) \subset \overline{f(A)}$.
 		
 		\item[$2. \implies 3.$ : ] Soit $A' \subset X'$ un sous-ensemble fermé par rapport à $\T'$. Alors
 		\[
 		f^{-1}(A') \subset \overline{f^{-1}(A')} \subset f^{-1} \Big(f \Big( \overline{f^{-1}(A')}\Big)\Big) \subset f^{-1} \Bigg(\underbrace{ \overline{f(f^{-1}(A'))}}_{\subset A'} \Bigg) \subset f^{-1}(\overline{A'}) = f^{-1}(A')
 		\]
-		Donc $f^{-1}(A') \subset \overline{f^{-1}(A')}$, donc $f^{-1}(A')$ est fermé par rapport à $\T$.
+		Donc $\overline{f^{-1}(A')} \subset f^{-1}(A')$, d'où $f^{-1}(A') = \overline{f^{-1}(A')}$ est fermé par rapport à $\T$.
 		
-		\item[$3. \implies 1.$ : ] Soit $U'$ un ouvert. On pose $C' =  X' \backslash U'$, il est donc fermé par hypothèse par rapport à $\T'$. De plus on sait que $f^{-1}(C')$ est fermé par rapport à $\T$, et donc
+		\item[$3. \implies 1.$ : ] Soit $U'$ un ouvert. On pose $C' = X' \backslash U'$, qui est fermé par rapport à $\T'$. Par hypothèse, $f^{-1}(C')$ est fermé par rapport à $\T$, et
 		\[
 		f^{-1}(C') = f^{-1}(X' \backslash U') = X \backslash f^{-1}(U') \implies f^{-1}(U') =  X \backslash f^{-1}(C')
 		\]
@@ -448,20 +448,20 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 }
 \subsection{Homéomorphisme}
 
-\begin{definition}[Homéomorphisme]
-	Soient $(X, \T)$ et $(X', \T')$ deux espaces topologiques. Une application continue $h : (X, \T) \to (X', \T')$ est un \textbf{homéomorphisme} si elle admet une réciproque continue $k : (X', \T') \to (X, \T)$. 
+\begin{definition}[Homéomorphisme] \label{def: Homéomorphisme}
+	Soient $(X, \T)$ et $(X', \T')$ deux espaces topologiques. Une application continue $h : (X, \T) \to (X', \T')$ est un \textbf{homéomorphisme}\index{homeomorphisme@homéomorphisme} si elle admet une réciproque continue $k : (X', \T') \to (X, \T)$. 
 	
-	Ainsi on dira que
+	Ainsi on dira que $(X, \T)$ et $(X', \T')$ sont \textbf{homéomorphes}\index{homeomorphe@homéomorphe}. Une propriété d'espaces topologiques préservée par homéomorphisme est appelée une \textbf{propriété topologique}\index{propriete@propriété topologique}.
 \end{definition}
 
 \section{Les sous-espaces topologiques}
-\begin{definition}
-	Soit $(X, \T)$ un espace topologique et $Y \subset X$  une partie de $X$. Alors on définit la \textbf{topologie induite} $\T_Y$ sur $Y$ comme
+\begin{definition}[Topologie induite] \label{def: Topologie induite}
+	Soit $(X, \T)$ un espace topologique et $Y \subset X$ une partie de $X$. Alors on définit la \textbf{topologie induite}\index{topologie!induite} $\T_Y$ sur $Y$ comme
 	\[
 	\T_Y = \{ U \cap Y \mid U \in \T\}
 	\]
 \end{definition}
-\begin{lemme}
+\begin{lemme}[Restriction et co-restriction] \label{lem: Restriction et co-restriction}
 	Soit $f : (X, \T) \to (X', \T')$ une application continue entre espaces topologiques. Alors pour des sous-ensembles $Y \subset X$ et $Z \subset X'$ tels que $\Ima f \subset Z$, on a
 	\begin{enumerate}
 		\item La restriction $f_{\mid_Y} : (Y, \T_Y) \to (X', \T')$
@@ -508,7 +508,7 @@ Tout comme la continuité standard, il est possible d'énoncer une version local
 	\end{enumerate}	
 }
 
-\begin{theoreme}[Théorème de recollement]
+\begin{theoreme}[Théorème de recollement] \label{thm: Théorème de recollement}
 	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques et $f : X \to X'$ une application. S'il existe une famille d'ouverts $\{U_i \mid i \in I\} \subset \T$ qui recouvre $X$ et que chaque restriction
 	\[
 	f_{\mid_{U_i}} : (U_i, \T_{U_i}) \to (X', \T')
@@ -526,7 +526,7 @@ f^{-1} (U')= \bigcup_{i \in I} f^{-1}_{\mid_{U_i}} (U') = \bigcup_{i \in I} (V_i
 ce qui montre bien que $f$ est continue.
 }
 
-\begin{proposition}[Théorème de recollement avec des fermés]
+\begin{proposition}[Théorème de recollement avec des fermés] \label{prop: Théorème de recollement avec des fermés}
 	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques et $f : X \to X'$ une application. S'il existe une famille de fermés $\{C_1, \ldots, C_n\}$ qui recouvre $X$ et que chaque restriction
 	\[
 	f_{\mid_{C_i}} : (C_i, \T_{C_i}) \to (X', \T')
@@ -534,24 +534,24 @@ ce qui montre bien que $f$ est continue.
 	est continue pour tout $i \in \entiers$, alors $f : (X, \T) \to (X', \T')$ est continue.	
 \end{proposition}
 
-\prf{On observe que
+\prf{Soit $C' \subset X'$ un fermé par rapport à $\T'$. On observe que
 	\[
-	f^{-1}(C')  = \bigcup_{i=1}^n f^{-1}_{\mid_{C_i}}(C')
+	f^{-1}(C') = \bigcup_{i=1}^n f^{-1}_{\mid_{C_i}}(C')
 	\]
-	est fermé puisque $f^{-1}_{\mid_{C_i}}(C')$ le sont de par le \autoref{thm: Caractérisation par les fermés}, et donc par le même \autoref{thm: Caractérisation par les fermés} on conclut bien que $f$ est continue.
+	Par le \autoref{thm: Caractérisation de la continuité par les fermés}, chaque $f^{-1}_{\mid_{C_i}}(C')$ est fermé dans $(C_i, \T_{C_i})$, c'est-à-dire de la forme $D_i \cap C_i$ avec $D_i$ fermé dans $X$. Comme $C_i$ est fermé dans $X$, $f^{-1}_{\mid_{C_i}}(C')$ est aussi fermé dans $X$. Ainsi $f^{-1}(C')$ est une réunion finie de fermés, donc fermé, et par le même \autoref{thm: Caractérisation de la continuité par les fermés} on conclut bien que $f$ est continue.
 }
 
 \section{La compacité}
 \lecture{2 novembre}
 
-\begin{definition}
-	Soit $(X, \T)$ un espace topologique et $Y \subset X$, alors on dit que $(Y, \T_Y)$ est \textbf{compact} si et seulement si
+\begin{definition}[Compacité] \label{def: Compacité}
+	Soit $(X, \T)$ un espace topologique et $Y \subset X$, alors on dit que $(Y, \T_Y)$ est \textbf{compact}\index{compact} si et seulement si
 	\[
 	\forall \mathcal U \subset \T, ~ Y \subset \bigcup_{U \in \mathcal U} U, ~\exists U_1, \ldots, U_n \in \mathcal U, \quad Y \subset \bigcup_{i=1}^n U_i
 	\]
 \end{definition}
 
-\begin{theoreme} \label{thm: sous-ensemble fermé d'un compact et image d'un compact par une application continue}
+\begin{theoreme}[Fermés d'un compact et image continue d'un compact] \label{thm: sous-ensemble fermé d'un compact et image d'un compact par une application continue}
 	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques et $Y \subset X$. Si $(X, \T)$ est compact alors
 	\begin{enumerate}
 		\item Si $Y$ est fermé par rapport à $\T$, alors $(Y, \T_Y)$ est aussi compact,
@@ -561,11 +561,11 @@ ce qui montre bien que $f$ est continue.
 
 \prf{On a dans l'ordre
 \begin{enumerate}
-	\item Soit $(X, \T)$ un espace topologique compact, et soit $Y \subset X$ un fermé. Puisque $Y$ est fermé, alors $Y^c \in \T$, par ailleurs
+	\item Soit $(X, \T)$ un espace topologique compact, et soit $Y \subset X$ un fermé. Soit $\mathcal U \subset \T$ tel que $Y \subset \bigcup_{U \in \mathcal U} U$. Puisque $Y$ est fermé, alors $Y^c \in \T$, par ailleurs
 	\[
-	X = Y \cup Y^c = \bigcup_{U \in \mathcal U} U \cup Y^c
+	X = Y \cup Y^c \subset \bigcup_{U \in \mathcal U} U \cup Y^c
 	\]
-	donc $\mathcal U \cup Y^c$ est un recouvrement d'ouverts de $X$, ainsi par compacité de $(X, \T)$, il existe $U_1, \ldots, U_n \in \mathcal U$ tels que
+	donc $\mathcal U \cup \{Y^c\}$ est un recouvrement d'ouverts de $X$, ainsi par compacité de $(X, \T)$, il existe $U_1, \ldots, U_n \in \mathcal U$ tels que
 	\[
 	X = \bigcup_{i=1}^n U_i \cup Y^c
 	\]
@@ -583,19 +583,19 @@ ce qui montre bien que $f$ est continue.
 	\[
 	\Ima f = \bigcup_{i=1}^n f(U_i) \subset \bigcup_{i=1}^n U_i'
 	\]
-	Donc $(\Ima f, \T_{\Ima f})$ est bien compact
+	Donc $(\Ima f, \T_{\Ima f})$ est bien compact.
 	\end{enumerate}
 }
 
 \begin{definition}[Propriété d'intersection finie] \label{def: PIF}
-	Soient $X$ un ensemble et $\mathcal C \subset \mathcal P(X)$. La collection $\mathcal C$ vérifie la \textbf{propriété d'intersection finie (PIF)} si pour tout $\{C_1, \ldots, C_n \} \subset \mathcal C$ et pour tout $n \in \N$, on a 
+	Soient $X$ un ensemble et $\mathcal C \subset \mathcal P(X)$. La collection $\mathcal C$ vérifie la \textbf{propriété d'intersection finie (PIF)}\index{propriete@propriété d'intersection finie (PIF)} si pour tout $n \geqslant 1$ et pour tout $\{C_1, \ldots, C_n \} \subset \mathcal C$, on a 
 	\[
 	\bigcap_{i=1}^n C_i \neq \emptyset
 	\]
 \end{definition}
 
-\begin{theoreme} \label{thm: Caractérisation de la compacité par les PIF}
-	Soit $(X, \T)$ un espace topologique, alors $(X, \T)$ est compact si et seulement si, si $\mathcal C \subset \mathcal P(X)$ vérifie la PIF et $C$ fermé par rapport à $\T$ pour tout $C \in \mathcal C$, alors
+\begin{theoreme}[Caractérisation de la compacité par la PIF] \label{thm: Caractérisation de la compacité par la PIF}
+	Soit $(X, \T)$ un espace topologique, alors $(X, \T)$ est compact si et seulement si pour toute collection $\mathcal C \subset \mathcal P(X)$ de fermés par rapport à $\T$ vérifiant la PIF, on a
 	\[
 	\bigcap_{C \in \mathcal C} C \neq \emptyset
 	\]
@@ -624,7 +624,7 @@ ce qui montre bien que $f$ est continue.
 		\[
 		\bigcap_{C \in \mathcal C} C = \bigcap_{U \in \mathcal U} U^c = \left(\bigcup_{U \in \mathcal U} U \right)^c = \emptyset
 		\]
-		Par conséquent, la collection $\mathcal C$ doit vérifier la PIF, donc il existe $U_1, \ldots, U_n$ tels que $\bigcap_{i=1}^n U_i^c = \emptyset$. D'où
+		Par conséquent, par hypothèse, la collection de fermés $\mathcal C$ ne peut pas vérifier la PIF, donc il existe $U_1, \ldots, U_n$ tels que $\bigcap_{i=1}^n U_i^c = \emptyset$. D'où
 		\[
 		X = \emptyset^c = \left(\bigcap_{i=1}^n U_i^c\right)^c = \bigcup_{i=1}^n U_i
 		\]
@@ -635,8 +635,8 @@ ce qui montre bien que $f$ est continue.
 \section{Les espaces produits}
 
 \subsection{Préliminaire sur le produit cartésien fini}
-\begin{definition}
-	Soit $X_1$ et $X_2$ des ensembles. Alors on définit les \textbf{projections} comme
+\begin{definition}[Projections] \label{def: Projections}
+	Soient $X_1$ et $X_2$ des ensembles. Alors on définit les \textbf{projections}\index{projection} comme
 	\[
 	\begin{array}{cccc}
 		\pr_1 : & X_1 \times X_2 & \to & X_1 \\
@@ -652,12 +652,12 @@ ce qui montre bien que $f$ est continue.
 	\]
 \end{definition}
 
-\begin{proposition}
-	Soient 
+\begin{proposition}[Propriété universelle du produit de deux ensembles] \label{prop: Propriété universelle du produit de deux ensembles}
+	Soient
 	\[
 	f_1 : Y \to X_1 \et f_2 : Y \to X_2
 	\]
-	des applications. Alors il existe une unique application continue $f = (f_1, f_2) : Y \to X_1 \times X_2$ telle que
+	des applications. Alors il existe une unique application $f = (f_1, f_2) : Y \to X_1 \times X_2$ telle que
 	\[
 	\pr_1 \circ (f_1, f_2) = f_1 \et \pr_2 \circ (f_1, f_2) = f_2
 	\]
@@ -676,12 +676,12 @@ ce qui montre bien que $f$ est continue.
 	\end{tikzcd}
 \end{figure}
 
-\begin{proposition}
+\begin{proposition}[Opérations sur les produits cartésiens] \label{prop: Opérations sur les produits cartésiens}
 	Soient $A_1, B_1 \subset X_1$ et $A_2, B_2 \subset X_2$. Alors on a 
 	\begin{enumerate}
 		\item $(A_1 \times A_2) \cap (B_1 \times B_2) = (A_1 \cap B_1) \times (A_2 \cap B_2)$;
 		
-		\item $(A_1 \times A_2) \cup (B_1 \times B_2) \subset (A_1 \cap B_1) \times (A_2 \cap B_2)$;
+		\item $(A_1 \times A_2) \cup (B_1 \times B_2) \subset (A_1 \cup B_1) \times (A_2 \cup B_2)$;
 		
 		\item Si $A_1 \subset X_1$ et $A_2 \subset X_2$ alors
 		\[
@@ -693,8 +693,8 @@ ce qui montre bien que $f$ est continue.
 
 \subsection{Produits finis d'espaces topologiques}
 
-\begin{definition}
-	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. La \textbf{topologie produit} sur $X_1 \times X_2$ est la plus petite topologie $\T$ telle que les projections
+\begin{definition}[Topologie produit] \label{def: Topologie produit}
+	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. La \textbf{topologie produit}\index{topologie!produit} sur $X_1 \times X_2$ est la plus petite topologie $\T$ telle que les projections
 	\[
 	\pr_i : (X_1 \times X_2, \T) \to (X_i, \T_i)
 	\]
@@ -703,7 +703,7 @@ ce qui montre bien que $f$ est continue.
 
 
 \lecture{9 novembre}
-\begin{lemme} \label{lem: Sous base du l'espace produit}
+\begin{lemme}[Sous-base de la topologie produit] \label{lem: Sous-base de la topologie produit}
 	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. Alors $\T_1 * \T_2$ est la topologie engendrée par la sous-base
 	\[
 	\mathcal S_* = \{ U_1 \times X_2 \mid U_1 \in \T_1\} \cup \{X_1 \times U_2 \mid U_2 \in \T_2\}
@@ -731,7 +731,7 @@ ce qui montre bien que $f$ est continue.
 	D'où $\T_{\mathcal S_*} = \T_1 * \T_2$.
 }
 
-\begin{proposition}
+\begin{proposition}[Base de la topologie produit] \label{prop: Base de la topologie produit}
 	Soient $(X_1, \T_1)$ et $(X_2, \T_2)$ des espaces topologiques. Alors une base de $\T_1 * \T_2$ est donnée par
 	\[
 	\mathcal B_* = \{U_1 \times U_2 \mid U_1 \in \T_1, \, U_2 \in \T_2\}
@@ -740,7 +740,7 @@ ce qui montre bien que $f$ est continue.
 
 \prf{Comme on connaît une sous-base $\mathcal S_*$ de la topologie produit $\T_1*\T_2$, alors pour obtenir une base il suffit de prendre toutes les intersections de tous ces éléments. Ainsi soit
 	\[
-	U_1 \times X_2, U_2 \times X_2, \ldots, U_k \times X_2 \et X_1 \times V_1, X_1 \times V_2, \ldots , X_1 \times V_l
+	U_1 \times X_2, U_2 \times X_2, \ldots, U_k \times X_2 \et X_1 \times V_1, X_1 \times V_2, \ldots , X_1 \times V_\ell
 	\]
 	où $U_i \in \T_1$ et $V_j \in \T_2$. Comme
 	\begin{align*}
@@ -759,7 +759,7 @@ ce qui montre bien que $f$ est continue.
 	Ainsi tout produit $U \times V$ appartient à la base $\mathcal B_*$ engendrée par la sous-base $\mathcal S_*$. Et donc la proposition suit.
 }
 
-\begin{corollaire} \label{cor: Base d'un espace produit engendré par les bases respectives}
+\begin{corollaire}[Base produit à partir de bases] \label{cor: Base d'un espace produit engendré par les bases respectives}
 	Soient $\mathcal B_1$ et $\mathcal B_2$ des bases de $\T_1$ et $\T_2$ respectivement. Alors
 	\[
 	\mathcal B_\star = \{ B_1 \times B_2 \mid B_i \in \mathcal B_i, \, \forall i =1,2\}
@@ -773,11 +773,15 @@ ce qui montre bien que $f$ est continue.
 	\end{align*}
 	Ce qui implique que $\T_{\mathcal B_\star} \subset \T_{\mathcal B_*}$. 
 	
-	Réciproquement, soient $U \in \T_1$ et $V \in \T_2$ et considérons $(x_1, x_2) \in U \times V$. Comme $\mathcal B_1$ et $\mathcal B_2$ sont des bases
+	Réciproquement, soient $U \in \T_1$ et $V \in \T_2$ et considérons $(x_1, x_2) \in U \times V$. Comme $\mathcal B_1$ et $\mathcal B_2$ sont des bases de $\T_1$ et $\T_2$, il existe $B_1 \in \mathcal B_1$ et $B_2 \in \mathcal B_2$ tels que $x_1 \in B_1 \subset U$ et $x_2 \in B_2 \subset V$, d'où
+	\[
+	(x_1, x_2) \in B_1 \times B_2 \subset U \times V
+	\]
+	Par le \autoref{lem: Comparaison de bases}, on obtient $\T_{\mathcal B_*} \subset \T_{\mathcal B_\star}$, d'où l'égalité.
 }
 
 
-\begin{theoreme} \label{thm: Propriété universelle de la topologie produit}
+\begin{theoreme}[Propriété universelle de la topologie produit] \label{thm: Propriété universelle de la topologie produit}
 	Soient $(X_1,\T_1)$ et $(X_2, \T_2)$ des espaces topologiques. Soit encore $\T$ une topologie sur $X_1 \times X_2$. Alors $\T = \T_1 * \T_2$ si et seulement si
 	\begin{enumerate}
 		\item Les projections
@@ -814,7 +818,7 @@ Supposons que la topologie $\T$ sur $X_1 \times X_2$ est $\T = \T_1 * \T_2$ et m
 				\[
 				\pr_i \circ h : (Y, \T') \to (X_i, \T_i)
 				\]
-				soient continues. On considère la sous-base $\mathcal S_*$ de $\T_1 * \T_2$ du \autoref{lem: Sous base du l'espace produit}. Or on sait que
+				soient continues. On considère la sous-base $\mathcal S_*$ de $\T_1 * \T_2$ du \autoref{lem: Sous-base de la topologie produit}. Or on sait que
 				\[
 				\pr_1^{-1}(U_1) = U_1 \times X_2 \et \pr_2^{-1}(U_2) = X_1 \times U_2
 				\]
@@ -833,17 +837,18 @@ Supposons que la topologie $\T$ sur $X_1 \times X_2$ est $\T = \T_1 * \T_2$ et m
 				Et donc par le \autoref{lem: Caractérisation de la continuité par les sous-bases} on conclut bien que $h$ est continue.
 			\end{enumerate}
 		\end{enumerate}
+	Réciproquement, supposons que $\T$ vérifie 1. et 2. Par 1. et par minimalité de $\T_1 * \T_2$, on a $\T_1 * \T_2 \subset \T$. Par ailleurs, en appliquant 2. à $(Y, \T') = (X_1 \times X_2, \T_1 * \T_2)$ et $h = \mathrm{id}$, les applications $\pr_i \circ h = \pr_i : (X_1 \times X_2, \T_1 * \T_2) \to (X_i, \T_i)$ sont continues, donc $\mathrm{id} : (X_1 \times X_2, \T_1 * \T_2) \to (X_1 \times X_2, \T)$ est continue, c'est-à-dire $\T \subset \T_1 * \T_2$. D'où $\T = \T_1 * \T_2$.
 }
 
 \subsection{Produits cartésiens quelconques}
 
 
-\begin{definition}
-	Soient $X_1,\ldots, X_n$ des ensembles. On pose le \textbf{produit cartésien} 
+\begin{definition}[Produit cartésien fini et évaluations] \label{def: Produit cartésien fini et évaluations}
+	Soient $X_1,\ldots, X_n$ des ensembles. On pose le \textbf{produit cartésien}\index{produit cartésien} 
 	\[
 	\Pi (X_1, \ldots, X_n) = \Big\{ f : \{1, \ldots, n\} \to \bigcup_{i=1}^n X_i \mid f(i) \in X_i \Big\}
 	\]
-	et les \textbf{évaluations}
+	et les \textbf{évaluations}\index{evaluation@évaluation}
 	\[
 	\begin{array}{cccc}
 		\ev_i : &\Pi (X_1, \ldots, X_n) & \to & X_i \\
@@ -853,7 +858,7 @@ Supposons que la topologie $\T$ sur $X_1 \times X_2$ est $\T = \T_1 * \T_2$ et m
 \end{definition}
 
 
-\begin{lemme}
+\begin{lemme}[Identification des produits cartésiens] \label{lem: Identification des produits cartésiens}
 	Il existe une bijection
 	\[
 	\varphi : X_1 \times \ldots \times X_n \to \Pi(X_1, \ldots, X_n)
@@ -889,8 +894,8 @@ En d'autres termes, on a le diagramme commutatif suivant :
 	est un inverse de $\varphi$.
 }
 
-\begin{definition}
-	Soit $\mathcal X = \{X_i \mid i \in I\}$ une collection d'ensembles. Alors le \textbf{produit cartésien} de la collection $\mathcal X$ est
+\begin{definition}[Produit cartésien quelconque] \label{def: Produit cartésien quelconque}
+	Soit $\mathcal X = \{X_i \mid i \in I\}$ une collection d'ensembles. Alors le \textbf{produit cartésien}\index{produit cartésien} de la collection $\mathcal X$ est
 	\[
 	\prod_{i \in I} X_i = \Big\{f : I \to \bigcup_{i \in I}X_i ~\big | ~f(i) \in X_i \Big\}
 	\]
@@ -904,8 +909,8 @@ En d'autres termes, on a le diagramme commutatif suivant :
 	pour tout $i \in I$.
 \end{definition}
 
-\begin{remarque}
-	On a des propriétés familières aux produits	cartésiens finis,
+\begin{remarque}[Propriétés du produit cartésien] \label{rmq: Propriétés du produit cartésien}
+	On retrouve des propriétés familières des produits cartésiens finis :
 	\begin{enumerate}
 		\item Soient des sous-ensembles $A_i \subset X_i$ pour tout $i \in I$, alors on peut voir le produit cartésien $\prod_{i \in I} A_i$ comme un sous-ensemble de $\prod_{i \in I} X_i$, c'est-à-dire
 		\[
@@ -925,7 +930,7 @@ En d'autres termes, on a le diagramme commutatif suivant :
 	\end{enumerate}
 \end{remarque}
 
-\begin{theoreme} \label{thm: Propriétés universelle des produits cartésiens}
+\begin{theoreme}[Propriété universelle du produit cartésien] \label{thm: Propriété universelle des produits cartésiens}
 	Soient $\mathcal X = \{X_i \mid i \in I\}$ une collection d'ensembles et $Y$ un ensemble. Alors pour tout
 	\[
 	\{g_i : Y \to X_i \mid i \in I\}
@@ -946,7 +951,7 @@ En d'autres termes, on a le diagramme commutatif suivant :
 		\arrow["{g_j}", from=1-1, to=2-2]
 		\arrow["{\mathrm{pr}_j}", from=1-3, to=2-2]
 	\end{tikzcd}
-	\caption*{Diagramme commutatif du \autoref{thm: Propriétés universelle des produits cartésiens}.}
+	\caption*{Diagramme commutatif du \autoref{thm: Propriété universelle des produits cartésiens}.}
 \end{figure}
 
 \prf{Comme on veut avoir $\pr_j \circ g = g_j$ pour tout $j \in I$, on doit avoir
@@ -960,36 +965,36 @@ En d'autres termes, on a le diagramme commutatif suivant :
 				& j & \mapsto & g_j(y)
 	\end{array}
 	\]
-	Cette application est clairement définie. De plus, il s'agit de la seule application qui vérifie $\pr_j \circ g = g_j$ pour tout $j \in I$.
+	Cette application est bien définie. De plus, il s'agit de la seule application qui vérifie $\pr_j \circ g = g_j$ pour tout $j \in I$.
 }
 
 \subsection{Produits quelconques d'espaces topologiques}
 
-\begin{definition}
-	Soit $\{ (X_i, \T_i) \mid i \in I\}$ une collection d'espaces topologiques. La \textbf{topologie produit} sur $\prod_{i \in I} X_i$ est la plus petite topologie $\T$ telle que les projections
+\begin{definition}[Topologie produit quelconque] \label{def: Topologie produit quelconque}
+	Soit $\{ (X_i, \T_i) \mid i \in I\}$ une collection d'espaces topologiques. La \textbf{topologie produit}\index{topologie!produit} sur $\prod_{i \in I} X_i$ est la plus petite topologie $\T$ telle que les projections
 	\[
 	\pr_j : \left( \prod_{i \in I} X_i, \T \right) \to (X_j, \T_j)
 	\]
 	soient continues, pour tout $j \in I$. On la note $\underset{i \in I}* \T_i$.
 \end{definition}
 
-\begin{lemme} \label{lem: Sous-base de l'espace produit infini}
+\begin{lemme}[Sous-base de la topologie produit quelconque] \label{lem: Sous-base de l'espace produit infini}
 	Pour toute collection d'espaces topologiques $\{ (X_i, \T_i) \mid i \in I\}$, la topologie produit associée $\underset{i \in I}* \T_i$ est celle dont une sous-base est
 	\[
 	\mathcal S_* =  \{ \pr_i^{-1} (U_i) \mid U_i \in \T_i \et i \in I\}
 	\]
 \end{lemme}
 
-\prf{La preuve est très semblable au cas du produit fini du \autoref{lem: Sous base du l'espace produit}.}
+\prf{La preuve est très semblable au cas du produit fini du \autoref{lem: Sous-base de la topologie produit}.}
 
-\begin{proposition}
+\begin{proposition}[Base de la topologie produit quelconque] \label{prop: Base de la topologie produit quelconque}
 	Pour toute collection d'espaces topologiques $\{(X_i, \T_i) \mid i \in I\}$, la topologie produit associée $\underset{i \in I}* \T_i$ est celle dont une base est
 	\[
 	\mathcal B_* = \Big\{ \prod_{i \in I} V_i \bmid V_i \in \T_i \et \# \{ i \mid V_i \neq X_i\} < \infty \Big\}
 	\]
 \end{proposition}
 
-\prf{Par le \autoref{lem: Base engendré par une sous-base de topologie} ainsi que le \autoref{lem: Sous-base de l'espace produit infini}, il suffit de calculer toutes les intersections \textbf{finies} des éléments de 
+\prf{Par le \autoref{lem: Base engendrée par une sous-base de topologie} ainsi que le \autoref{lem: Sous-base de l'espace produit infini}, il suffit de calculer toutes les intersections \textbf{finies} des éléments de 
 	\[
 	\mathcal S_* =  \{ \pr_i^{-1} (U_i) \mid U_i \in \T_i \et i \in I\}
 	\]
@@ -997,7 +1002,7 @@ En d'autres termes, on a le diagramme commutatif suivant :
 	\[
 	\pr_{j_1}^{-1} (U_{j_1}) \cap \pr_{j_2}^{-1}(U_{j_2}) \cap \ldots \cap \pr_{j_k}^{-1} (U_{j_k}) = \prod_{i \in I} V_i
 	\]
-	et donc si tous les $j_k$ sont différents, alors
+	et donc si les $j_l$ sont deux à deux distincts, alors
 	\[
 	V_i = \begin{cases}
 		U_{j_l} & \text{si } i = j_l \text{ pour un } 1 \le l \le k,\\
@@ -1011,17 +1016,18 @@ En d'autres termes, on a le diagramme commutatif suivant :
 	comme souhaité.
 }
 
-\begin{corollaire}
+\begin{corollaire}[Base produit quelconque à partir de bases] \label{cor: Base produit quelconque à partir de bases}
 	Si $\mathcal B_i$ est une base de topologie de $\T_i$ pour tout $i \in I$, alors
 	\[
 	\mathcal B_* = \Big\{ \prod_{i \in I} B_i \mid B_i \in \mathcal B_i \cup \{X_i\} \et \# \{i \mid B_i \neq X_i \} < \infty  \Big\}
 	\]
+	est une base de $\underset{i \in I}* \T_i$.
 \end{corollaire}
 
 \prf{La preuve est semblable au cas du produit fini du \autoref{cor: Base d'un espace produit engendré par les bases respectives}.}
 
 
-\begin{theoreme}
+\begin{theoreme}[Propriété universelle de la topologie produit quelconque] \label{thm: Propriété universelle de la topologie produit quelconque}
 	Soit $\{(X_i, \T_i) \mid i \in I\}$ une collection d'espaces topologiques. Soit $\T'$ une topologie sur $\prod_{i \in I} X_i$. Alors $\T' = \underset{i \in I} * \T_i$ si et seulement si
 	\begin{enumerate}
 		\item Les projections
@@ -1029,7 +1035,7 @@ En d'autres termes, on a le diagramme commutatif suivant :
 		\pr_j : \left( \prod_{i \in I}X_i, \T'\right) \to (X_j, \T_j)
 		\]
 		sont continues pour tout $j \in I$, et 
-		\item Pour tout
+		\item Pour tout espace topologique $(Y, \T)$ et toute famille
 		\[
 		\{f_i : Y \to X_i \mid i \in I\}
 		\]
@@ -1052,7 +1058,7 @@ En d'autres termes, on a le diagramme commutatif suivant :
 
 \subsection{Preuve dans le cas fini}
 
-\begin{lemme} \label{lem: Lemme du tube}
+\begin{lemme}[Lemme du tube] \label{lem: Lemme du tube}
 	Soient $(X, \T)$ et $(X', \T')$ des espaces topologiques avec $(X', \T')$ compact. Soit $W \in \T * \T'$. S'il existe un $x_0 \in X$ tel que $\{x_0\} \times X' \subset W$, alors il existe $U \in \T$ tel que $x_0 \in U$ et $U \times X' \subset W$.
 \end{lemme}
 
@@ -1085,7 +1091,7 @@ $(y,y') \in U_{x'_j} \times V_{x'_j} \subset W$.
 }
 
 
-\begin{proposition}
+\begin{proposition}[Produit fini de compacts] \label{prop: Produit fini de compacts}
 	Tout produit fini d'espaces topologiques compacts est compact.
 \end{proposition}
 
@@ -1123,7 +1129,7 @@ et ainsi $X \times X'$ admet bien un recouvrement fini.
 	pour tout $a \in A$.
 \end{lemme}
 
-\begin{lemme} \label{lem: Existence d'un sous-ensemble maximal vérifiant la PIF}
+\begin{lemme}[Existence d'une collection maximale vérifiant la PIF] \label{lem: Existence d'un sous-ensemble maximal vérifiant la PIF}
 	Soient $X$ un ensemble et $\mathcal A \subset \mathcal P(X)$ un ensemble de sous-ensembles. Si $\mathcal A$ vérifie la \pif, alors il existe $\mathcal D \subset \mathcal P(X)$ tel que
 	\begin{enumerate}
 		\item $\mathcal A \subset \mathcal D$,
@@ -1136,14 +1142,14 @@ et ainsi $X \times X'$ admet bien un recouvrement fini.
 	\[
 	\mathbb A = \{ \mathcal B \subset \mathcal P(X) \mid \mathcal A \subset \mathcal B \et \mathcal B \text{ vérifie la $\PIF$.}\}
 	\] 
-	Ainsi si $\mathbb B \subset \mathbb A$ est un sous-ensemble, alors il admet une borne supérieure. En effet si on pose
+	Ainsi si $\mathbb B \subset \mathbb A$ est un sous-ensemble totalement ordonné pour l'inclusion, alors il admet une borne supérieure. En effet si on pose
 	\[
 	\mathcal C = \bigcup_{\mathcal B \in \mathbb B} \mathcal B
 	\]
 	alors $\mathcal C$ contient $\mathcal A$ par construction. De plus il est facile de voir que $\mathcal C$ vérifie la $\PIF$. Par conséquent, $\mathcal C \in \mathbb A$ et pour tout $\mathcal B \in \mathbb B$, on a $\mathcal B \subset \mathcal C$, il s'agit donc d'une borne supérieure de $\mathbb B$. Et donc par le \autoref{lem: Lemme de Zorn} sur l'ensemble partiellement ordonné $(\mathbb A, \subsetneq)$, on sait que $\mathbb A$ admet un élément maximal, c'est-à-dire qu'il existe $\mathcal D$ contenant $\mathcal A$ maximal par rapport à la $\PIF$.	
 }
 
-\begin{lemme} \label{lem: caractérisation de la maximalité par rapport à la PIF}
+\begin{lemme}[Caractérisation de la maximalité pour la PIF] \label{lem: caractérisation de la maximalité par rapport à la PIF}
 	Soient $X$ un ensemble et $\mathcal D \subset \mathcal P(X)$ maximal par rapport à la \pif. Alors
 	\begin{enumerate}
 		\item Si $D_1, \ldots, D_n \in \mathcal D$, alors $\bigcap_{i=1}^n D_i \in \mathcal D$,
@@ -1179,10 +1185,11 @@ et ainsi $X \times X'$ admet bien un recouvrement fini.
 	Tout produit d'espaces compacts est compact.
 \end{theoreme}
 
-\prf{On considère $X = \prod_{i \in I} X_i$ où chaque $(X_i, \T_i)$ est un espace topologique compact. On veut montrer que $(X, \T)$ est aussi compact. Par le \autoref{thm: Caractérisation de la compacité par les PIF}, il suffit de montrer que pour tout $\mathcal A \subset \mathcal P(X)$ satisfaisant la $\PIF$, on a 
+\prf{On considère $X = \prod_{i \in I} X_i$ où chaque $(X_i, \T_i)$ est un espace topologique compact, muni de la topologie produit $\T = \underset{i \in I}* \T_i$. On veut montrer que $(X, \T)$ est aussi compact. Par le \autoref{thm: Caractérisation de la compacité par la PIF}, il suffit de montrer que pour tout $\mathcal A \subset \mathcal P(X)$ satisfaisant la $\PIF$, on a 
 	\[
-	\bigcap_{A \in \mathcal A} A \neq \emptyset
+	\bigcap_{A \in \mathcal A} \overline A \neq \emptyset
 	\]
+	(en effet, si $\mathcal A$ est une collection de fermés, alors $\overline A = A$ pour tout $A \in \mathcal A$).
 Supposons donc que $\mathcal A \subset \mathcal P(X)$ satisfait la $\PIF$. Alors par le \autoref{lem: Existence d'un sous-ensemble maximal vérifiant la PIF}, il existe un sous-ensemble $\mathcal D \subset \mathcal P(X)$ qui est maximal par rapport à la $\PIF$ tel que $\mathcal A  \subset \mathcal D$. Si on pose
 \[
 \mathcal D_i = \{\pr_i(D) \mid D \in \mathcal D\} \subset \mathcal P(X_i)
@@ -1205,5 +1212,5 @@ et donc $\pr_{i_k}^{-1}(U_k) \in \mathcal D$ par le \autoref{lem: caractérisati
 \[
 B \cap D \neq \emptyset, \quad \forall D \in \mathcal D
 \]
-ce qui montre bien que $\bm x \in \bigcap_{D \in \mathcal D} \overline D$.
-}
+ce qui montre bien, par la \autoref{thm: Caractérisation de l'adhérence}, que $\bm x \in \bigcap_{D \in \mathcal D} \overline D \subset \bigcap_{A \in \mathcal A} \overline A$ puisque $\mathcal A \subset \mathcal D$.
+}

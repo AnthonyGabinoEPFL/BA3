@@ -1,9 +1,314 @@
 \chapter{Autour de la notion de connexe}
 
-\begin{definition}
-	Un espace topologique $(X, \T)$ vérifie la \textbf{propriété de valeur intermédiaire} (PVI) si toute application continue
+\section{Espaces connexes}
+
+\begin{definition}[Propriété des valeurs intermédiaires] \label{def: Propriété des valeurs intermédiaires}
+	Un espace topologique $(X, \T)$ vérifie la \textbf{propriété des valeurs intermédiaires}\index{propriete@propriété des valeurs intermédiaires (PVI)} (PVI) si pour toute application continue
 	\[
 	f : (X, \T) \to (\R, \Tst)
 	\]
-	et pour tout $x < y \in \Ima f$, on a $[x,y] \subset \Ima f$.
+	et pour tous $x < y \in \Ima f$, on a $[x,y] \subset \Ima f$.
+\end{definition}
+
+\begin{theoreme}[Caractérisation de la PVI] \label{thm: Caractérisation de la PVI}
+	Un espace topologique $(X, \T)$ ne vérifie pas la PVI si et seulement s'il existe des ouverts $U,V \in \T \backslash \{\emptyset\}$ tels que
+	\[
+	U \cup V = X \et U \cap V = \emptyset
+	\]
+	Un tel couple $(U,V)$ est appelé une \textbf{séparation}\index{separation@séparation} de $(X, \T)$, et on le note $U \mid V$.
+\end{theoreme}
+
+\prf{
+\begin{enumerate}
+	\item[$\implies$] Si $(X, \T)$ ne vérifie pas la PVI, alors il existe une application continue
+	\[
+		f : (X, \T) \to (\R, \Tst)
+	\]
+	telle que $[x,y] \not \subset \Ima f$ où $x,y \in \Ima f$. Autrement dit, il existe $z \in [x,y]$ tel que $z \not \in \Ima f$. On pose donc
+	\[
+	U = f^{-1} (]-\infty, z[) \et V = f^{-1} (]z, \infty[)
+	\]
+	qui sont des ouverts car $f$ est continue. Et il est facile de voir que
+	\[
+	U \cup V = X \et U \cap V = \emptyset
+	\]
+	\item[$\impliedby$] Supposons qu'il existe deux ouverts $U,V \in \T \backslash \{\emptyset\}$ tels que
+	\[
+	U \cup V = X \et U \cap V = \emptyset
+	\]
+	Alors pour $a < b \in \R$, on définit
+	\[
+	\begin{array}{cccc}
+		f: & (X, \T) & \to & \R \\ & x& \mapsto & \begin{cases}
+			a & \si x \in U \\ b & \si x \in V
+		\end{cases}
+	\end{array}
+	\]
+	Cette application est bien définie car $U \cap V = \emptyset$ et $U \cup V = X$. Par ailleurs
+	\[
+	f : (X, \T) \to (\R, \Tst)
+	\]
+	est bien continue car pour tout $W \in \Tst$
+	\[
+	f^{-1}(W) \in \{\emptyset, U, V, X\} \subset \T
+	\]
+	Cependant, pour tout $c \in ]a,b[$, on a $c \notin \Ima f$. Ainsi, $(X, \T)$ ne vérifie pas la PVI.
+\end{enumerate}
+}
+
+\begin{definition}[Connexité] \label{def: Connexité}
+	Un espace topologique $(X, \T)$ est dit \textbf{connexe}\index{connexe} s'il n'admet aucune séparation. Et par le \autoref{thm: Caractérisation de la PVI}, on a
+	\[
+	(X, \T) \text{ connexe} \iff (X, \T) \text{ vérifie la PVI}
+	\]
+\end{definition}
+
+\begin{proposition}[Propriétés élémentaires des connexes] \label{prop: Propriétés élémentaires des connexes}
+	On a les affirmations suivantes :
+	\begin{enumerate}
+		\item Si $(X, \T)$ est connexe et $A \subset X$ est ouvert et fermé par rapport à $\T$, alors
+		\[
+		A = X \ou A = \emptyset
+		\]
+		\item L'image d'un connexe par une application continue est encore connexe,
+		\item Si $(Y, \T_Y)$ est un sous-espace topologique connexe de $(X, \T)$ et $U \mid V$ est une séparation de $(X, \T)$, alors
+		\[
+		Y \subset U \ou Y \subset V
+		\]
+		\item La connexité est une propriété topologique.
+	\end{enumerate}
+\end{proposition}
+
+\prf{
+	\begin{enumerate}
+		\item Par l'absurde supposons que $\emptyset \neq A \subsetneq X$, alors on a la séparation 
+		\[
+		A \mid X \backslash A
+		\]
+		ce qui contredirait le fait que $(X, \T)$ est connexe. Ainsi $A = \emptyset$ ou $A = X$.
+		
+		\item cf. série d'exercices.
+		
+		\item Soit $U \mid V$ une séparation de $(X, \T)$, on considère les quantités
+		\[
+		U \cap Y \in \T_Y \et V \cap Y \in \T_Y
+		\]
+		Alors
+		\[
+		(U \cap Y) \cup (V \cap Y) = (U \cup V) \cap Y = X \cap Y = Y
+		\]
+		et
+		\[
+		(U \cap Y) \cap (V \cap Y) = (U \cap V) \cap Y = \emptyset
+		\]
+		Puisque $(Y, \T_Y)$ est connexe, on ne peut pas avoir de séparation, ainsi 
+		\[
+		U \cap Y = \emptyset \ou V \cap Y = \emptyset
+		\]
+		et donc la propriété suit.
+		
+		\item cf. série d'exercices.
+	\end{enumerate}
+}
+
+\begin{proposition}[Réunions, adhérences et produits de connexes] \label{prop: Réunions, adhérences et produits de connexes}
+	\begin{enumerate}
+		\item Soient $(X, \T)$ un espace topologique et $\{A_i \mid i \in I\} \subset \mathcal P(X)$. On pose $A = \bigcup_{i \in I} A_i$, si
+		\[
+		\bigcap_{i \in I} A_i \neq \emptyset \et (A_i, \T_{A_i}) \text{ est connexe pour tout } i \in I
+		\]
+		alors $(A, \T_A)$ est connexe.
+		
+		\item Soient $(X, \T)$ un espace topologique et $A \subset X$. Si $(A, \T_A)$ est connexe, alors
+		\[
+		(B, \T_B) \where A \subset B \subset \overline A
+		\]
+		est aussi connexe.
+		
+		\item Tout produit fini d'espaces connexes est connexe.
+	\end{enumerate}
+\end{proposition}
+
+\prf{Dans l'ordre on a 
+	\begin{enumerate}
+		\item Soient $f : (A, \T_A) \to (\R, \Tst)$ une application continue et $x < y \in \Ima f$.	Soit $z \in [x,y]$. Mais comme $A = \bigcup_{i \in I} A_i$, il existe $i_0, i_1 \in I$ et, $a_0 \in A_{i_0}$ et $a_1 \in A_{i_1}$ tels que
+		\[
+		f(a_0) = x \et f(a_1) = y
+		\]
+		\begin{itemize}
+			\item Si $i_0 = i_1$, on peut conclure, car
+			\[
+			f_{\mid_{A_{i_0}}} : (A_{i_0}, \T_{A_{i_0}}) \to (\R, \Tst)
+			\]
+			est continue et $x = f(a_0), y = f(a_1) \in \Ima f_{\mid_{A_{i_0}}}$. Or par hypothèse, $(A_{i_0}, \T_{A_{i_0}})$ est connexe, il vérifie donc la PVI. Ainsi il existe $a_2 \in A_{i_0} \subset A$ tel que $f(a_2) = z$, donc $z \in \Ima f$.
+			
+			\item Si $i_0 \neq i_1$, par hypothèse il existe $b \in A_{i_0} \cap A_{i_1}$.
+			\begin{itemize}
+				\item Si $z$ est compris entre $x = f(a_0)$ et $f(b)$, alors comme $a_0, b \in A_{i_0}$ et que $(A_{i_0}, \T_{A_{i_0}})$ vérifie la PVI, il existe $a \in A_{i_0}$ tel que $f(a) = z$.
+				\item Sinon, $z$ est compris entre $f(b)$ et $y = f(a_1)$, et comme $b, a_1 \in A_{i_1}$ et que $(A_{i_1}, \T_{A_{i_1}})$ vérifie la PVI, il existe $a \in A_{i_1}$ tel que $f(a) = z$.
+			\end{itemize}
+			Dans les deux cas, $z \in \Ima f$.
+		\end{itemize}
+		En conclusion, $(A, \T_A)$ vérifie la PVI et donc est connexe.
+		
+		\item Soit $A \subset B \subset \overline A$, si $U \mid V$ est une séparation de $(B, \T_B)$, alors il existe $\emptyset \neq \widetilde U, \widetilde V \in \T$ tels que
+		\[
+		U = \widetilde U \cap B \et V = \widetilde V \cap B
+		\]
+		avec
+		\[
+		U \cup V = B \et U \cap V = \emptyset
+		\]
+		Soit $u \in U \subset B \subset \overline A$. Comme $\widetilde U$ est un ouvert contenant $u$, par la \autoref{thm: Caractérisation de l'adhérence} (avec la base $\T$), on a $\widetilde U \cap A \neq \emptyset$, et de même pour $\widetilde V$. Comme $A \subset B$, on a donc
+		\[
+		U \cap A \neq \emptyset \et V \cap A \neq \emptyset
+		\]
+		Mais alors on aurait une séparation $U \cap A \mid V \cap A$ de $A$ parce que
+		\[
+		U \cap A = \widetilde U \cap A \in \T_A \et V \cap A = \widetilde V \cap A \in \T_A
+		\]
+		et
+		\[
+		(U \cap A) \cup (V \cap A) = (U \cup V) \cap A = B \cap A = A
+		\]
+		Cela contredit le fait que $(A, \T_A)$ est connexe. Ainsi il n'existe pas de séparation de $(B, \T_B)$.
+		
+		\item Soient $(X, \T)$ et $(X', \T')$ des espaces connexes. Puisque la connexité est une propriété topologique et pour tout $x_0 \in X$ et $x_0' \in X'$ on a
+		\[
+		(\{x_0\} \times X', \T_{\{x_0\}} * \T') \simeq (X', \T') \et (X \times \{x_0'\}, \T * \T'_{\{x_0'\}}) \simeq (X, \T)
+		\]
+		alors ils sont respectivement connexes. Donc par le point $1.$, si
+		\[
+		T_{x_0, x_0'} \coloneqq \big(\{x_0\} \times X'\big) \cup \big( X \times \{x_0'\}\big)
+		\]
+		alors $\Big(T_{x_0, x_0'}, (\T * \T')_{T_{x_0, x_0'}}\Big)$ est aussi connexe. Or on observe que
+		\[
+		\bigcup_{x_0 \in X} T_{x_0, x_0'} = X \times X' \et \bigcap_{x_0 \in X} T_{x_0, x_0'} = X \times \{x_0'\} \neq \emptyset
+		\]
+		et donc par le point 1., on sait que $(X \times X', \T * \T')$ est connexe. Pour un produit fini quelconque, on procède par récurrence en utilisant cette construction.
+	\end{enumerate}
+}
+
+
+\section{Espaces connexes par arcs}
+
+\begin{definition}[Chemin] \label{def: Chemin}
+	Un \textbf{chemin}\index{chemin!dans un espace topologique} dans un espace topologique $(X, \T)$ est une application continue
+	\[
+	\lambda : \Big( [0,1], (\Tst)_{[0,1]}\Big) \to (X, \T)
+	\]
+	Si $\lambda(0) = x_0$ et $\lambda(1) = x_1$, alors on dit que $\lambda$ est un chemin de $x_0$ vers $x_1$.
+\end{definition}
+
+\begin{definition}[Connexité par arcs] \label{def: Connexité par arcs}
+	Un espace topologique $(X, \T)$ est \textbf{connexe par arcs}\index{connexe!par arcs} si pour tous $x_0, x_1 \in X$, il existe un chemin $\lambda$ dans $X$ tel que $\lambda(0) = x_0$ et $\lambda(1)= x_1$.
+\end{definition}
+
+\begin{proposition}[Connexité par arcs, connexité et homéomorphismes] \label{prop: Connexité par arcs, connexité et homéomorphismes}
+	\begin{enumerate}
+		\item Tout espace connexe par arcs est connexe,
+		\item La connexité par arcs est une propriété topologique.
+	\end{enumerate}
+\end{proposition}
+
+\prf{
+	\begin{enumerate}
+		\item cf. série d'exercices.
+		
+		\item Soit 
+		\[
+		h : (X, \T) \to (X', \T')
+		\]
+		un homéomorphisme. Si $(X, \T)$ est connexe par arcs, alors pour tout $x_0', x_1' \in X'$, on a $h^{-1}(x_0'), h^{-1}(x_1') \in X$ et donc il existe un chemin 
+		\[
+			\lambda : \Big( [0,1], (\Tst)_{[0,1]}\Big) \to (X, \T)
+		\]
+		tel que
+		\[
+		\lambda(0) = h^{-1}(x_0') \et \lambda(1) = h^{-1}(x_1')
+		\]
+		Alors
+		\[
+		h \circ \lambda : \Big( [0,1], (\Tst)_{[0,1]}\Big) \to (X', \T')
+		\]
+		est continue, car il s'agit d'une composée d'applications continues et on a 
+		\[
+		(h \circ \lambda)(0) = x_0' \et (h \circ \lambda)(1) = x_1'.
+		\]
+	\end{enumerate}
+}
+
+
+\begin{theoreme}[Courbe du sinus du topologue] \label{thm: Courbe du sinus du topologue}
+	La \textbf{courbe du sinus du topologue}\index{courbe du sinus du topologue} $\overline S$ où
+	\[
+	S = \big\{ (x, \sin x^{-1}) \mid x \in ]0,1] \big\}
+	\]
+	est connexe, mais pas connexe par arcs en tant que sous-espace de $(\R^2, \Tst)$.
+\end{theoreme}
+
+\prf{Nous n'allons pas donner tous les détails de la preuve. L'espace topologique $(S, (\Tst)_S)$ est connexe, car il s'agit de l'image d'un espace connexe par une application continue
+	\[
+	\begin{array}{ccc}
+		\big( ]0,1], (\Tst)_{]0,1]} \big) & \longrightarrow & (\R^2, \Tst) \\
+		x & \longmapsto & \big(x, \sin\big(\tfrac1x\big)\big)
+	\end{array}
+	\]
+	Considérons l'adhérence $\big(\overline S, (\Tst)_{\overline S}\big)$.
+	\begin{itemize}
+		\item Cet espace est alors aussi connexe par le point 2. de la \autoref{prop: Réunions, adhérences et produits de connexes}.
+		
+		\item Cependant, il n'est pas connexe par arcs ! En effet, quand on prend l'adhérence, cela revient à ajouter le segment $\{0\} \times [-1,1]$ que l'on représente en rouge ci-dessous.
+		
+		% figure
+		
+		On peut alors montrer qu'il n'existe pas de chemin reliant $(0,0)$ à $(1, \sin(1))$. En effet, supposons qu'il existe un tel chemin $\lambda : [0,1] \to \overline S$. Comme $\{0\} \times [-1,1]$ est fermé, sa préimage par $\lambda$ est un fermé non vide (elle contient $0$) du compact $[0,1]$, donc
+		\[
+		m = \max\{ t \in [0,1] \mid \lambda(t) \in \{0\} \times [-1,1]\}
+		\]
+		existe, et $m < 1$. Ainsi $\lambda(t) \in S$ pour tout $t \in ]m,1]$, et $\pr_1(\lambda(m)) = 0$.
+		
+		Pour $n$ assez grand, on a $m + \frac1n \leqslant 1$ et $\varepsilon_n \coloneqq \pr_1\big(\lambda(m + \tfrac1n)\big) > 0$. Choisissons un entier $k_n \geqslant n$ de même parité que $n$ tel que $x_n \coloneqq \frac{1}{\pi/2 + k_n \pi} < \varepsilon_n$. Comme $[m, m + \frac1n]$ vérifie la PVI et que $\pr_1 \circ \lambda$ est continue, il existe $t_n \in \, ]m, m + \frac1n]$ tel que $\pr_1(\lambda(t_n)) = x_n$. Comme $\lambda(t_n) \in S$, on a alors
+		\[
+		\lambda(t_n) = \big(x_n, \sin(\tfrac\pi2 + k_n \pi)\big) = \begin{cases}
+			(x_n, -1) & \si n \text{ est impair} \\
+			(x_n, 1) & \si n \text{ est pair}
+		\end{cases}
+		\]
+		Ainsi $t_n \ntoinfty m$, mais la suite $(\lambda(t_n))_{n}$ ne converge pas. Or, une application continue doit envoyer une suite convergente sur une suite convergente, ce qui contredit la continuité de $\lambda$ en $m$. Donc l'espace n'est pas connexe par arcs.
+	\end{itemize}
+}
+
+
+\section{Composantes locales}
+
+\subsection{Cas connexe}
+
+\begin{definition}
+	Soit $(X, \T)$ un espace topologique. La relation \textbf{connexité} sur $X$ par rapport à $\T$, notée $\sim$, est celle donnée par
+	\[
+	x \sim x' \iff \exists A \subset X, \quad x,x' \in A \et (A, \T_A) \text{ est connexe}
+	\]
+\end{definition}
+
+\begin{lemme}
+	La relation de connexité $\sim$ est une relation d'équivalence.
+\end{lemme}
+
+\prf{En effet dans l'ordre on a
+	\begin{enumerate}
+		\item On a bien $x \sim x$ car il suffit de poser $A = \{x\}$.
+		
+		\item Supposons que $x \sim y$, alors il est évident que $y \sim x$.
+		
+		\item Supposons que $x \sim y$ et $y \sim z$, alors
+		\[
+		\exists A_1, A_2 \subset X, \quad x,y \in A_1 \et y,z \in A_2
+		\]
+		Il suffit alors de prendre $A = A_1 \cup A_2$ car $A_1 \cap A_2 \neq \emptyset$ et donc $A$ est bien connexe.
+	\end{enumerate}
+}
+
+\begin{definition}
+	Soient $(X, \T)$ un espace topologique et$x \in X$. La \textbf{composante connexe} de $x$ par rapport à $\T$ est sa classe d'équivalence par rapport à $\sim$. On la note $C_x$.
 \end{definition}
