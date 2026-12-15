@@ -1,4 +1,5 @@
 \chapter{Autour de la notion de connexe}
+\lecture{7 décembre}
 
 \section{Espaces connexes}
 
@@ -280,18 +281,19 @@
 }
 
 
-\section{Composantes locales}
+\lecture{14 décembre}
+\section{Composantes connexes}
 
 \subsection{Cas connexe}
 
-\begin{definition}
-	Soit $(X, \T)$ un espace topologique. La relation \textbf{connexité} sur $X$ par rapport à $\T$, notée $\sim$, est celle donnée par
+\begin{definition}[Relation de connexité] \label{def: Relation de connexité}
+	Soit $(X, \T)$ un espace topologique. La relation de \textbf{connexité}\index{relation!de connexité} sur $X$ par rapport à $\T$, notée $\sim$, est celle donnée par
 	\[
 	x \sim x' \iff \exists A \subset X, \quad x,x' \in A \et (A, \T_A) \text{ est connexe}
 	\]
 \end{definition}
 
-\begin{lemme}
+\begin{lemme}[La connexité est une relation d'équivalence] \label{lem: La connexité est une relation d'équivalence}
 	La relation de connexité $\sim$ est une relation d'équivalence.
 \end{lemme}
 
@@ -303,16 +305,137 @@
 		
 		\item Supposons que $x \sim y$ et $y \sim z$, alors
 		\[
-		\exists A_1, A_2 \subset X, \quad x,y \in A_1 \et y,z \in A_2
+		\exists A_1, A_2 \subset X \text{ connexes}, \quad x,y \in A_1 \et y,z \in A_2
 		\]
-		Il suffit alors de prendre $A = A_1 \cup A_2$ car $A_1 \cap A_2 \neq \emptyset$ et donc $A$ est bien connexe.
+		Il suffit alors de prendre $A = A_1 \cup A_2$ car $y \in A_1 \cap A_2 \neq \emptyset$ et donc $A$ est bien connexe par le point 1. de la \autoref{prop: Réunions, adhérences et produits de connexes}.
 	\end{enumerate}
 }
 
-\begin{definition}
-	Soient $(X, \T)$ un espace topologique et$x \in X$. La \textbf{composante connexe} de $x$ par rapport à $\T$ est sa classe d'équivalence par rapport à $\sim$. On la note $C_x$.
+\begin{definition}[Composante connexe] \label{def: Composante connexe}
+	Soient $(X, \T)$ un espace topologique et $x \in X$. La \textbf{composante connexe}\index{composante!connexe} de $x$ par rapport à $\T$ est sa classe d'équivalence par rapport à $\sim$. On la note $C_x$.
 \end{definition}
 
-\begin{proposition}
-	Soient $(X, \T)$ et $x \in X$. Alors
+\begin{proposition}[Propriétés des composantes connexes] \label{prop: Propriétés des composantes connexes}
+	Soient $(X, \T)$ un espace topologique et $x \in X$. Alors
+	\begin{enumerate}
+		\item Si on pose $\mathcal C_x = \{ A \subset X \mid x \in A \et (A, \T_A) \text{ est connexe}\}$, alors on a
+		\[
+		C_x = \bigcup_{A \in \mathcal C_x} A,
+		\]
+		\item $(C_x, \T_{C_x})$ est connexe,
+		\item $C_x$ est fermé,
+		\item Si $(X, \T)$ n'a qu'un nombre fini de composantes connexes distinctes, alors
+		\[
+		C_x \in \T
+		\]
+		pour tout $x \in X$.
+	\end{enumerate}
 \end{proposition}
+
+\prf{Soit $(X, \T)$ un espace topologique et soit $x \in X$,
+	\begin{enumerate}
+		\item Par double inclusion
+		\begin{enumerate}
+			\item[$\subset$] Si $y \in C_x$, alors $y \sim x$ et donc il existe $A \subset X$ tel que $x,y \in A$ et $(A, \T_A)$ soit connexe, ce qui implique que $A \in \mathcal C_x$.
+			
+			\item[$\supset$] Si $A \in \mathcal C_x$ et $y \in A$, alors $x \sim y$ car $x \in A$ et $(A, \T_A)$ est connexe. Donc $\bigcup_{A \in \mathcal C_x} A \subset C_x$.
+		\end{enumerate}
+		Ainsi, on a l'égalité souhaitée $C_x = \bigcup_{A \in \mathcal C_x} A$.
+		
+		\item Par définition $x \in \bigcap_{A \in \mathcal C_x} A$ et donc $\bigcap_{A \in \mathcal C_x} A \neq \emptyset$. Puisque chaque espace $(A, \T_A)$ est connexe pour $A \in \mathcal C_x$, alors par la \autoref{prop: Réunions, adhérences et produits de connexes} on en déduit que
+		\[
+		\Bigg(\bigcup_{A \in \mathcal C_x} A, \T_{\bigcup_{A \in \mathcal C_x} A} \Bigg) = (C_x, \T_{C_x})
+		\]
+		est connexe, où l'égalité est justifiée par le point 1.
+		
+		\item Par le point 2., $(C_x, \T_{C_x})$ est connexe, donc par le point 2. de la \autoref{prop: Réunions, adhérences et produits de connexes}, $(\overline C_x, \T_{\overline C_x})$ est aussi connexe. Ainsi
+		\[
+		x \in C_x \subset \overline C_x \et \overline C_x \in \mathcal C_x
+		\]
+		et donc $\overline C_x \subset C_x$, ainsi $\overline C_x = C_x$, d'où le résultat.
+		
+		\item S'il existe $x_1, \ldots, x_n \in X$ tels que $X = \bigsqcup_{i=1}^n C_{x_i}$, alors pour tout $1 \leqslant j \leqslant n$, on a 
+		\[
+		C_{x_j} = X \backslash \Bigg( \bigsqcup_{i\neq j} C_{x_i}\Bigg)
+		\]
+		donc $C_{x_j} \in \T$, car une réunion finie de fermés (par le point 3.) est fermée.
+	\end{enumerate}
+}
+
+\subsection{Cas connexe par arcs}
+
+\begin{definition}[Relation de connexité par arcs] \label{def: Relation de connexité par arcs}
+	Soit $(X, \T)$ un espace topologique. La relation de \textbf{connexité par arcs}\index{relation!de connexité par arcs} sur $X$ par rapport à $\T$, notée $\sim_{\arc}$, est donnée par
+	\[
+	x \sim_{\arc} y \iff \text{il existe un chemin de $x$ à $y$.}
+	\]
+\end{definition}
+
+
+\begin{lemme}[La connexité par arcs est une relation d'équivalence] \label{lem: La connexité par arcs est une relation d'équivalence}
+	La relation de connexité par arcs $\sim_{\arc}$ est une relation d'équivalence.
+\end{lemme}
+
+\prf{Dans l'ordre on a
+	\begin{enumerate}
+		\item On a bien $x \sim_{\arc} x$ car il suffit de considérer le chemin constant $\lambda_x : [0,1] \to X, \ t \mapsto x$.
+		
+		\item Supposons que $x \sim_{\arc} y$ alors il existe un chemin $\lambda$ reliant $x$ et $y$, alors il suffit de considérer le chemin $\overline \lambda (t) = \lambda(1-t)$ qui est bien continu par composition d'applications continues.
+		
+		\item Supposons que $x \sim_{\arc} y$ et $y \sim_{\arc} z$, alors il existe un chemin $\lambda_1$ qui relie $x$ à $y$ et $\lambda_2$ qui relie $y$ à $z$. Et donc il suffit de considérer la concaténation
+		\[
+		(\lambda_1 \oplus \lambda_2)(t) = \begin{cases}
+			\lambda_1(2t) & \si 0 \leqslant t \leqslant \frac12 \\ \lambda_2(2t - 1) & \si \frac12 \leqslant t \leqslant 1
+		\end{cases}
+		\]
+		qui est bien une application continue, car il s'agit d'un recollement d'applications continues sur les fermés $[0, \frac12]$ et $[\frac12, 1]$ qui coïncident en $\frac12$ (\autoref{prop: Théorème de recollement avec des fermés}).
+		\end{enumerate}
+	Ainsi la relation $\sim_{\arc}$ définit bien une relation d'équivalence.
+		
+}
+
+\begin{definition}[Composante connexe par arcs] \label{def: Composante connexe par arcs}
+	Soient $(X, \T)$ un espace topologique et $x \in X$. La \textbf{composante connexe par arcs}\index{composante!connexe par arcs} de $x$ est la classe d'équivalence de $x$ par rapport à $\sim_{\arc}$. On la note $P_x$.
+\end{definition}
+
+\begin{proposition}[Propriétés des composantes connexes par arcs] \label{prop: Propriétés des composantes connexes par arcs}
+	Soient $(X, \T)$ un espace topologique et $x \in X$. Alors
+	\begin{enumerate}
+		\item Si on pose $\mathcal P_x = \{ A \subset X \mid x \in A \et (A, \T_A) \text{ est connexe par arcs}\}$, alors on a
+		\[
+		P_x = \bigcup_{A \in \mathcal P_x} A
+		\]
+		\item $(P_x, \T_{P_x})$ est connexe par arcs.
+	\end{enumerate}
+\end{proposition}
+
+\prf{On commence par montrer le point 2. alors
+	\begin{enumerate}
+		\item[2.] Si $y \in P_x$, alors $x \sim_{\arc} y$ et donc il existe un chemin $\lambda$ de $x$ à $y$. Pour tout $s \in [0,1]$, l'application $t \mapsto \lambda(st)$ est un chemin de $x$ à $\lambda(s)$, donc $\lambda(s) \in P_x$. Ainsi $\lambda([0,1]) \subset P_x$ et, par co-restriction, $\lambda$ est un chemin dans $(P_x, \T_{P_x})$. Tout point de $P_x$ est donc relié à $x$ par un chemin dans $P_x$, et par concaténation (en passant par $x$), deux points quelconques de $P_x$ le sont aussi. Ainsi $(P_x, \T_{P_x})$ est connexe par arcs.
+		\item[1.] Par double inclusion
+		\begin{enumerate}
+			\item[$\subset :$] Si $A \in \mathcal P_x$, alors $A \subset P_x$ car pour tout $y \in A$ il existe un chemin $\lambda_y$ de $x$ vers $y$, d'où $x\sim_{\arc} y$. Ainsi $\bigcup_{A \in \mathcal P_x} A \subset P_x$.
+			
+			\item[$\supset :$] Par le point 2., comme $(P_x, \T_{P_x})$ est connexe par arcs, on a $P_x \in \mathcal P_x$ et ainsi, $P_x \subset \bigcup_{A \in \mathcal P_x} A$.
+		\end{enumerate}
+		Ainsi, on a bien l'égalité souhaitée $P_x = \bigcup_{A \in \mathcal P_x} A$.
+	\end{enumerate}
+}
+
+\section{Versions locales de la connexité}
+
+\begin{definition}[Connexité locale] \label{def: Connexité locale}
+	Soient $(X, \T)$ un espace topologique et $x \in X$. Alors $(X, \T)$ est \textbf{localement connexe (par arcs) en} $x$\index{localement connexe} si pour tout $U \in \T$ tel que $x \in U$, il existe $V \in \T$ tel que
+	\[
+	x \in V \subset U \et (V, \T_V) \text{ est connexe (par arcs)}
+	\]
+	Si $(X, \T)$ est localement connexe (par arcs) en tout $x \in X$, alors on dit que $(X, \T)$ est \textbf{localement connexe (par arcs)}.
+\end{definition}
+
+\begin{theoreme}[Caractérisation de la connexité locale] \label{thm: Caractérisation de la connexité locale}
+	Un espace topologique $(X, \T)$ est localement connexe (par arcs) si et seulement si toute composante connexe (par arcs) de tout ouvert $U \in \T$ est aussi ouverte.
+\end{theoreme}
+
+\begin{corollaire}[Connexe et localement connexe par arcs] \label{cor: Connexe et localement connexe par arcs}
+	Si $(X, \T)$ est connexe et localement connexe par arcs, alors il est connexe par arcs.
+\end{corollaire}
