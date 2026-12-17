@@ -3,8 +3,8 @@
 
 \section{Rappels du calcul différentiel}
 \subsection{Le théorème du rang constant}
-\begin{definition}
-	Le \textbf{rang} d'une application $f : U \subset \R^m \to \Rn$ de classe $C^1$ est la fonction
+\begin{definition}[Rang d'une application] \label{def: Rang d'une application}
+	Le \textbf{rang}\index{rang d'une application} d'une application $f : U \subset \R^m \to \Rn$ de classe $C^1$ est la fonction
 	\[
 	\begin{array}{cccc}
 		\rang_f : & U & \to & \N \\ & p & \mapsto & \rang(Df(p))
@@ -12,27 +12,27 @@
 	\]
 \end{definition}
 
-\begin{remarque}
-	On dit que $f$ est de rang \textbf{maximal} en $p$ si $\rang_f(p) = \min\{m,n\}$. Et on dira que $f$ est une \textbf{immersion} (resp. \textbf{submersion}) si $Df(p)$ est injective (resp. surjective) pour tout $p \in U$ 
+\begin{remarque}[Rang maximal, immersions et submersions] \label{rmq: Rang maximal, immersions et submersions}
+	On dit que $f$ est de rang \textbf{maximal}\index{rang d'une application!maximal} en $p$ si $\rang_f(p) = \min\{m,n\}$. Et on dira que $f$ est une \textbf{immersion}\index{immersion} (resp. \textbf{submersion}\index{submersion}) si $Df(p)$ est injective (resp. surjective) pour tout $p \in U$.
 \end{remarque}
 
-\begin{theoreme}
-	Soit $f : U \subset \Rm \to \Rn$ une application de classe $C^k$ et de rang constant $= r$. Pour tout point $p \in U$ il existe un voisinage $V$ de $p$ et $W$ de $q = f(p)$ ainsi que des difféomorphismes de classe $C^k$
+\begin{theoreme}[Théorème du rang constant] \label{thm: Théorème du rang constant}\index{theoreme@théorème!du rang constant}
+	Soit $f : U \subset \Rm \to \Rn$ une application de classe $C^k$ et de rang constant égal à $r$. Pour tout point $p \in U$ il existe des voisinages $V$ de $p$ et $W$ de $q = f(p)$ ainsi que des difféomorphismes de classe $C^k$
 	\[
 	\Phi : V \to V' \subset \Rm \et \Psi : W \to W' \subset \Rn
 	\]
 	tels que
 	\begin{enumerate}
-		\item $V \subset U$ et $f(U) \subset W$,
+		\item $V \subset U$ et $f(V) \subset W$,
 		\item $\Phi(p) = 0$ et $\Psi(q) = 0$,
-		\item L'application $F := \Psi \circ f \circ \Phi^{-1} : V' \to V$ s'écrit
+		\item L'application $F := \Psi \circ f \circ \Phi^{-1} : V' \to W'$ s'écrit
 		\[
-		F(x_1, \ldots, x_n) = (x_1, \ldots, x_r, 0, \ldots, 0).
+		F(x_1, \ldots, x_m) = (x_1, \ldots, x_r, 0, \ldots, 0).
 		\]
 	\end{enumerate}
 	On note en particulier que $F$ est linéaire.
 \end{theoreme}
-On a alors le diagramme suivant ;
+On a alors le diagramme suivant :
 \begin{figure}[H]
 	\centering
 	\begin{tikzcd}
@@ -45,7 +45,7 @@ On a alors le diagramme suivant ;
 	\end{tikzcd}
 \end{figure}
 
-\prf{On peut supposer que, quitte à faire des translations, que $p = 0$ et $q = f(p) = 0$. De même quitte à des changements de base de $\Rm$ et $\Rn$, on peut aussi supposer que $Df(0)$ prenne la forme normale canonique,
+\prf{Quitte à faire des translations, on peut supposer que $p = 0$ et $q = f(p) = 0$. De même quitte à des changements de base de $\Rm$ et $\Rn$, on peut aussi supposer que $Df(0)$ prenne la forme normale canonique,
 	\[
 	Df(0) = \begin{pmatrix}
 		\bm I_r & 0 \\ 0 & 0 
@@ -57,15 +57,15 @@ On a alors le diagramme suivant ;
 	\]
 	alors on observe que
 	\[
-	D\phi(0) = \Big(\frac{\partial \Phi_i}{\partial x_j}(0)\Big) = \begin{pmatrix}
-		\bm I_r & 0 \\ 0 & \mathrm{m-r} 
+	D\Phi(0) = \Big(\frac{\partial \Phi_i}{\partial x_j}(0)\Big) = \begin{pmatrix}
+		\bm I_r & 0 \\ 0 & \bm I_{m-r} 
 	\end{pmatrix}
 	= \bm I_m
 	\]
-	Et donc par le théorème d'inversion local, on sait que $\Phi$ est un difféomorphisme local de classe $C^k$ d'un voisinage $V \subset \Rm$ de $0$ sur un autre voisinage $V' \subset \Rm$ de $0$. 
+	Et donc par le théorème d'inversion locale, on sait que $\Phi$ est un difféomorphisme local de classe $C^k$ d'un voisinage $V \subset \Rm$ de $0$ sur un autre voisinage $V' \subset \Rm$ de $0$. 
 	On considère désormais l'application $f \circ \Phi^{-1} : V' \to \Rn$ qui s'écrit
 	\[
-	f \circ \Phi (x_1, \ldots, x_m) = (x_1, \ldots, x_r, f_{r+1} \circ \Phi^{-1}(x), \ldots, f_n \circ \Phi^{-1}(x))
+	f \circ \Phi^{-1} (x_1, \ldots, x_m) = (x_1, \ldots, x_r, f_{r+1} \circ \Phi^{-1}(x), \ldots, f_n \circ \Phi^{-1}(x))
 	\]
 	et dont la matrice jacobienne en $x$ est de la forme
 	\[
@@ -73,7 +73,7 @@ On a alors le diagramme suivant ;
 		\bm I_r & 0 \\ * & \Delta(x) 
 	\end{pmatrix}
 	\]
-	or on sait que cette matrice est de rang $r$ puisque $f$ l'est. Par conséquent $\Delta(x)$ est la matrice nulle pour tout $x \in V'$.  Ainsi $f \circ \Phi^{-1}$ de dépend que des variables $x_1, \ldots, x_r$, on peut donc écrire
+	or on sait que cette matrice est de rang $r$ puisque $f$ l'est. Par conséquent $\Delta(x)$ est la matrice nulle pour tout $x \in V'$.  Ainsi $f \circ \Phi^{-1}$ ne dépend que des variables $x_1, \ldots, x_r$, on peut donc écrire
 	\[
 	f \circ \Phi^{-1}(x_1, \ldots, x_m) = (x_1, \ldots, x_r, h(x_1, \ldots, x_r))
 	\]
@@ -83,46 +83,46 @@ On a alors le diagramme suivant ;
 	\]
 	dont la matrice jacobienne est 
 	\[
-	D\Phi(0) = \begin{pmatrix}
-		\bm I_r & 0 \\ * & \bm I_{n-1}
+	D\Psi(0) = \begin{pmatrix}
+		\bm I_r & 0 \\ * & \bm I_{n-r}
 	\end{pmatrix}
 	\]
-	Cette matrice étant inversible, alors $\Psi$ définit un difféomorphisme locale de classe $C^k$ d'un voisinage $W \subset \Rn$ de $0$ vers un voisinage $W' \subset \Rn$ de $0$. Or on vérifie facilement que $F := \Psi \circ f \circ \Phi^{-1}: V' \to W'$ est donné par
+	Cette matrice étant inversible, alors $\Psi$ définit un difféomorphisme local de classe $C^k$ d'un voisinage $W \subset \Rn$ de $0$ vers un voisinage $W' \subset \Rn$ de $0$. Or on vérifie facilement que $F := \Psi \circ f \circ \Phi^{-1}: V' \to W'$ est donné par
 	\[
-	F(x_1, \ldots, x_n) = (x_1, \ldots, x_r, 0, \ldots, 0)
+	F(x_1, \ldots, x_m) = (x_1, \ldots, x_r, 0, \ldots, 0)
 	\]
 	Et donc le théorème suit.
 }
 \section{Sous-variétés de $\Rn$}
 
 \begin{definition}[Sous-variété] \label{def: Sous-variété}
-	Un sous-ensemble $M \subset \Rn$ est une \textbf{sous-variété} de dimension $m \leqslant n$ et de classe $C^k$ si pour tout $p \in M$, il existe un ouvert $U \in \Rn$ qui contient $p$ et un difféomorphisme $\phi: U \to V$ de classe $C^k$ tel que
+	Un sous-ensemble $M \subset \Rn$ est une \textbf{sous-variété}\index{sous-variété} de dimension $m \leqslant n$ et de classe $C^k$ si pour tout $p \in M$, il existe un ouvert $U \subset \Rn$ qui contient $p$ et un difféomorphisme $\phi: U \to V$ de classe $C^k$ tel que
 	\[
 	\phi(U \cap M) = V \cap E
 	\]
-	où $E \subset \Rn$ est un sous-espace affine de dimension $m$. On dira que $(n-m)$ est la \textbf{codimension} de $M$.
+	où $E \subset \Rn$ est un sous-espace affine de dimension $m$. On dira que $(n-m)$ est la \textbf{codimension}\index{codimension} de $M$.
 \end{definition}
 
-\begin{remarque}
-	Sans perte de généralité, quitte à composer le difféomorphisme $\phi$ avec une application affine, on peut supposer $E$ est une sous-espace vectoriel. De plus on peut aussi supposer que $E$ est de la forme
+\begin{remarque}[Forme normale d'une sous-variété] \label{rmq: Forme normale d'une sous-variété}
+	Sans perte de généralité, quitte à composer le difféomorphisme $\phi$ avec une application affine, on peut supposer que $E$ est un sous-espace vectoriel. De plus on peut aussi supposer que $E$ est de la forme
 	\[
 	E = \{ x \in \Rn \mid x_{m+1} = \ldots = x_n = 0\}
 	\]
-	Et donc la pratique, vérifier qu'un sous-ensemble $M$ est un sous-variété de dimension $m$ revient à montrer que pour tout $p \in M$, il existe un \emph{système coordonnées curvilignes} $y_1, \ldots, y_n$ dans un voisinage $U \subset \Rn$ de $p$ tel que
+	Ainsi, en pratique, vérifier qu'un sous-ensemble $M$ est une sous-variété de dimension $m$ revient à montrer que pour tout $p \in M$, il existe un \emph{système de coordonnées curvilignes}\index{coordonnees curvilignes@coordonnées curvilignes} $y_1, \ldots, y_n$ dans un voisinage $U \subset \Rn$ de $p$ tel que
 	\[
 	\phi(U \cap M) = \{y \in V \mid y_{m+1} = \ldots = y_n = 0\}
 	\]
 	où $\phi$ désigne le difféomorphisme qui représente le changement de coordonnées.
 \end{remarque}
 
-\begin{theoreme}
-	Soit $f : U  \subset \R^m \to \Rn$ une application de classe $C^k$ et de rang constant $r$. Alors on a
+\begin{theoreme}[Préimages et images par une application de rang constant] \label{thm: Préimages et images par une application de rang constant}
+	Soit $f : U  \subset \R^m \to \Rn$ une application de classe $C^k$ et de rang constant $r$. Alors on a :
 	\begin{enumerate}
 		\item Pour tout $q \in \Rn$, la préimage
 		\[
 		f^{-1} (q) \subset U
 		\]
-		est une sous-variété de codimension $r$ dans $\Rm$
+		est une sous-variété de codimension $r$ dans $\Rm$ ;
 		
 		\item Pour tout $p \in U$, il existe un voisinage $V_p \subset U$ tel que l'image
 		\[
@@ -131,3 +131,154 @@ On a alors le diagramme suivant ;
 		est une sous-variété de dimension $r$.
 	\end{enumerate}
 \end{theoreme}
+
+\prf{\begin{enumerate}
+		\item Soit $q \in \Rn$, si $q \not \in f(U)$, alors $f^{-1}(q) = \emptyset$ et donc il n'y a rien à démontrer. Supposons que $q \in f(U)$ et choisissons un point $p \in M = f^{-1}(q)$. Par le \autoref{thm: Théorème du rang constant} on sait qu'il existe des ouverts $V, V' \subset \Rm$ et $W, W' \subset \Rn$ tels que
+		\[
+		V \subset U, \quad f(V) \subset W, \quad p \in V \et q \in W
+		\]
+		ainsi que des difféomorphismes
+		\[
+		\Psi: W \to W' \et \Phi : V \to V'
+		\]
+		tels que $\Psi(q) = 0$, $\Phi(p) = 0$ et $F = \Psi \circ f \circ \Phi^{-1} : V' \to W'$ s'écrit
+		\[
+		F(x_1, \ldots, x_m) = (x_1, \ldots, x_r, 0, \ldots, 0)
+		\]
+		On a alors
+		\[
+		\Phi(M \cap V) = V' \cap\{ x \in \Rm \mid x_1 = x_2 = \ldots = x_r = 0\} \subset \Rm
+		\]
+		Ceci démontre que $M$ est différentiablement équivalent à un ouvert d'un sous-espace vectoriel de dimension $m-r$ au voisinage de chacun de ses points. Et donc par définition $M$ est bien une sous-variété de dimension $m-r$ de $\Rm$.
+		
+		\item On fixe $p \in U$ et considérons des voisinages $V_p$ de $p$ et $W$ de $q = f(p)$ ainsi que des difféomorphismes $\Psi: W \to W'$ et $\Phi: V_p \to V'$ comme plus haut. On note $M = f(V_p)$, alors
+		\[
+		\Psi(M \cap W) = W' \cap \{x \in \Rn \mid x_{r+1} = \ldots = x_n = 0\} \subset \Rn
+		\]
+		ce qui prouve que $M$ est une sous-variété de dimension $n - (n-r) = r$ de $\Rn$.
+	\end{enumerate}
+}
+
+\section{L'espace tangent à une sous-variété}
+
+\begin{definition}
+	Soit $M \subset \Rn$ sous-variété de classe $C^1$ de dimension $m$ et soit $p$ un point de $M$. On dit qu'un vecteur $\bm v \in \Rn$ est un \textbf{vecteur tangent} à $M$ s'il existe une courbe $\gamma : ]- \varepsilon, \varepsilon[ \to M$ de classe $C^1$ telle que
+	\[
+	\gamma(0) = p \et \dot \gamma(0) = \bm v
+	\]
+	Dans ce cas on dit que la courbe $\gamma$ \textbf{représente} le vecteur tangent $\bm v$. On note $T_p M$ l'ensemble des vecteurs tangents à $M$ en $p$.
+\end{definition}
+
+\begin{proposition}
+	En chaque point $p$ d'une sous-variété différentielle $M \subset \Rn$ de dimension $m$, l'espace tangent $T_pM$ est un sous-espace vectoriel de dimension $m$ de $\Rn$.
+\end{proposition}
+
+\prf{On sait par le définition de la notion de sous-variété qu'il existe un voisinage $U$ de $p$ et un difféomorphisme $\phi : U \to V$ tel que $\phi(p) = 0$ et
+	\[
+	\phi(U \cap M) = V \cap E
+	\]
+	où $E \subset \Rn$ est un sous-espace vectoriel de dimension $m$. Soit $\bm v \in T_pM$ un vecteur tangent à $M$ en $p$. Par définition il existe une courbe $\alpha : ] \varepsilon, \varepsilon[ \to M \cap U$ de classe $C^1$ telle que $\alpha(0) =p$ et $\bm v = \dot \alpha (0)$. On définit alors la courbe
+	\[
+	\gamma : ]-\varepsilon, \varepsilon[ \to V \cap E, \quad \gamma(t) = \phi \circ \alpha(t)
+	\]
+	Alors on a
+	\[
+	\bm v = \left. \frac{\mathrm d}{\mathrm dt} \right|_{t=0} \alpha(t) = \left. \frac{\mathrm d}{\mathrm dt} \right|_{t=0} \phi^{-1}(\gamma(t)) = \mathrm d \phi_0^{-1}(\dot \gamma(0)) \in \mathrm d \phi_0^{-1}(E),
+	\]
+	ce qui montre que $T_pM$ est inclus dans l'espace vectoriel $\mathrm d\phi_0^{-1}(E)$.
+	
+	Pour l'inclusion inverse, on considère un vecteur quelconque $\bm w \in E$. Alors pour tout $\varepsilon > 0$ assez petit, la courbe $\gamma: ]-\varepsilon, \varepsilon[ \to E$ définie par $\gamma(t) = t \bm w$ prend ses valeurs dans $V \cap E$. On pose $\alpha = \phi^{-1} \circ \beta$, alors 
+	\[
+	\alpha : ]-\varepsilon, \varepsilon[ \to M \cap U
+	\]
+	est de classe $C^1$ telle que $\alpha(0) =p$, par conséquent $\dot \alpha(0) \in T_pM$. Mais on a
+	\[
+	\mathrm d \phi_{0}^{-1}(\bm w) = \mathrm d  \phi_0^{-1} (\dot \gamma(0)) = \left. \frac{\mathrm d}{\mathrm dt} \right|_{t=0} \phi^{-1}(\gamma(t))= \dot \alpha(0) \in T_pM,
+	\]
+	par conséquent $\mathrm d \phi_0^{-1}(E) \subset T_pM$. On a montré que
+	\[
+	T_pM = \mathrm d \phi_0^{-1}(E),
+	\]
+	qui est bien un sous-espace vectoriel de dimension $m$ car $\mathrm d \phi_0^{-1}$ est un isomorphisme de $\Rn$ dans lui même.
+}
+
+\begin{proposition}[Espaces tangents et rang constant] \label{prop: Espaces tangents et rang constant}
+	Soit $f : U \subset \Rn \to \R^k$ une application de classe $C^1$ et de rang constant $r$.
+	\begin{enumerate}
+		\item Pour tout $q \in f(U)$, en notant $M = f^{-1}(q)$, on a
+		\[
+		\forall p \in M, \quad T_pM = \ker(\mathrm df_p).
+		\]
+		\item Pour tout $p \in U$, en notant $V_p$ le voisinage donné par le \autoref{thm: Préimages et images par une application de rang constant} et $N = f(V_p)$, on a
+		\[
+		T_{f(p)}N = \Ima(\mathrm df_p).
+		\]
+	\end{enumerate}
+\end{proposition}
+
+\prf{\begin{enumerate}
+		\item Sous les hypothèse du point 1., $M$ est une sous-variété de $\Rn$ de dimension $m = n-r$. En particulier l'espace tangent $T_p M$ est un sous-espace vectoriel de dimension $m$. Soit $\bm v \in T_pM$ un vecteur tangent à $M$ en $p$ et $\gamma : ]-\varepsilon, \varepsilon[ \to M$ une courbe qui représente $\bm v$. Alors
+		\[
+		\mathrm d f_p(\bm v) = \mathrm d f_p(\dot \alpha(0)) =  \left.\frac{\mathrm d}{\mathrm dt} \right |_{t = 0} f(\alpha(t)) = 0
+		\]
+		car $f(\alpha(t)) = q$ pour tout $t$ puisque $\alpha(t) \in M$. Ceci montre que $T_pM \subset \ker(\mathrm d f_p)$. Mais d'autre part, $\mathrm d f_p : \Rn \to \R^k$ est une application linéaire de rang $r$, donc son noyau $\ker(\mathrm d f_p)$ est de dimension $n -r =m$. Et donc on conclut que
+		\[
+		T_pM = \ker(\mathrm d f_p)
+		\]
+		
+		\item On observe que la courbe $t \mapsto f(p + t \bm e_i)$ est tracée sur la sous-variété $M$ et passe le point $q$ en $t=0$, par conséquent le vecteur
+		\[
+		\bm b_i := \left.\frac{\mathrm d}{\mathrm dt} \right |_{t = 0} f(p + t\bm e_i) =\frac{\partial f}{\partial x_i}(p) = \mathrm d f_p(\bm e_i)
+		\]
+		est un élément de $T_qM$ pour tout $i$. Or les vecteurs $\{\bm b_1, \ldots, \bm b_k\}$ engendrent le sous-espace vectoriel $\Ima (\mathrm d f_p)$ par conséquent $\Ima(\mathrm d f_p) \subset T_qM$. Or ces deux sous-espace vectoriels sont de dimension $r$ et ils sont par conséquent égaux.
+	\end{enumerate}
+}
+
+\begin{definition}
+	L'\textbf{espace affine tangent} d'une sous-variété différentiable $M \subset \Rn$ en un point $p \in M$ est le sous-espace affine
+	\[
+	A_pM \coloneqq p + T_pM
+	\]
+	On observe alors que le point $p$ appartient à l'intersection $M \cap A_pM$ et le sous-espace est géométrique tangent à $M$ en ce point.
+\end{definition}
+
+\section{Applications différentiables entre deux sous-variétés}
+
+\begin{definition}
+	Soient $M \subset \R^d$ et $N \subset \R^l$ deux sous-variétés différentiables de classe $C^k$ et $f : M \to N$ une application entre ces deux sous-variétés. On dit que $f$ est \textbf{différentiable de classe} $C^k$ au voisinage du point $p \in M$ s'il existe un ouvert $p \in U \subset \R^d$ et application $F : U \to\R^l$ telle que
+	\[
+	F_{\mid_{M \cap U}} = f_{\mid_{M\cap U}}
+	\]
+	L'application $F$ s'appelle alors une \textbf{extension locale} de $f$ au voisinage de $p$. On $f : N \to M$ est différentiable de classe $C^k$ si $f$ est différentiable au voisinage de tout point de $M$.
+\end{definition}
+
+\begin{proposition}
+	Soit $f : M \to N$ une application entre deux variétés différentiables de classe $C^1$ au voisinage de $p \in M$. Alors pour toute extension locale $F : U \to \R^l$ de $f$ au voisinage de $p$, on a
+	\[
+	\mathrm d F_p(T_pM) \subset T_qN, \where q = f(p)
+	\]
+	De plus la restriction
+	\[
+	\mathrm d {F_p}_{\mid_{T_pM}} : T_pM \to T_qN
+	\]
+	ne dépend pas de l'extension locale. On notera alors $\mathrm d f_p : T_pM \to T_qN$ l'application définie et on dit que c'est la \textbf{différentielle de l'application} $f : M \to N$ en $p$.
+\end{proposition}
+
+\prf{Par définition de la notion du vecteur tangent, il existe une courbe $\gamma : ]-\varepsilon, \varepsilon[ \to M$ de classe $C^1$ telle que $\gamma(0) = p$ et $\dot \gamma(0) = v$. Si on pose $\varepsilon > 0$ assez petit, alors $\gamma(]-\varepsilon, \varepsilon[) \subset U \cap M$ et la règle de dérivation en chaîne appliqué à $F \circ \gamma$ nous dit que
+	\[
+	w = \mathrm d F_p(v) = \mathrm d F_p(\dot \gamma(0)) = \left. \frac{\mathrm d}{\mathrm dt} \right |_{t = 0} F(\gamma(t)) =  \left. \frac{\mathrm d}{\mathrm dt} \right |_{t = 0} f(\gamma(t))
+	\]
+	car par définition on a $F_{\mid_{M \cap U}} = f_{\mid_{M\cap U}}$. Cela montre d'une part que l'image $w$ ne dépend que de $f$ et non de l'extension $F$ choisie et d'autre part $w$ appartient à $T_pN$ puisque la courbe $\alpha : f \circ \gamma : ]-\varepsilon, \varepsilon[ \to N$ vérifie $\alpha(0) = q$ et $\dot \alpha(0) = w$.
+}
+
+\begin{proposition}
+	Si $f : M_1 \to M_2$ et $g: M_2\to M_3$ sont des applications différentiables de classe $C^k$ entre des sous-variétés différentiables, alors $g \circ f : M_1 \to M_3$ est différentiable de classe $C^k$ et pour tout point $p \in M_1$, on a
+	\[
+	\d(g \circ f)_p	= \d g_{f(p)}\circ \d f_p
+	\]
+\end{proposition}
+\prf{Il suffit d'appliquer la règle de dérivation en chaîne classique à des extensions $F$ et $G$ des applications $f$ et $g$ à des voisinages de $p$, respectivement $f(p)$.
+}
+
+
+

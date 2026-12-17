@@ -2,33 +2,33 @@
 
 \lecture{10 septembre}
 
-\section{Orientation d'un espace vectoriel réelle de dimension finie}
-Soit $\{u_1, \ldots, u_n\}$ et $\{v_1, \ldots, v_n\}$ deux bases de $V$, on appelle $P \in \R^{n \times n}$ la \textbf{matrice de changement de base} de la base $\{u_i\}$ vers la base $\{v_i\}$ définie par
+\section{Orientation d'un espace vectoriel réel de dimension finie}
+Soit $V$ un espace vectoriel réel de dimension $n$. Soient $\{u_1, \ldots, u_n\}$ et $\{v_1, \ldots, v_n\}$ deux bases de $V$, on appelle $P \in \R^{n \times n}$ la \textbf{matrice de changement de base}\index{matrice!de changement de base} de la base $\{u_i\}$ vers la base $\{v_i\}$ définie par
 \[
 v_j = \sum_{i=1}^n p_{ij} u_i
 \]
 
-\begin{definition}[Orientation]
-	On dit que deux base $\{u_i\}$, $\{v_i\}$ ont la même \textbf{orientation} si le déterminant de la matrice de passage $P$ est positive. On voit facilement que cela définit une relation d'équivalence dont il n'y a que deux classes d'équivalence. 
+\begin{definition}[Orientation] \label{def: Orientation}
+	On dit que deux bases $\{u_i\}$, $\{v_i\}$ ont la même \textbf{orientation}\index{orientation} si le déterminant de la matrice de passage $P$ est positif. On voit facilement que cela définit une relation d'équivalence dont il n'y a que deux classes d'équivalence. 
 \end{definition}
 
-\begin{definition}
-	Une application linéaire $f : V \to V$ préserve l'orientation si $\det f > 0$ et inverse l'orientation si $\det f < 0$. On définit alors
+\begin{definition}[Applications préservant l'orientation] \label{def: Applications préservant l'orientation}
+	Une application linéaire $f : V \to V$ préserve l'orientation\index{orientation!application préservant l'} si $\det f > 0$ et inverse l'orientation si $\det f < 0$. On définit alors
 	\[
 	\Gl_+(V) = \{ f \in \Gl(V) \mid \det f > 0\}
 	\]
 \end{definition}
 
 \section{Similitudes et isométries d'un espace vectoriel euclidien}
-\begin{definition}[Similitudes] \label{def: Similitude}
-Une \textbf{similitude de rapport} $\lambda > 0$ est une application $f : \E \to \E$ telle que 
+\begin{definition}[Similitude et isométrie] \label{def: Similitude}
+Une \textbf{similitude de rapport} $\lambda > 0$\index{similitude} est une application $f : \E \to \E$ telle que 
 \[
 \forall x,y \in \E, \quad \norme{f(x) - f(y)}= \lambda \norme{x -y}
 \]
-Une \textbf{isométrie} de $\E$ est une similitude de rapport $1$. C'est donc une bijection qui respecte les distances.
+Une \textbf{isométrie}\index{isometrie@isométrie} de $\E$ est une similitude de rapport $1$. C'est donc une application qui préserve les distances (on verra qu'elle est bijective).
 \end{definition}
 
-Il est facile de voir qu'à partir des définitions que les similitudes de $\E$ forment un groupe et que les isométries forment un sous-groupe normal de ce groupe.
+Il est facile de voir, à partir des définitions, que les similitudes de $\E$ forment un groupe et que les isométries forment un sous-groupe normal de ce groupe.
 
 \begin{lemme}[Propriétés des isométries] \label{lem: Propriétés des isométries}
 	Toute isométrie $g : \E \to \E$ qui fixe l'origine ;
@@ -69,7 +69,7 @@ Il est facile de voir qu'à partir des définitions que les similitudes de $\E$ 
 	\end{enumerate}
 }
 
-\begin{theoreme}
+\begin{theoreme}[Structure des similitudes] \label{thm: Structure des similitudes}
 	L'application $f : \E \to \E$ est une similitude de rapport $\lambda$ si et seulement s'il existe un vecteur $b \in \E$ et une isométrie linéaire $g : \E \to \E$ tels que $f(x) = \lambda g(x) + b$ pour tout $x \in \E$.
 \end{theoreme}
 
@@ -77,28 +77,28 @@ Il est facile de voir qu'à partir des définitions que les similitudes de $\E$ 
 	\[
 	g(x) = \frac1\lambda (f(x) - f(0))
 	\]
-	Alors il est claire que $g(0) = 0$ et pour tout $x,y \in \E$ on a
+	Alors il est clair que $g(0) = 0$ et pour tout $x,y \in \E$ on a
 	\begin{align*}
 		\norme{g(x) - g(y)} = \norme{\frac1\lambda (f(x) - f(0)) - \frac1\lambda (f(y) - f(0))} = \frac1\lambda \norme{f(x) - f(y)} = \norme{x -y}
 	\end{align*}
 	Ainsi par le \autoref{lem: Propriétés des isométries} $g$ est linéaire. Donc $f(x) = \lambda g(x) + b$ où $b = f(0) \in \E$ est un vecteur constant et $g$ est une isométrie linéaire.
 }
 
-\begin{proposition}
+\begin{proposition}[Isométries de l'espace euclidien standard] \label{prop: Isométries de l'espace euclidien standard}
 	Une application $f : \E \to \E$ est une isométrie pour le produit scalaire standard de $\Rn$ si et seulement si on a
 	\[
 	f(x) = Ax + b
 	\]
-	où $b = f(0)$ et $A \in \Gl_n(\R)$ est une matrice orthogonal $A^\top A = \mathrm I_n$.
+	où $b = f(0)$ et $A \in \Gl_n(\R)$ est une matrice orthogonale, c'est-à-dire $A^\top A = \mathrm I_n$.
 \end{proposition}
 
-\prf{Par définition du produit scalaire standard de $\Rn$, on a
+\prf{Par le \autoref{thm: Structure des similitudes} avec $\lambda = 1$, on a $f(x) = Ax + b$ où $b = f(0)$ et $A$ est une application linéaire qui est une isométrie, donc qui préserve le produit scalaire par le \autoref{lem: Propriétés des isométries}. Il reste à voir que $A$ est orthogonale. Par définition du produit scalaire standard de $\Rn$, on a
 	\[
 	\delta_{ij} = \langle e_i, e_j \rangle
 	\]
 	où $\{e_1, \ldots, e_n\}$ est la base canonique de $\Rn$, et donc
 	\[
-	\delta_{rs} = \langle e_r, e_s \rangle = \langle A e_r, A e_s \rangle = \left\langle \sum_{i=1}^n a_{ir} e_r, \sum_{j=1}^n a_{js} e_s \right\rangle = \sum_{i=1}^n \sum_{j=1}^n a_{ir} a_{js} \delta_{ij} = \sum_{i=1}^n a_{ir} a_{rs} = \left( A^\top A\right)_{rs}
+	\delta_{rs} = \langle e_r, e_s \rangle = \langle A e_r, A e_s \rangle = \left\langle \sum_{i=1}^n a_{ir} e_i, \sum_{j=1}^n a_{js} e_j \right\rangle = \sum_{i=1}^n \sum_{j=1}^n a_{ir} a_{js} \delta_{ij} = \sum_{i=1}^n a_{ir} a_{is} = \left( A^\top A\right)_{rs}
 	\]
 	ce qui prouve bien que $A^\top A = \mathrm I_n$.
 }
@@ -106,24 +106,24 @@ Il est facile de voir qu'à partir des définitions que les similitudes de $\E$ 
 \section{Le groupe orthogonal}
 
 \begin{definition}[Matrice orthogonale] \label{def: Groupe orthogonal}
-	Une matrice $A \in M_n(\R)$ est \textbf{orthogonale} si $A^\top A = \mathrm I_n$. L'ensemble des matrices orthogonales se note
+	Une matrice $A \in M_n(\R)$ est \textbf{orthogonale}\index{matrice!orthogonale} si $A^\top A = \mathrm I_n$. L'ensemble des matrices orthogonales se note
 	\[
 	O(n) = \{ A \in M_n(\R) \mid A^\top A = \mathrm I_n\}
 	\]
-	il est facile de voir que cela forme un groupe, on parlera alors de \textbf{groupe orthogonal}.
+	il est facile de voir que cela forme un groupe, on parlera alors de \textbf{groupe orthogonal}\index{groupe!orthogonal}.
 \end{definition}
 
 Remarquons que l'application déterminant définit un morphisme de groupes,
 \[
 \det : O(n) \to \{\pm 1\}
 \]
-et le noyau de ce morphisme est le \textbf{groupe spécial orthogonal} :
+et le noyau de ce morphisme est le \textbf{groupe spécial orthogonal}\index{groupe!spécial orthogonal} :
 \[
 SO(n) = \{ A \in M_n(\R) \mid A^\top A = \mathrm I_n \et \det A = 1\}
 \]
 
-\begin{proposition}
-	Pour une  matrice $A \in O(2)$, il existe $\theta \in R$ tel que
+\begin{proposition}[Classification des matrices de $O(2)$] \label{prop: Classification des matrices de O(2)}
+	Pour une matrice $A \in O(2)$, il existe $\theta \in \R$ tel que
 	\[
 	A = R_\theta = \begin{pmatrix} \cos \theta & -\sin\theta \\ \sin \theta & \cos \theta \end{pmatrix}
 	\]
@@ -141,33 +141,33 @@ La deuxième colonne de $A$ doit être un vecteur de norme $1$ orthogonal à la 
 \end{pmatrix}$. Ceci démontre bien que ou bien $A = R_\theta$ ou bien $A = S_{\theta/2}$.
 }
 
-\begin{remarque}
+\begin{remarque}[Rotations et symétries du plan] \label{rmq: Rotations et symétries du plan}
 	Il est facile de voir que $R_\theta$ est une matrice de rotation d'angle $\theta$ et que $S_{\theta/2}$ est une symétrie à travers la droite vectorielle formant un angle $\theta/2$ avec le premier vecteur $e_1$ de la base canonique.
 \end{remarque}
 
 \section{Théorème d'Euler}
 \begin{theoreme}[Théorème d'Euler] \label{thm: Théorème d'Euler}
-	Toute isométrie directe $f : \R^3 \to \R^3$ fixant un point est ou bien l'identité ou bien un rotation autour d'un axe passant par ce point.
+	Toute isométrie directe $f : \R^3 \to \R^3$ fixant un point est ou bien l'identité ou bien une rotation autour d'un axe passant par ce point.
 \end{theoreme}
 
 \prf{On peut supposer que $f$ fixe l'origine. Alors $f$ est une transformation linéaire, on a donc $f(\bm x) = A \bm x$ avec $A \in SO(3)$. Ainsi
 \[
 \det(A - \bm I) = \det(A^\top(A - \bm I)) = \det(A^\top A - A^\top) = \det(\bm I - A) = - \det(A - \bm I)
 \]
-et donc $\det(A - \bm I) = 0$, ainsi $\lambda = 1$ est valeur propre et donc il existe un vecteur propre $\bm a \in \Rn$ tel que $A \bm a = \bm a$, alors la droite $\R \bm a$ est fixé pour la transformation $f$.
+et donc $\det(A - \bm I) = 0$, ainsi $\lambda = 1$ est valeur propre et donc il existe un vecteur propre $\bm a \in \R^3$ tel que $A \bm a = \bm a$, alors la droite $\R \bm a$ est fixée par la transformation $f$.
 
-Il reste à montrer que $f$ est bien une rotation autour de l'axe $\R \bm a$. Ainsi soit $\bm u_1$ un vecteur de longueur $1$ et perpendiculaire à $\bm a$, et notons $\bm u_2 = \bm a \bm \times u_1$, alors on remarque que
+Il reste à montrer que $f$ est bien une rotation autour de l'axe $\R \bm a$. Quitte à normaliser, on peut supposer que $\norme{\bm a} = 1$. Ainsi soit $\bm u_1$ un vecteur de longueur $1$ et perpendiculaire à $\bm a$, et notons $\bm u_2 = \bm a \times \bm u_1$, alors on remarque que
 \[
 \langle A \bm u_i, \bm a \rangle = \langle A \bm u_i, A \bm a \rangle = \langle \bm u_i, \bm a \rangle = 0
 \]
-ce qui implique que les vecteurs $A\bm u_1$ et $A\bm u_2$ sont aussi orthogonaux à l'axe et donc ils sont combinaison linéaire de $\bm u_1$ et $\bm u_2$, mais comme $\bm u_1$ et $\bm u_2$ sont le longueur $1$ et orthogonaux, alors
+ce qui implique que les vecteurs $A\bm u_1$ et $A\bm u_2$ sont aussi orthogonaux à l'axe et donc ils sont combinaison linéaire de $\bm u_1$ et $\bm u_2$, mais comme $\bm u_1$ et $\bm u_2$ sont de longueur $1$ et orthogonaux, alors
 \[
-A \bm u_1 = \cos \theta \bm u_1	\sin \theta \bm u_2
+A \bm u_1 = \cos \theta \bm u_1 + \sin \theta \bm u_2
 \]
 \[
-A \bm u_2 = -\sin \theta \bm u_1	\cos \theta \bm u_2
+A \bm u_2 = -\sin \theta \bm u_1 + \cos \theta \bm u_2
 \]
-où $\theta$ est l'angle entre $\bm u_1$ et $A \bm u_1$. Ainsi dans la base orthonormée $\bm u_1, \bm u_2, \bm a$ on a la matrice associé à $f$,
+où $\theta$ est l'angle entre $\bm u_1$ et $A \bm u_1$. Ainsi dans la base orthonormée $\bm u_1, \bm u_2, \bm a$ on a la matrice associée à $f$,
 \[
 \begin{pmatrix}
 	\cos \theta & -\sin \theta & 0 \\
@@ -178,14 +178,14 @@ où $\theta$ est l'angle entre $\bm u_1$ et $A \bm u_1$. Ainsi dans la base orth
 et il s'agit bien d'une rotation autour de l'axe $\R \bm a$.
 }
 
-\begin{corollaire}
+\begin{corollaire}[Angle d'une rotation de $SO(3)$] \label{cor: Angle d'une rotation de SO(3) via la trace}
 	L'angle $\theta$ d'une rotation $A \in SO(3)$ est donné par l'équation
 	\[
 	\tr A =  1 + 2 \cos \theta
 	\]
 \end{corollaire}
 
-\prf{On a vu quand dans une base orthonormée particulière $A$ était de la forme 
+\prf{On a vu que dans une base orthonormée particulière $A$ était de la forme 
 	\[
 	\begin{pmatrix}
 		\cos \theta & -\sin \theta & 0 \\
@@ -193,19 +193,19 @@ et il s'agit bien d'une rotation autour de l'axe $\R \bm a$.
 		0 & 0 & 1	
 	\end{pmatrix}
 	\]
-	et donc par invariance de la trace par similitude, alors on a bien 
+	et donc par invariance de la trace par similitude, on a bien 
 	\[
 	\tr A =  1 + 2 \cos \theta
 	\]
 }
 \section{Géométrie vectorielle dans l'espace euclidien orienté de dimension $3$}
 
-\begin{proposition}[Propriétés du produit vectoriel]
-	Il existe une uniquement application $ \cdot \times  \cdot : \E \times \E \to \E$ telle que pour tout $\bm x, \bm y \in \E$ 
+\begin{proposition}[Propriétés du produit vectoriel] \label{prop: Propriétés du produit vectoriel}\index{produit!vectoriel}
+	Il existe une unique application $ \cdot \times  \cdot : \E \times \E \to \E$ telle que pour tout $\bm x, \bm y \in \E$ 
 	\begin{enumerate}
 		\item $(\bm x \times \bm y) \perp  \bm x\et (\bm x \times \bm y) \perp \bm y$;
 		\item $\norme{\bm x \times \bm y} = \aire(\mathcal P(\bm x,\bm y))$ où $\mathcal P(\bm x,\bm y)$ est le parallélogramme construit sur les vecteurs $\bm x$ et $\bm y$;
-		\item Si $\bm x$ et $\bm y$ sont linéaire indépendants, alors $\{\bm x, \bm y, \bm x \times \bm y\}$ est une base directe de $\E$.
+		\item Si $\bm x$ et $\bm y$ sont linéairement indépendants, alors $\{\bm x, \bm y, \bm x \times \bm y\}$ est une base directe de $\E$.
 	\end{enumerate}
 \end{proposition}
 
@@ -214,7 +214,7 @@ et il s'agit bien d'une rotation autour de l'axe $\R \bm a$.
 \begin{enumerate}
 	\item Par calcul explicite on a
 		\[
-		\langle \bm x \times \bm y \rangle = (x_2 y_3 - x_3 y_2) x_1 + (x_3 y_1 - x_1 y_3) x_2 + (x_1 y_2 - x_2 y_1) x_3 = \det 	\begin{pmatrix} x_1 & y_1 & x_1 \\
+		\langle \bm x \times \bm y, \bm x \rangle = (x_2 y_3 - x_3 y_2) x_1 + (x_3 y_1 - x_1 y_3) x_2 + (x_1 y_2 - x_2 y_1) x_3 = \det 	\begin{pmatrix} x_1 & y_1 & x_1 \\
 			x_2 & y_2 & x_2 \\
 			x_3 & y_3 & x_3 
 		\end{pmatrix} = 0
@@ -223,11 +223,11 @@ et il s'agit bien d'une rotation autour de l'axe $\R \bm a$.
 	
 	\item On a
 	\[
-	\norme{\bm x \times \bm y}^2 =  \sum_{i \neq j} x_i^2 y_j^2 - 2 \sum_{i < j} x_i x_j y_i y_j =  \sum_i x_i^2 \cdot \sum_j y_j^2 - \sum_i x_i y_i^2 = \norme{\bm x}^2 \norme{\bm y}^2 - \langle \bm x, \bm y \rangle^2
+	\norme{\bm x \times \bm y}^2 =  \sum_{i \neq j} x_i^2 y_j^2 - 2 \sum_{i < j} x_i x_j y_i y_j =  \sum_i x_i^2 \cdot \sum_j y_j^2 - \Big(\sum_i x_i y_i\Big)^2 = \norme{\bm x}^2 \norme{\bm y}^2 - \langle \bm x, \bm y \rangle^2
 	\]
 	ce qui donne bien $\norme{\bm x \times \bm y}^2 = \norme{\bm x}^2 \norme{\bm y}^2 - \langle \bm x, \bm y \rangle^2 = \aire(\mathcal P(\bm x, \bm y))^2$.
 	
-	\item On remarque finalement que si $\bm x$ et $\bm y$ sont linéaire indépendant, alors $\bm x \times \bm y$ est non nul, et donc pour $\bm z = \bm x \times \bm y$ on a
+	\item On remarque finalement que si $\bm x$ et $\bm y$ sont linéairement indépendants, alors $\bm x \times \bm y$ est non nul, et donc pour $\bm z = \bm x \times \bm y$ on a
 	\[
 	\det 	\begin{pmatrix} x_1 & y_1 & z_1 \\
 		x_2 & y_2 & z_2 \\
@@ -237,8 +237,8 @@ et il s'agit bien d'une rotation autour de l'axe $\R \bm a$.
 	ce qui implique que $\{\bm x, \bm y, \bm z = \bm x \times \bm y\}$ est une base directe.
 \end{enumerate}
 }
-\begin{definition}
-	On apelle \textbf{produit mixte} de trois vecteurs $\bm x, \bm y, \bm z \in \E$, le produit	scalaire
+\begin{definition}[Produit mixte] \label{def: Produit mixte}
+	On appelle \textbf{produit mixte}\index{produit!mixte} de trois vecteurs $\bm x, \bm y, \bm z \in \E$, le produit	scalaire
 	\[
 	[\bm x, \bm y, \bm z] = \langle \bm x \times \bm y, \bm z \rangle
 	\]
@@ -250,8 +250,8 @@ et il s'agit bien d'une rotation autour de l'axe $\R \bm a$.
 
 \section{Géométrie vectorielle dans le plan euclidien orienté $\E^2$}
 
-\begin{definition}
-	On note $\bm J : \E^2 \to \E^2$ l'application linéaire dont la matrice associé dans la base canonique est
+\begin{definition}[Rotation d'un quart de tour] \label{def: Rotation d'un quart de tour J}
+	On note $\bm J : \E^2 \to \E^2$ l'application linéaire dont la matrice associée dans la base canonique est
 	\[
 	\bm J = \begin{pmatrix}
 		0 & -1 \\ 1 & 0
@@ -259,30 +259,30 @@ et il s'agit bien d'une rotation autour de l'axe $\R \bm a$.
 	\]
 \end{definition}
 
-\begin{remarque}
-	On remarque que $\bm J$ est caractérisé par les propriétés géométriques suivantes
+\begin{remarque}[Caractérisation de $\bm J$] \label{rmq: Caractérisation de J}
+	On remarque que $\bm J$ est caractérisée par les propriétés géométriques suivantes
 	\begin{enumerate}
-		\item $\norme{\bm J \bm v} = \norme{v}$,
+		\item $\norme{\bm J \bm v} = \norme{\bm v}$,
 		\item $\bm J \bm v \perp \bm v$,
-		\item Si $\bm v \neq \bm 0$, alors $\{\bm v, \bm J \bm v\}$ est une base d'orientation positive.s
+		\item Si $\bm v \neq \bm 0$, alors $\{\bm v, \bm J \bm v\}$ est une base d'orientation positive.
 	\end{enumerate}
 \end{remarque}
 
-\begin{definition}
-	On définit le \textbf{produit extérieur} de deux vecteur $\bm a, \bm b \in \E^2$ comme étant le scalaire $\bm a \land \bm b \in \R$ défini par
+\begin{definition}[Produit extérieur] \label{def: Produit extérieur}
+	On définit le \textbf{produit extérieur}\index{produit!extérieur} de deux vecteurs $\bm a, \bm b \in \E^2$ comme étant le scalaire $\bm a \land \bm b \in \R$ défini par
 	\[
 	\bm a \land \bm b = \langle \bm J(\bm a), \bm b \rangle = -\langle \bm a, \bm J (\bm b) \rangle
 	\]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}[Propriétés du produit extérieur] \label{prop: Propriétés du produit extérieur}
 	Le produit extérieur vérifie les propriétés suivantes :
 	\begin{enumerate}
 		\item $\cdot \land \cdot$ est bilinéaire et antisymétrique,
-		\item $\bm a \land \bm b = 0$ si et seulement $\bm a$ et $\bm b$ sont colinéaires,
+		\item $\bm a \land \bm b = 0$ si et seulement si $\bm a$ et $\bm b$ sont colinéaires,
 		\item $|\bm a \land \bm b | = \aire\mathcal P(\bm a, \bm b)$,
 		\item $|\bm a \land \bm b | \leqslant \norme{\bm a} \norme{\bm b}$ avec égalité si et seulement si $\bm a \perp \bm b$,
-		\item $\bm a \land \bm b$ si et seulement si $\{\bm a, \bm b\}$ est une base directe de $\E^2$.
+		\item $\bm a \land \bm b > 0$ si et seulement si $\{\bm a, \bm b\}$ est une base directe de $\E^2$.
 	\end{enumerate}
 \end{proposition}
 

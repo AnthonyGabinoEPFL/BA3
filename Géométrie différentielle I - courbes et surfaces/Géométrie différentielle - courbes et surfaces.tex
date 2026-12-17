@@ -1,4 +1,8 @@
 \documentclass[10pt, a4paper]{book}
+\usepackage{lmodern}
+
+%Index (chargé avant hyperref pour avoir des liens cliquables)
+\usepackage{imakeidx}
 
 %Implémentation du préambule
 \input{../shared/preamble}
@@ -7,6 +11,10 @@
 \newcommand{\matiere}{Géométrie différentielle I}
 \newcommand{\nomprof}{Olikier Guillaume Alexandre C}
 \newcommand{\identification}{MATH-213}
+
+%index nommé (imakeidx ne gère pas les espaces/accents du nom de fichier)
+\makeindex[name=index-geodiff, intoc, title=Index]
+\AtBeginDocument{\let\indexorig\index\renewcommand{\index}{\indexorig[index-geodiff]}}
 
 
 
@@ -28,6 +36,9 @@
 	\include{chapitres/chapitre-1}	
 	\include{chapitres/chapitre-2}
 	\include{chapitres/chapitre-3}
+	\include{chapitres/chapitre-4}
+	
+	\printindex[index-geodiff]
 	
 	
 	
