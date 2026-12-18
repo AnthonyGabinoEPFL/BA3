@@ -2,19 +2,244 @@
 \lecture{12 novembre}
 
 \section{Rappels du calcul différentiel}
+
+\subsection{Dérivées directionnelles et dérivées partielles}
+
+\begin{definition}[Dérivées directionnelles et partielles] \label{def: Dérivées directionnelles et partielles}
+	Soit $U$ un domaine de $\Rm$ et $f : U \to \Rn$ une application. Pour un point $p$ de $U$ et un vecteur $v \in \Rm$, on définit la \textbf{dérivée directionnelle}\index{derivee@dérivée!directionnelle} de $f$ en direction de $v$ au point $p$ par
+	\[
+	D_v f(p) = \left. \dt{} \right|_{t=0} f(p + tv) = \lim_{t \to 0} \frac{f(p + tv) - f(p)}{t} \in \Rn,
+	\]
+	si cette limite existe. Si $\{\bm e_1, \ldots, \bm e_m\}$ est la base canonique de $\Rm$ et $x_1, \ldots, x_m$ sont les coordonnées associées, alors la dérivée directionnelle de $f$ en direction du vecteur $\bm e_i$ s'appelle la \textbf{dérivée partielle}\index{derivee@dérivée!partielle} de $f$ au point $p$ en direction de la $i$-ème coordonnée, et on note
+	\[
+	\frac{\partial f}{\partial x_i}(p) = D_{\bm e_i} f(p) = \lim_{t \to 0} \frac{f(p + t \bm e_i) - f(p)}{t} \in \Rn.
+	\]
+\end{definition}
+
+\begin{remarque}[Dérivées partielles sans dérivées directionnelles] \label{rmq: Dérivées partielles sans dérivées directionnelles}
+	L'existence des dérivées partielles d'une fonction en un point donné ne garantit pas l'existence des dérivées directionnelles dans toutes les directions. Par exemple la fonction $f : \R^2 \to \R$ définie par
+	\[
+	f(x,y) = \begin{cases}
+		\dfrac{xy}{(x^2 + y^2)^{3/4}} & \text{si } (x,y) \neq (0,0), \\
+		0 & \text{si } (x,y) = (0,0),
+	\end{cases}
+	\]
+	est continue et possède les dérivées partielles $\frac{\partial f}{\partial x}(0,0) = \frac{\partial f}{\partial y}(0,0) = 0$, mais la dérivée directionnelle en $(0,0)$ en direction de $v = (v_1, v_2)$ n'existe pas si $v_1$ et $v_2$ sont non nuls car
+	\[
+	\lim_{t \to 0^+} \frac{f(t v_1, t v_2) - f(0,0)}{t} = \lim_{t \to 0^+} \frac{t^2 v_1 v_2}{t \, (t^2 (v_1^2 + v_2^2))^{3/4}} = \frac{v_1 v_2}{(v_1^2 + v_2^2)^{3/4}} \lim_{t \to 0^+} \frac{1}{\sqrt t} = \pm \infty.
+	\]
+\end{remarque}
+
+\subsection{Applications de classe $C^k$ sur un ouvert de $\Rm$}
+
+\begin{definition}[Applications de classe $C^k$ et matrice jacobienne] \label{def: Applications de classe Ck et matrice jacobienne}
+	On dit que l'application $f : U \to \Rn$ est de \textbf{classe $C^1$}\index{classe Ck@classe $C^k$} si elle est continue et si toutes les dérivées partielles du premier ordre $\frac{\partial f}{\partial x_i} : U \to \Rn$ existent en tout point de $U$ et sont continues. La fonction est de classe $C^k$ ($k \geqslant 2$) si les $m + 1$ fonctions $f, \frac{\partial f}{\partial x_1}, \ldots, \frac{\partial f}{\partial x_m} : U \to \Rn$ sont de classe $C^{k-1}$. On note $C^0(U, \Rn)$ l'ensemble des applications continues sur $U$ et $C^k(U, \Rn)$ l'ensemble des applications de classe $C^k$. Une application est de classe $C^\infty$ si elle est de classe $C^k$ pour tout $k$, et on note $C^\infty(U, \Rn) = \bigcap_{k \geqslant 0} C^k(U, \Rn)$ ; on dit parfois que $f$ est \textbf{lisse}. Lorsque $n = 1$, on note simplement $C^k(U) = C^k(U, \R)$.
+
+	La matrice à $n$ lignes et $m$ colonnes contenant les dérivées partielles
+	\[
+	\D f = \begin{pmatrix}
+		\frac{\partial f_1}{\partial x_1} & \cdots & \frac{\partial f_1}{\partial x_m} \\
+		\vdots & & \vdots \\
+		\frac{\partial f_n}{\partial x_1} & \cdots & \frac{\partial f_n}{\partial x_m}
+	\end{pmatrix}
+	\]
+	s'appelle la \textbf{matrice jacobienne}\index{matrice!jacobienne} de $f$ ; c'est une fonction du point $p \in U$. Lorsque $n = m$, son déterminant s'appelle le \textbf{jacobien}\index{jacobien} de $f$ et on note
+	\[
+	J_f(p) = \det \Big( \frac{\partial f_i}{\partial x_j}(p) \Big).
+	\]
+\end{definition}
+
+\begin{definition}[Difféomorphismes] \label{def: Difféomorphismes}
+	\begin{enumerate}
+		\item Un \textbf{difféomorphisme de classe $C^k$}\index{diffeomorphisme@difféomorphisme} entre deux ouverts $U$ et $V$ de même dimension est une application bijective $f : U \to V$ telle que $f$ et $f^{-1}$ sont de classe $C^k$. Lorsque $k = 0$, on dit que $f$ est un \textbf{homéomorphisme}.
+		\item Une application $f : U \to \Rn$ est un \textbf{difféomorphisme local}\index{diffeomorphisme@difféomorphisme!local} de classe $C^k$ en $p \in U$ s'il existe un voisinage ouvert $U' \subset U$ de $p$ tel que $V' = f(U')$ est ouvert et la restriction $f_{\mid_{U'}}$ est un $C^k$-difféomorphisme de $U'$ sur $V'$.
+		\item On dit que $f : U \to \Rn$ est un difféomorphisme local si c'est un difféomorphisme local en chaque point de $U$.
+	\end{enumerate}
+	Un difféomorphisme local n'est pas forcément une application injective (ni surjective).
+\end{definition}
+
+\begin{remarque}[Homéomorphisme lisse qui n'est pas un difféomorphisme] \label{rmq: Homéomorphisme lisse qui n'est pas un difféomorphisme}
+	Un homéomorphisme de classe $C^k$ n'est pas toujours un difféomorphisme. Par exemple la fonction $f(x) = x^3$ décrit un homéomorphisme $C^\infty$ de $\R$ vers $\R$, mais l'inverse $f^{-1}(y) = \sqrt[3]{y}$ n'est pas dérivable en $y = 0$.
+\end{remarque}
+
+Il y a deux façons de concevoir un difféomorphisme $f : U \to V$. Dans le premier point de vue, on considère que $f$ déplace les points de $U$ : si $p \in U$, alors $q = f(p)$ est un autre point, qui appartient à $V$. Dans le second point de vue, les points ne bougent pas, mais on considère que $(y_1, \ldots, y_n) = f(x_1, \ldots, x_n)$ représente un nouveau système de coordonnées sur $U$. Ceci nous mène à la définition suivante.
+
+\begin{definition}[Système de coordonnées curvilignes] \label{def: Système de coordonnées curvilignes}
+	Un \textbf{système de coordonnées curvilignes}\index{coordonnees curvilignes@coordonnées curvilignes} de classe $C^k$ sur l'ouvert $U \subset \Rn$ est la donnée de $n$ fonctions $y_1, \ldots, y_n : U \to \R$ telles que
+	\[
+	\phi : (x_1, \ldots, x_n) \mapsto (y_1, \ldots, y_n)
+	\]
+	décrit un difféomorphisme de classe $C^k$ de $U$ vers un ouvert $V = \phi(U) \subset \Rn$.
+\end{definition}
+
+\subsection{Applications différentiables au sens de Fréchet}
+
+\begin{definition}[Différentiabilité au sens de Fréchet] \label{def: Différentiabilité au sens de Fréchet}
+	L'application $f : U \subset \Rm \to \Rn$ est \textbf{différentiable au sens de Fréchet}\index{differentiabilite@différentiabilité au sens de Fréchet} en $p \in U$ s'il existe une application linéaire $\ell : \Rm \to \Rn$ telle que
+	\[
+	f(x) - f(p) - \ell(x - p) = o(\norme{x - p}).
+	\]
+\end{definition}
+
+\begin{lemme}[Unicité de la différentielle] \label{lem: Unicité de la différentielle}
+	Si elle existe, l'application linéaire de la \autoref{def: Différentiabilité au sens de Fréchet} est unique. On l'appelle alors la \textbf{différentielle}\index{differentielle@différentielle} de $f$ en $p$ et on la note $\dd f_p \coloneqq \ell$.
+\end{lemme}
+
+\prf{Supposons que $\ell_1$ et $\ell_2$ soient deux applications linéaires telles que
+	\[
+	f(x) - f(p) - \ell_1(x - p) = f(x) - f(p) - \ell_2(x - p) = o(\norme{x - p}).
+	\]
+	Soit $v$ un vecteur quelconque de $\Rm$ et $t \in \R$ assez petit pour que $p + tv \in U$. Alors on a $f(p + tv) - f(p) - \ell_1(tv) = o(t)$ et de même $f(p + tv) - f(p) - \ell_2(tv) = o(t)$. Par conséquent $t(\ell_1(v) - \ell_2(v)) = \ell_1(tv) - \ell_2(tv) = o(t)$, ce qui signifie que
+	\[
+	\lim_{t \to 0} \frac{\norme{\ell_1(tv) - \ell_2(tv)}}{t} = \norme{\ell_1(v) - \ell_2(v)} = 0,
+	\]
+	c'est-à-dire $\ell_1(v) = \ell_2(v)$.
+}
+
+\begin{remarque}[Différentielle et dérivée directionnelle] \label{rmq: Différentielle et dérivée directionnelle}
+	Il est fréquent de noter $h = x - p$, que l'on pense comme un accroissement de $p$. On a alors
+	\[
+	f(p + h) = f(p) + \dd f_p(h) + o(\norme{h}).
+	\]
+	De plus $\dd f_p(h)$ peut se calculer par la formule
+	\[
+	\dd f_p(h) = \lim_{t \to 0} \frac{f(p + th) - f(p)}{t} = \left. \dt{} \right|_{t=0} f(p + th),
+	\]
+	il s'agit donc de la dérivée directionnelle de $f$ au point $p$ en direction de $h$. La notation $\D f_p$ est réservée à la matrice jacobienne.
+\end{remarque}
+
+\begin{exemple}[Exemples de différentielles] \label{ex: Exemples de différentielles}
+	\begin{enumerate}[label=(\roman*)]
+		\item Si $I \subset \R$ est un intervalle ouvert, alors $f : I \to \R$ est différentiable en $p \in I$ si et seulement si $f$ est dérivable en $p$, et $\dd f_p(h) = f'(p) h$.
+		\item Si $f : \Rm \to \Rn$ est affine, $f(x) = Ax + b$, alors $f$ est différentiable en tout point et $\dd f_p = A$ pour tout $p \in \Rm$.
+		\item Si $\beta : E_1 \times E_2 \to E_3$ est une application bilinéaire (où les $E_i$ sont des espaces normés de dimension finie), alors $\dd \beta_{(p_1, p_2)}(h_1, h_2) = \beta(p_1, h_2) + \beta(h_1, p_2)$.
+		\item Pour $\psi : M_n(\R) \to M_n(\R)$, $\psi(A) = A^2$, on a $\dd \psi_A(H) = AH + HA$.
+		\item L'application $\varphi : \Gl_n(\R) \to \Gl_n(\R)$, $\varphi(A) = A^{-1}$, est différentiable et $\dd \varphi_A(H) = - A^{-1} H A^{-1}$.
+		\item La différentielle de $\det : \Gl_n(\R) \to \R$ est donnée par $\dd \det_A(H) = \trace(\mathrm{Cof}(A)^\top H)$, où $\mathrm{Cof}(A)$ est la matrice des cofacteurs de $A$.
+	\end{enumerate}
+\end{exemple}
+
+\begin{proposition}[Différentiation en chaîne] \label{prop: Différentiation en chaîne}\index{regle de derivation en chaine@règle de dérivation en chaîne}
+	Soient $U \subset \Rm$, $V \subset \Rn$ deux ouverts et $f : U \to V$, $g : V \to \R^s$ deux applications telles que $f$ est Fréchet différentiable en $p \in U$ et $g$ est Fréchet différentiable en $q = f(p) \in V$. Alors $g \circ f : U \to \R^s$ est Fréchet différentiable en $p$ et
+	\[
+	\dd (g \circ f)_p = \dd g_q \circ \dd f_p.
+	\]
+\end{proposition}
+
+\prf{Par hypothèse, on a $f(p + h) - f(p) = \dd f_p(h) + o(\norme{h})$ et $g(q + k) - g(q) = \dd g_q(k) + o(\norme{k})$. Donc
+	\begin{align*}
+		g \circ f(p + h) - g \circ f(p) &= g\big(q + \dd f_p(h) + o(\norme{h})\big) - g(q) \\
+		&= \dd g_q\big(\dd f_p(h) + o(\norme{h})\big) + o\big(\dd f_p(h) + o(\norme{h})\big) \\
+		&= \dd g_q \circ \dd f_p(h) + o(\norme{h}),
+	\end{align*}
+	ce qui démontre que $\dd (g \circ f)_p = \dd g_q \circ \dd f_p$.
+}
+
+\begin{theoreme}[Les applications $C^1$ sont différentiables] \label{thm: Les applications C1 sont différentiables}
+	Si $f : U \subset \Rm \to \Rn$ est de classe $C^1$, alors $f$ est différentiable au sens de Fréchet en tout point $p$ de $U$. De plus la matrice de la différentielle $\dd f_p$ est la matrice jacobienne de $f$ en $p$ :
+	\[
+	\dd f_p = \Big( \frac{\partial f_i}{\partial x_j}(p) \Big).
+	\]
+\end{theoreme}
+
+\prf{Nous donnons la preuve pour $m = 2$ ; le cas général est semblable. Écrivons
+	\[
+	f(p_1 + h_1, p_2 + h_2) - f(p_1, p_2) = f(p_1 + h_1, p_2 + h_2) - f(p_1 + h_1, p_2) + f(p_1 + h_1, p_2) - f(p_1, p_2).
+	\]
+	On a d'une part $f(p_1 + h_1, p_2) - f(p_1, p_2) = \frac{\partial f}{\partial x_1}(p_1, p_2) h_1 + o(h_1)$. D'autre part, en appliquant le théorème des accroissements finis à la fonction $\phi(t) = f(p_1 + h_1, p_2 + t h_2)$, on sait qu'il existe $s \in ]0,1[$ tel que
+	\[
+	f(p_1 + h_1, p_2 + h_2) - f(p_1 + h_1, p_2) = \phi(1) - \phi(0) = \phi'(s) = h_2 \, \frac{\partial f}{\partial x_2}(p_1 + h_1, p_2 + s h_2).
+	\]
+	Par continuité de $\frac{\partial f}{\partial x_2}$, on a $\frac{\partial f}{\partial x_2}(p_1 + h_1, p_2 + s h_2) = \frac{\partial f}{\partial x_2}(p_1, p_2) + o(h_1, h_2)$. En regroupant toutes ces identités, on obtient
+	\begin{equation} \label{eq: Différentielle et dérivées partielles}
+		f(p_1 + h_1, p_2 + h_2) - f(p_1, p_2) = \frac{\partial f}{\partial x_1}(p_1, p_2) \, h_1 + \frac{\partial f}{\partial x_2}(p_1, p_2) \, h_2 + o(h_1, h_2).
+	\end{equation}
+	On a donc montré que $f$ est différentiable en $p$ et que $\dd f_p(h) = \frac{\partial f}{\partial x_1} h_1 + \frac{\partial f}{\partial x_2} h_2$, ce qui signifie que la matrice de $\dd f$ est la matrice jacobienne de $f$.
+}
+
+\begin{corollaire}[Continuité de la différentielle] \label{cor: Continuité de la différentielle}
+	Si $f : U \subset \Rm \to \Rn$ est de classe $C^1$, alors l'application $p \mapsto \dd f_p$ est continue.
+\end{corollaire}
+
+\subsection{Une autre interprétation de la différentielle}
+
+La formule \eqref{eq: Différentielle et dérivées partielles} suggère une autre façon de voir la différentielle. Si $g : U \subset \Rm \to \R$ est différentiable, alors $\dd g_p$ est une forme linéaire, c'est-à-dire un élément du dual de $\Rm$. Si $g$ est elle-même une forme linéaire, alors $\dd g_p = g$ pour tout $p$. Ainsi, pour tout système de coordonnées linéaires $x_1, \ldots, x_m$ sur $\Rm$ associé à la base $\bm e_1, \ldots, \bm e_m$, on a en tout point $\dd x_i|_p = x_i$, et pour tout $v = v_1 \bm e_1 + \cdots + v_m \bm e_m$,
+\[
+\dd x_i(v) = v_i = \langle \bm e_i, v \rangle.
+\]
+Cette formule ne s'applique pas pour des coordonnées curvilignes : on ne peut pas écrire $\dd r = r$ ou $\dd \theta = \theta$ pour les coordonnées polaires. Pour une application différentiable $f : U \subset \Rm \to \Rn$, on a $\dd f_p(\bm e_i) = \frac{\partial f}{\partial x_i}(p)$, donc par linéarité
+\[
+\dd f_p(v) = \sum_{i=1}^m \dd f_p(\bm e_i) v_i = \sum_{i=1}^m \frac{\partial f}{\partial x_i}(p) \, \dd x_i(v),
+\]
+que l'on écrit sous la forme classique
+\begin{equation} \label{eq: Différentielle en coordonnées}
+	\dd f = \sum_{i=1}^m \frac{\partial f}{\partial x_i} \dd x_i.
+\end{equation}
+
+\begin{remarque}[Image de la différentielle] \label{rmq: Image de la différentielle}
+	L'image de $\dd f_p$ est le sous-espace vectoriel engendré par les vecteurs $\frac{\partial f}{\partial x_1}(p), \ldots, \frac{\partial f}{\partial x_m}(p)$. Si $n > 1$, $f$ est à valeurs vectorielles et on peut encore développer $\dd f$ dans la base canonique $\{\bm u_1, \ldots, \bm u_n\}$ de $\Rn$ :
+	\[
+	\dd f = \sum_{i=1}^m \frac{\partial f}{\partial x_i} \dd x_i = \sum_{i=1}^m \sum_{j=1}^n \frac{\partial f_j}{\partial x_i} \bm u_j \, \dd x_i.
+	\]
+\end{remarque}
+
+\begin{definition}[Gradient] \label{def: Gradient}
+	Soit $g : U \subset \Rm \to \R$ une fonction différentiable. On appelle \textbf{gradient}\index{gradient} de $g$ en $p$ le vecteur dual de la forme linéaire $\dd g_p$, où la dualité est induite par le produit scalaire standard de $\Rm$. Le gradient s'écrit
+	\[
+	\nabla g(p) = \sum_{i=1}^m \frac{\partial g}{\partial x_i} \bm e_i,
+	\]
+	et il se caractérise par la condition
+	\[
+	\dd g_p(v) = \langle \nabla g(p), v \rangle, \quad \forall v \in \Rm.
+	\]
+\end{definition}
+
+La matrice jacobienne de $g$ en $p$ est une matrice ligne, car $\dd g_p$ est un élément du dual, alors que le gradient est représenté par une matrice colonne :
+\[
+\dd g = \begin{pmatrix} \frac{\partial g}{\partial x_1} & \cdots & \frac{\partial g}{\partial x_m} \end{pmatrix} \et \nabla g = (\dd g)^\top.
+\]
+
+\subsection{Le théorème d'inversion locale}
+
+\begin{theoreme}[Théorème d'inversion locale] \label{thm: Théorème d'inversion locale}\index{theoreme@théorème!d'inversion locale}
+	Soit $U$ un ouvert de $\Rn$ et $f \in C^k(U, \Rn)$ (avec $k \geqslant 1$). Alors $f$ est un $C^k$-difféomorphisme local au voisinage de $p \in U$ si et seulement si $J_f(p) \neq 0$.
+\end{theoreme}
+
+La preuve a été vue au cours d'Analyse avancée II.
+
+\begin{corollaire}[Critère de difféomorphisme global] \label{cor: Critère de difféomorphisme global}
+	Une application $f : U \to V$ de classe $C^k$, avec $k \geqslant 1$, entre deux ouverts $U$ et $V$ de $\Rn$ est un difféomorphisme (global) si et seulement si $f$ est bijective et $J_f(p) \neq 0$ pour tout $p \in U$.
+\end{corollaire}
+
 \subsection{Le théorème du rang constant}
 \begin{definition}[Rang d'une application] \label{def: Rang d'une application}
 	Le \textbf{rang}\index{rang d'une application} d'une application $f : U \subset \R^m \to \Rn$ de classe $C^1$ est la fonction
 	\[
 	\begin{array}{cccc}
-		\rang_f : & U & \to & \N \\ & p & \mapsto & \rang(Df(p))
+		\rang_f : & U & \to & \N \\ & p & \mapsto & \rang(\D f(p))
 	\end{array}
 	\]
 \end{definition}
 
 \begin{remarque}[Rang maximal, immersions et submersions] \label{rmq: Rang maximal, immersions et submersions}
-	On dit que $f$ est de rang \textbf{maximal}\index{rang d'une application!maximal} en $p$ si $\rang_f(p) = \min\{m,n\}$. Et on dira que $f$ est une \textbf{immersion}\index{immersion} (resp. \textbf{submersion}\index{submersion}) si $Df(p)$ est injective (resp. surjective) pour tout $p \in U$.
+	On dit que $f$ est de rang \textbf{maximal}\index{rang d'une application!maximal} en $p$ si $\rang_f(p) = \min\{m,n\}$. Et on dira que $f$ est une \textbf{immersion}\index{immersion} (resp. \textbf{submersion}\index{submersion}) si $\D f(p)$ est injective (resp. surjective) pour tout $p \in U$.
 \end{remarque}
+
+\begin{exemple}[Calculs de rang] \label{ex: Calculs de rang}
+	\begin{enumerate}[label=\alph*)]
+		\item Soit $F : \R \to \R^2$ l'application définie par $F(x) = (x^2, x^3)$. On a $\D F_x = \begin{pmatrix} 2x \\ 3x^2 \end{pmatrix}$, donc le rang de $F$ vaut $0$ en $0$ et $1$ en tout autre point.
+		\item Soit $G : \R^2 \to \R^2$ l'application définie par $G(x_1, x_2) = (x_1^2 + x_2, x_1^3)$. Alors $\D G = \begin{pmatrix} 2x_1 & 1 \\ 3x_1^2 & 0 \end{pmatrix}$, et le rang de $G$ vaut $1$ si $x_1 = 0$ et $2$ sinon.
+	\end{enumerate}
+\end{exemple}
+
+\begin{lemme}[Semi-continuité du rang] \label{lem: Semi-continuité du rang}
+	Soit $f : U \subset \Rm \to \Rn$ une application de classe $C^1$. Alors la fonction $U \to \N$ définie par $p \mapsto \rang_f(p)$ est semi-continue inférieurement. En particulier, si $f$ est de rang maximal en un point $p$, alors $f$ est de rang maximal dans un voisinage de ce point.
+\end{lemme}
+
+Rappelons qu'une fonction $\rho : U \to \R$ est \textbf{semi-continue inférieurement} si pour tout $\alpha \in \R$ l'ensemble $\{x \in U \mid \rho(x) > \alpha\}$ est ouvert.
+
+\prf{L'application $f$ vérifie $\rang_f(p) \geqslant r$ si et seulement si la matrice jacobienne de $\dd f_p$ admet un mineur $r \times r$ non nul. Par continuité de la matrice jacobienne, ce même mineur est non nul dans un voisinage de $p$.
+}
 
 \begin{theoreme}[Théorème du rang constant] \label{thm: Théorème du rang constant}\index{theoreme@théorème!du rang constant}
 	Soit $f : U \subset \Rm \to \Rn$ une application de classe $C^k$ et de rang constant égal à $r$. Pour tout point $p \in U$ il existe des voisinages $V$ de $p$ et $W$ de $q = f(p)$ ainsi que des difféomorphismes de classe $C^k$
@@ -45,9 +270,9 @@ On a alors le diagramme suivant :
 	\end{tikzcd}
 \end{figure}
 
-\prf{Quitte à faire des translations, on peut supposer que $p = 0$ et $q = f(p) = 0$. De même quitte à des changements de base de $\Rm$ et $\Rn$, on peut aussi supposer que $Df(0)$ prenne la forme normale canonique,
+\prf{Quitte à faire des translations, on peut supposer que $p = 0$ et $q = f(p) = 0$. De même quitte à des changements de base de $\Rm$ et $\Rn$, on peut aussi supposer que $\D f(0)$ prenne la forme normale canonique,
 	\[
-	Df(0) = \begin{pmatrix}
+	\D f(0) = \begin{pmatrix}
 		\bm I_r & 0 \\ 0 & 0 
 	\end{pmatrix}
 	\]
@@ -57,7 +282,7 @@ On a alors le diagramme suivant :
 	\]
 	alors on observe que
 	\[
-	D\Phi(0) = \Big(\frac{\partial \Phi_i}{\partial x_j}(0)\Big) = \begin{pmatrix}
+	\D\Phi(0) = \Big(\frac{\partial \Phi_i}{\partial x_j}(0)\Big) = \begin{pmatrix}
 		\bm I_r & 0 \\ 0 & \bm I_{m-r} 
 	\end{pmatrix}
 	= \bm I_m
@@ -69,7 +294,7 @@ On a alors le diagramme suivant :
 	\]
 	et dont la matrice jacobienne en $x$ est de la forme
 	\[
-	D(x) = \begin{pmatrix}
+	\D(x) = \begin{pmatrix}
 		\bm I_r & 0 \\ * & \Delta(x) 
 	\end{pmatrix}
 	\]
@@ -83,7 +308,7 @@ On a alors le diagramme suivant :
 	\]
 	dont la matrice jacobienne est 
 	\[
-	D\Psi(0) = \begin{pmatrix}
+	\D\Psi(0) = \begin{pmatrix}
 		\bm I_r & 0 \\ * & \bm I_{n-r}
 	\end{pmatrix}
 	\]
@@ -93,6 +318,21 @@ On a alors le diagramme suivant :
 	\]
 	Et donc le théorème suit.
 }
+
+\begin{theoreme}[Théorème des fonctions implicites] \label{thm: Théorème des fonctions implicites}\index{theoreme@théorème!des fonctions implicites}
+	Soit $f : U \subset \Rm \to \Rn$ une application $C^\infty$ où $m = n + k$. Soit $p$ un point de $U$ et supposons que la matrice jacobienne partielle (de taille $n \times n$)
+	\[
+	\Big( \frac{\partial f_i}{\partial x_j} \Big)_{1 \leqslant i \leqslant n, \ k+1 \leqslant j \leqslant m}
+	\]
+	soit inversible en $p$. Alors il existe un voisinage de $p$ de type $V \times W \subset U$ avec $V \subset \R^k$ et $W \subset \Rn$, ainsi qu'une application $\varphi : V \to W$ de classe $C^\infty$ telle que pour tout $x \in V \times W$ on a
+	\[
+	f(x) = q \iff (x_{k+1}, \ldots, x_m) = \varphi(x_1, \ldots, x_k),
+	\]
+	où $q = f(p)$.
+\end{theoreme}
+
+La preuve est laissée en exercice. Remarquons que le rang de $f$ en $p$ est égal à $n$, donc par le \autoref{lem: Semi-continuité du rang}, le rang est constant, égal à $n$, dans un voisinage de $p$ : on peut donc supposer que $f$ est une submersion, et le résultat découle du \autoref{thm: Théorème du rang constant}.
+
 \section{Sous-variétés de $\Rn$}
 
 \begin{definition}[Sous-variété] \label{def: Sous-variété}
@@ -114,6 +354,26 @@ On a alors le diagramme suivant :
 	\]
 	où $\phi$ désigne le difféomorphisme qui représente le changement de coordonnées.
 \end{remarque}
+
+Une sous-variété de dimension $2$ s'appelle une \textbf{surface}\index{surface}, une sous-variété de dimension $1$ est une \textbf{courbe} et une sous-variété de codimension $1$, donc de dimension $n - 1$, s'appelle une \textbf{hypersurface}\index{hypersurface}.
+
+\begin{remarque}[Surfaces régulières] \label{rmq: Surfaces régulières}
+	Dans la littérature, le mot « surface » désigne parfois des objets géométriques qui peuvent présenter des singularités et ne sont donc pas nécessairement des sous-variétés, comme par exemple un cône avec son sommet. Pour marquer cette distinction, on parle de \textbf{surface régulière}\index{surface!régulière} lorsque la surface est une sous-variété.
+\end{remarque}
+
+\begin{exemple}[Premiers exemples de sous-variétés] \label{ex: Premiers exemples de sous-variétés}
+	\begin{enumerate}[label=(\roman*)]
+		\item Une sous-variété de dimension $0$ de $\Rn$ est un sous-ensemble discret (tous ses points sont isolés).
+		\item Une sous-variété de dimension $n$ de $\Rn$ est un sous-ensemble ouvert de $\Rn$.
+		\item L'ensemble vide est une sous-variété de dimension $m$ pour tout entier $m$.
+		\item Si $f : U \to \R$ est une fonction de classe $C^k$ définie sur un ouvert $U \subset \Rm$, alors son graphe $M = \{(x, f(x)) \mid x \in U\}$ est une sous-variété de $\R^{m+1}$.
+	\end{enumerate}
+	Pour le quatrième exemple, on considère l'application $\phi : U \times \R \to U \times \R$ définie par
+	\[
+	\phi(x_1, \ldots, x_m, x_{m+1}) = (x_1, \ldots, x_m, x_{m+1} - f(x_1, \ldots, x_m)).
+	\]
+	Elle est de classe $C^k$ et c'est un difféomorphisme, d'inverse $\phi^{-1}(y_1, \ldots, y_{m+1}) = (y_1, \ldots, y_m, y_{m+1} + f(y_1, \ldots, y_m))$. On a $\phi(M) = U \times \{0\} \subset \R^{m+1}$, qui est un ouvert d'un sous-espace vectoriel de dimension $m$.
+\end{exemple}
 
 \begin{theoreme}[Préimages et images par une application de rang constant] \label{thm: Préimages et images par une application de rang constant}
 	Soit $f : U  \subset \R^m \to \Rn$ une application de classe $C^k$ et de rang constant $r$. Alors on a :
@@ -161,45 +421,49 @@ On a alors le diagramme suivant :
 
 \section{L'espace tangent à une sous-variété}
 
-\begin{definition}
-	Soit $M \subset \Rn$ sous-variété de classe $C^1$ de dimension $m$ et soit $p$ un point de $M$. On dit qu'un vecteur $\bm v \in \Rn$ est un \textbf{vecteur tangent} à $M$ s'il existe une courbe $\gamma : ]- \varepsilon, \varepsilon[ \to M$ de classe $C^1$ telle que
+\begin{definition}[Vecteur tangent et espace tangent] \label{def: Vecteur tangent et espace tangent}
+	Soit $M \subset \Rn$ une sous-variété de classe $C^1$ de dimension $m$ et soit $p$ un point de $M$. On dit qu'un vecteur $\bm v \in \Rn$ est un \textbf{vecteur tangent}\index{vecteur!tangent à une sous-variété} à $M$ en $p$ s'il existe une courbe $\gamma : ]- \varepsilon, \varepsilon[ \to M$ de classe $C^1$ telle que
 	\[
 	\gamma(0) = p \et \dot \gamma(0) = \bm v
 	\]
-	Dans ce cas on dit que la courbe $\gamma$ \textbf{représente} le vecteur tangent $\bm v$. On note $T_p M$ l'ensemble des vecteurs tangents à $M$ en $p$.
+	Dans ce cas on dit que la courbe $\gamma$ \textbf{représente} le vecteur tangent $\bm v$. On note $T_p M$ l'ensemble des vecteurs tangents à $M$ en $p$, appelé \textbf{espace tangent}\index{espace tangent} à $M$ en $p$.
 \end{definition}
 
-\begin{proposition}
-	En chaque point $p$ d'une sous-variété différentielle $M \subset \Rn$ de dimension $m$, l'espace tangent $T_pM$ est un sous-espace vectoriel de dimension $m$ de $\Rn$.
+\begin{exemple}[Espace tangent à un ouvert] \label{ex: Espace tangent à un ouvert}
+	Si $U \subset \Rn$ est un ouvert, alors $T_pU$ est canoniquement isomorphe à $\Rn$, car tout vecteur $\bm v \in \Rn$ est le vecteur vitesse de la courbe $\gamma_{\bm v}(t) = p + t \bm v$, contenue dans $U$ pour $|t| < \varepsilon$ assez petit.
+\end{exemple}
+
+\begin{proposition}[L'espace tangent est un sous-espace vectoriel] \label{prop: L'espace tangent est un sous-espace vectoriel}
+	En chaque point $p$ d'une sous-variété différentiable $M \subset \Rn$ de dimension $m$, l'espace tangent $T_pM$ est un sous-espace vectoriel de dimension $m$ de $\Rn$.
 \end{proposition}
 
-\prf{On sait par le définition de la notion de sous-variété qu'il existe un voisinage $U$ de $p$ et un difféomorphisme $\phi : U \to V$ tel que $\phi(p) = 0$ et
+\prf{On sait par la définition de la notion de sous-variété qu'il existe un voisinage $U$ de $p$ et un difféomorphisme $\phi : U \to V$ tel que $\phi(p) = 0$ et
 	\[
 	\phi(U \cap M) = V \cap E
 	\]
-	où $E \subset \Rn$ est un sous-espace vectoriel de dimension $m$. Soit $\bm v \in T_pM$ un vecteur tangent à $M$ en $p$. Par définition il existe une courbe $\alpha : ] \varepsilon, \varepsilon[ \to M \cap U$ de classe $C^1$ telle que $\alpha(0) =p$ et $\bm v = \dot \alpha (0)$. On définit alors la courbe
+	où $E \subset \Rn$ est un sous-espace vectoriel de dimension $m$. Soit $\bm v \in T_pM$ un vecteur tangent à $M$ en $p$. Par définition il existe une courbe $\alpha : ]-\varepsilon, \varepsilon[ \to M \cap U$ de classe $C^1$ telle que $\alpha(0) =p$ et $\bm v = \dot \alpha (0)$. On définit alors la courbe
 	\[
 	\gamma : ]-\varepsilon, \varepsilon[ \to V \cap E, \quad \gamma(t) = \phi \circ \alpha(t)
 	\]
 	Alors on a
 	\[
-	\bm v = \left. \frac{\mathrm d}{\mathrm dt} \right|_{t=0} \alpha(t) = \left. \frac{\mathrm d}{\mathrm dt} \right|_{t=0} \phi^{-1}(\gamma(t)) = \mathrm d \phi_0^{-1}(\dot \gamma(0)) \in \mathrm d \phi_0^{-1}(E),
+	\bm v = \left. \frac{\mathrm d}{\mathrm dt} \right|_{t=0} \alpha(t) = \left. \frac{\mathrm d}{\mathrm dt} \right|_{t=0} \phi^{-1}(\gamma(t)) = \dd (\phi^{-1})_0(\dot \gamma(0)) \in \dd (\phi^{-1})_0(E),
 	\]
-	ce qui montre que $T_pM$ est inclus dans l'espace vectoriel $\mathrm d\phi_0^{-1}(E)$.
+	ce qui montre que $T_pM$ est inclus dans l'espace vectoriel $\dd (\phi^{-1})_0(E)$.
 	
-	Pour l'inclusion inverse, on considère un vecteur quelconque $\bm w \in E$. Alors pour tout $\varepsilon > 0$ assez petit, la courbe $\gamma: ]-\varepsilon, \varepsilon[ \to E$ définie par $\gamma(t) = t \bm w$ prend ses valeurs dans $V \cap E$. On pose $\alpha = \phi^{-1} \circ \beta$, alors 
+	Pour l'inclusion inverse, on considère un vecteur quelconque $\bm w \in E$. Alors pour tout $\varepsilon > 0$ assez petit, la courbe $\gamma: ]-\varepsilon, \varepsilon[ \to E$ définie par $\gamma(t) = t \bm w$ prend ses valeurs dans $V \cap E$. On pose $\alpha = \phi^{-1} \circ \gamma$, alors 
 	\[
 	\alpha : ]-\varepsilon, \varepsilon[ \to M \cap U
 	\]
 	est de classe $C^1$ telle que $\alpha(0) =p$, par conséquent $\dot \alpha(0) \in T_pM$. Mais on a
 	\[
-	\mathrm d \phi_{0}^{-1}(\bm w) = \mathrm d  \phi_0^{-1} (\dot \gamma(0)) = \left. \frac{\mathrm d}{\mathrm dt} \right|_{t=0} \phi^{-1}(\gamma(t))= \dot \alpha(0) \in T_pM,
+	\dd (\phi^{-1})_0(\bm w) = \dd (\phi^{-1})_0 (\dot \gamma(0)) = \left. \frac{\mathrm d}{\mathrm dt} \right|_{t=0} \phi^{-1}(\gamma(t))= \dot \alpha(0) \in T_pM,
 	\]
-	par conséquent $\mathrm d \phi_0^{-1}(E) \subset T_pM$. On a montré que
+	par conséquent $\dd (\phi^{-1})_0(E) \subset T_pM$. On a montré que
 	\[
-	T_pM = \mathrm d \phi_0^{-1}(E),
+	T_pM = \dd (\phi^{-1})_0(E),
 	\]
-	qui est bien un sous-espace vectoriel de dimension $m$ car $\mathrm d \phi_0^{-1}$ est un isomorphisme de $\Rn$ dans lui même.
+	qui est bien un sous-espace vectoriel de dimension $m$ car $\dd (\phi^{-1})_0$ est un isomorphisme de $\Rn$ dans lui-même.
 }
 
 \begin{proposition}[Espaces tangents et rang constant] \label{prop: Espaces tangents et rang constant}
@@ -217,7 +481,7 @@ On a alors le diagramme suivant :
 \end{proposition}
 
 \prf{\begin{enumerate}
-		\item Sous les hypothèse du point 1., $M$ est une sous-variété de $\Rn$ de dimension $m = n-r$. En particulier l'espace tangent $T_p M$ est un sous-espace vectoriel de dimension $m$. Soit $\bm v \in T_pM$ un vecteur tangent à $M$ en $p$ et $\gamma : ]-\varepsilon, \varepsilon[ \to M$ une courbe qui représente $\bm v$. Alors
+		\item Sous les hypothèses du point 1., $M$ est une sous-variété de $\Rn$ de dimension $m = n-r$. En particulier l'espace tangent $T_p M$ est un sous-espace vectoriel de dimension $m$. Soit $\bm v \in T_pM$ un vecteur tangent à $M$ en $p$ et $\alpha : ]-\varepsilon, \varepsilon[ \to M$ une courbe qui représente $\bm v$. Alors
 		\[
 		\mathrm d f_p(\bm v) = \mathrm d f_p(\dot \alpha(0)) =  \left.\frac{\mathrm d}{\mathrm dt} \right |_{t = 0} f(\alpha(t)) = 0
 		\]
@@ -226,33 +490,89 @@ On a alors le diagramme suivant :
 		T_pM = \ker(\mathrm d f_p)
 		\]
 		
-		\item On observe que la courbe $t \mapsto f(p + t \bm e_i)$ est tracée sur la sous-variété $M$ et passe le point $q$ en $t=0$, par conséquent le vecteur
+		\item On observe que la courbe $t \mapsto f(p + t \bm e_i)$ est tracée sur la sous-variété $N$ et passe par le point $q = f(p)$ en $t=0$, par conséquent le vecteur
 		\[
 		\bm b_i := \left.\frac{\mathrm d}{\mathrm dt} \right |_{t = 0} f(p + t\bm e_i) =\frac{\partial f}{\partial x_i}(p) = \mathrm d f_p(\bm e_i)
 		\]
-		est un élément de $T_qM$ pour tout $i$. Or les vecteurs $\{\bm b_1, \ldots, \bm b_k\}$ engendrent le sous-espace vectoriel $\Ima (\mathrm d f_p)$ par conséquent $\Ima(\mathrm d f_p) \subset T_qM$. Or ces deux sous-espace vectoriels sont de dimension $r$ et ils sont par conséquent égaux.
+		est un élément de $T_qN$ pour tout $i$. Or les vecteurs $\{\bm b_1, \ldots, \bm b_k\}$ engendrent le sous-espace vectoriel $\Ima (\mathrm d f_p)$ par conséquent $\Ima(\mathrm d f_p) \subset T_qN$. Or ces deux sous-espaces vectoriels sont de dimension $r$ et ils sont par conséquent égaux.
 	\end{enumerate}
 }
 
-\begin{definition}
-	L'\textbf{espace affine tangent} d'une sous-variété différentiable $M \subset \Rn$ en un point $p \in M$ est le sous-espace affine
+\begin{exemple}[Espace tangent à une hypersurface] \label{ex: Espace tangent à une hypersurface}
+	Considérons une hypersurface $M = f^{-1}(0)$ où $f : U \subset \Rn \to \R$ est une submersion. Alors pour tout point $p \in M$ on a
+	\[
+	T_pM = \{\bm v \in \Rn \mid \dd f_p(\bm v) = 0\} = \{\bm v \in \Rn \mid \langle \nabla f(p), \bm v \rangle = 0\},
+	\]
+	l'espace tangent en $p$ à $M$ est donc le sous-espace vectoriel orthogonal au gradient $\nabla f(p)$.
+\end{exemple}
+
+\begin{remarque}[Colonnes de la matrice jacobienne] \label{rmq: Colonnes de la matrice jacobienne}
+	Les vecteurs $\{\bm b_1, \ldots, \bm b_k\}$ de la preuve du point 2. forment les colonnes de la matrice jacobienne de $f$ en $p$. Ils sont linéairement indépendants si et seulement si le rang de $f$ en $p$ est égal à $k$.
+\end{remarque}
+
+\begin{exemple}[Plan tangent à un graphe] \label{ex: Plan tangent à un graphe}
+	Soit $S$ le graphe de la fonction différentiable $\varphi : U \to \R$, où $U$ est un ouvert de $\R^2$, et $p$ un point de $S$. Notons $\varphi_x = \frac{\partial \varphi}{\partial x}$ et $\varphi_y = \frac{\partial \varphi}{\partial y}$. Il y a deux façons de comprendre le plan tangent $T_pS$.
+	\begin{enumerate}[label=(\roman*)]
+		\item Point de vue implicite : $S$ est l'ensemble des zéros de $f : U \times \R \to \R$, $f(x,y,z) = z - \varphi(x,y)$. On a $\nabla f = (-\varphi_x, -\varphi_y, 1)$ et le plan tangent en $p = (x, y, \varphi(x,y))$ admet l'équation
+		\[
+		T_pS = \nabla f(p)^\perp = \{\bm v = (v_1, v_2, v_3) \mid v_3 = \varphi_x v_1 + \varphi_y v_2\}.
+		\]
+		\item Point de vue paramétrique : $S$ est l'image de $U$ par $h(x,y) = (x, y, \varphi(x,y))$, et $T_pS$ est le sous-espace vectoriel engendré par
+		\[
+		\bm b_1 = \frac{\partial h}{\partial x} = (1, 0, \varphi_x) \et \bm b_2 = \frac{\partial h}{\partial y} = (0, 1, \varphi_y).
+		\]
+	\end{enumerate}
+	On vérifie facilement que ces deux descriptions donnent le même sous-espace vectoriel.
+\end{exemple}
+
+\begin{remarque}[L'espace tangent n'est pas géométriquement tangent] \label{rmq: L'espace tangent n'est pas géométriquement tangent}
+	L'espace tangent $T_pM$ d'une sous-variété $M \subset \Rn$ est un sous-espace vectoriel de $\Rn$. Ce sous-espace n'est pas géométriquement tangent à la sous-variété $M$ (il peut même être disjoint de $M$). Pour cette raison on introduit la notion suivante.
+\end{remarque}
+
+\begin{definition}[Espace affine tangent] \label{def: Espace affine tangent}
+	L'\textbf{espace affine tangent}\index{espace tangent!affine} d'une sous-variété différentiable $M \subset \Rn$ en un point $p \in M$ est le sous-espace affine
 	\[
 	A_pM \coloneqq p + T_pM
 	\]
-	On observe alors que le point $p$ appartient à l'intersection $M \cap A_pM$ et le sous-espace est géométrique tangent à $M$ en ce point.
+	On observe alors que le point $p$ appartient à l'intersection $M \cap A_pM$ et que ce sous-espace affine est géométriquement tangent à $M$ en ce point.
 \end{definition}
+
+\begin{exemple}[Hyperplan tangent] \label{ex: Hyperplan tangent}
+	Si $f : U \subset \Rn \to \R$ est une fonction de classe $C^1$ telle que $\dd f_p \neq 0$ en tout $p \in U$, alors l'espace affine tangent à l'hypersurface $M = f^{-1}(0)$ en $p$ est l'hyperplan
+	\[
+	A_pM = \Big\{ x \in \Rn \Bigm| \sum_{i=1}^n \frac{\partial f}{\partial x_i}(p)(x_i - p_i) = 0 \Big\}.
+	\]
+	Par exemple, le plan tangent en $p = (x_0, y_0, z_0)$ à l'ellipsoïde $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$ est le plan d'équation
+	\[
+	\frac{x_0(x - x_0)}{a^2} + \frac{y_0(y - y_0)}{b^2} + \frac{z_0(z - z_0)}{c^2} = 0.
+	\]
+\end{exemple}
 
 \section{Applications différentiables entre deux sous-variétés}
 
-\begin{definition}
-	Soient $M \subset \R^d$ et $N \subset \R^l$ deux sous-variétés différentiables de classe $C^k$ et $f : M \to N$ une application entre ces deux sous-variétés. On dit que $f$ est \textbf{différentiable de classe} $C^k$ au voisinage du point $p \in M$ s'il existe un ouvert $p \in U \subset \R^d$ et application $F : U \to\R^l$ telle que
+\begin{definition}[Application différentiable entre sous-variétés] \label{def: Application différentiable entre sous-variétés}
+	Soient $M \subset \R^d$ et $N \subset \R^l$ deux sous-variétés différentiables de classe $C^k$ et $f : M \to N$ une application entre ces deux sous-variétés. On dit que $f$ est \textbf{différentiable de classe} $C^k$\index{application différentiable!entre sous-variétés} au voisinage du point $p \in M$ s'il existe un ouvert $U \subset \R^d$ contenant $p$ et une application $F : U \to\R^l$ de classe $C^k$ telle que
 	\[
 	F_{\mid_{M \cap U}} = f_{\mid_{M\cap U}}
 	\]
-	L'application $F$ s'appelle alors une \textbf{extension locale} de $f$ au voisinage de $p$. On $f : N \to M$ est différentiable de classe $C^k$ si $f$ est différentiable au voisinage de tout point de $M$.
+	L'application $F$ s'appelle alors une \textbf{extension locale}\index{extension locale} de $f$ au voisinage de $p$. On dit que $f : M \to N$ est différentiable de classe $C^k$ si $f$ est différentiable au voisinage de tout point de $M$.
 \end{definition}
 
-\begin{proposition}
+\begin{definition}[Difféomorphismes, paramétrisations et cartes] \label{def: Difféomorphismes, paramétrisations et cartes}
+	On distingue certaines applications différentiables particulières :
+	\begin{enumerate}[label=(\alph*)]
+		\item On dit que $f \in C^k(M, N)$ est un \textbf{difféomorphisme de classe $C^k$}\index{diffeomorphisme@difféomorphisme!entre sous-variétés} si $f$ est bijective et $f^{-1} \in C^k(N, M)$.
+		\item On dit que $\psi : \Omega \to M$ est une \textbf{paramétrisation locale}\index{parametrisation locale@paramétrisation locale} de classe $C^k$ si $\Omega$ est un ouvert de $\Rm$ et $\psi$ est un difféomorphisme de classe $C^k$ de l'ouvert $\Omega \subset \Rm$ vers son image $W = \psi(\Omega) \subset M$. Lorsque $\psi$ est bijective, on dit que c'est une \textbf{paramétrisation globale}\index{parametrisation globale@paramétrisation globale} de $M$.
+		\item On dit que $\varphi : W \to U$ est une \textbf{carte locale}\index{carte locale} de classe $C^k$ pour la variété $M$ si $W$ est un ouvert relatif de $M$ (appelé le \textbf{domaine} de la carte), $U$ est un ouvert de $\Rm$ et $\varphi$ est un difféomorphisme de classe $C^k$. Dans ce cas, on doit avoir $m = \dim(M)$. Une carte locale est donc l'inverse d'une paramétrisation locale.
+	\end{enumerate}
+	Ici, un sous-ensemble $W \subset M$ est un \textbf{ouvert relatif}\index{ouvert relatif} de $M$ s'il existe un ouvert $V \subset \Rn$ tel que $W = V \cap M$. On note $C^k(M,N)$ l'ensemble des applications différentiables de classe $C^k$ de $M$ vers $N$.
+\end{definition}
+
+\begin{exemple}[Projection stéréographique] \label{ex: Projection stéréographique}\index{projection stéréographique}
+	La projection stéréographique est l'application $\pi : \mathbb S^n \setminus \{N\} \to \Rn$ définie sur le complémentaire du « pôle nord » $N = (0, \ldots, 0, 1)$ de la sphère unité $\mathbb S^n \subset \R^{n+1}$, qui envoie le point $P \in \mathbb S^n \setminus \{N\}$ sur l'intersection $P'$ de la droite par $N$ et $P$ avec $\Rn$ (vu comme l'hyperplan $\{x_{n+1} = 0\}$ de $\R^{n+1}$). C'est donc une carte de la sphère dont le domaine est le complémentaire du pôle nord.
+\end{exemple}
+
+\begin{proposition}[Différentielle d'une application entre sous-variétés] \label{prop: Différentielle d'une application entre sous-variétés}
 	Soit $f : M \to N$ une application entre deux variétés différentiables de classe $C^1$ au voisinage de $p \in M$. Alors pour toute extension locale $F : U \to \R^l$ de $f$ au voisinage de $p$, on a
 	\[
 	\mathrm d F_p(T_pM) \subset T_qN, \where q = f(p)
@@ -264,21 +584,37 @@ On a alors le diagramme suivant :
 	ne dépend pas de l'extension locale. On notera alors $\mathrm d f_p : T_pM \to T_qN$ l'application définie et on dit que c'est la \textbf{différentielle de l'application} $f : M \to N$ en $p$.
 \end{proposition}
 
-\prf{Par définition de la notion du vecteur tangent, il existe une courbe $\gamma : ]-\varepsilon, \varepsilon[ \to M$ de classe $C^1$ telle que $\gamma(0) = p$ et $\dot \gamma(0) = v$. Si on pose $\varepsilon > 0$ assez petit, alors $\gamma(]-\varepsilon, \varepsilon[) \subset U \cap M$ et la règle de dérivation en chaîne appliqué à $F \circ \gamma$ nous dit que
+\prf{Par définition de la notion de vecteur tangent, il existe une courbe $\gamma : ]-\varepsilon, \varepsilon[ \to M$ de classe $C^1$ telle que $\gamma(0) = p$ et $\dot \gamma(0) = v$. Si on suppose $\varepsilon > 0$ assez petit, alors $\gamma(]-\varepsilon, \varepsilon[) \subset U \cap M$ et la règle de dérivation en chaîne appliquée à $F \circ \gamma$ nous dit que
 	\[
 	w = \mathrm d F_p(v) = \mathrm d F_p(\dot \gamma(0)) = \left. \frac{\mathrm d}{\mathrm dt} \right |_{t = 0} F(\gamma(t)) =  \left. \frac{\mathrm d}{\mathrm dt} \right |_{t = 0} f(\gamma(t))
 	\]
-	car par définition on a $F_{\mid_{M \cap U}} = f_{\mid_{M\cap U}}$. Cela montre d'une part que l'image $w$ ne dépend que de $f$ et non de l'extension $F$ choisie et d'autre part $w$ appartient à $T_pN$ puisque la courbe $\alpha : f \circ \gamma : ]-\varepsilon, \varepsilon[ \to N$ vérifie $\alpha(0) = q$ et $\dot \alpha(0) = w$.
+	car par définition on a $F_{\mid_{M \cap U}} = f_{\mid_{M\cap U}}$. Cela montre d'une part que l'image $w$ ne dépend que de $f$ et non de l'extension $F$ choisie et d'autre part que $w$ appartient à $T_qN$ puisque la courbe $\alpha = f \circ \gamma : ]-\varepsilon, \varepsilon[ \to N$ vérifie $\alpha(0) = q$ et $\dot \alpha(0) = w$.
 }
 
-\begin{proposition}
+\begin{remarque}[Interprétation de la différentielle] \label{rmq: Interprétation de la différentielle}
+	Cette preuve donne une interprétation naturelle de la différentielle $\dd f_p : T_pM \to T_qN$ : si le vecteur tangent $\bm v \in T_pM$ est représenté par la courbe $\gamma$ tracée sur $M$, alors $\dd f_p(\bm v) \in T_qN$ est le vecteur tangent représenté par la courbe $f \circ \gamma$.
+\end{remarque}
+
+\begin{proposition}[Règle de dérivation en chaîne pour les sous-variétés] \label{prop: Règle de dérivation en chaîne pour les sous-variétés}
 	Si $f : M_1 \to M_2$ et $g: M_2\to M_3$ sont des applications différentiables de classe $C^k$ entre des sous-variétés différentiables, alors $g \circ f : M_1 \to M_3$ est différentiable de classe $C^k$ et pour tout point $p \in M_1$, on a
 	\[
-	\d(g \circ f)_p	= \d g_{f(p)}\circ \d f_p
+	\dd(g \circ f)_p	= \dd g_{f(p)}\circ \dd f_p
 	\]
 \end{proposition}
 \prf{Il suffit d'appliquer la règle de dérivation en chaîne classique à des extensions $F$ et $G$ des applications $f$ et $g$ à des voisinages de $p$, respectivement $f(p)$.
 }
 
+\section{Le fibré tangent à une sous-variété}
 
+\begin{definition}[Fibré tangent] \label{def: Fibré tangent}
+	On appelle \textbf{espace tangent total} ou \textbf{fibré tangent}\index{fibre tangent@fibré tangent} à la sous-variété $M \subset \Rn$ le sous-ensemble de $\Rn \times \Rn$ défini par
+	\[
+	TM = \{(p, \bm v) \in \Rn \times \Rn \mid p \in M \et \bm v \in T_pM\}.
+	\]
+\end{definition}
 
+\begin{proposition}[Le fibré tangent est une sous-variété] \label{prop: Le fibré tangent est une sous-variété}
+	Si $M \subset \Rn$ est une sous-variété de dimension $m$ et de classe $C^k$ avec $k \geqslant 2$, alors $TM \subset \R^{2n}$ est une sous-variété de dimension $2m$ et de classe $C^{k-1}$.
+\end{proposition}
+
+La preuve est laissée en exercice.

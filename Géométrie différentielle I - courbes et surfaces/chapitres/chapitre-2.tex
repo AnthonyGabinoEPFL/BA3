@@ -220,6 +220,10 @@
 	\]
 }
 
+\begin{remarque}[Reparamétrisation indirecte et vecteur tangent] \label{rmq: Reparamétrisation indirecte et vecteur tangent}
+	Si $\alpha$ est une reparamétrisation indirecte de $\gamma$, avec $\gamma = \alpha \circ h$, alors on a $\bm T_\gamma(t) = - \bm T_\alpha(h(t))$.
+\end{remarque}
+
 \begin{proposition}[Invariance de la longueur par reparamétrisation] \label{prop: Invariance de la longueur par reparamétrisation}
 	Soit $\gamma : I \to \Rn$ une courbe de classe $C^1$, alors la longueur de la courbe est une quantité géométrique.
 \end{proposition}
@@ -280,6 +284,25 @@ De même dans le cas où $\alpha : J \to \Rn$ est une reparamétrisation indirec
 	\kappa_\gamma(t) := \norme{\bm K_\gamma (t)}
 	\]
 \end{definition}
+
+\begin{exemple}[Courbure d'un cercle] \label{ex: Courbure d'un cercle}
+	Il est facile de voir que la courbure d'une droite est nulle. Une paramétrisation d'un cercle de centre $p$ et rayon $r$ est donnée par
+	\[
+	c(\theta) = p + r \cos(\theta) \bm u_1 + r \sin(\theta) \bm u_2,
+	\]
+	où $p, \bm u_1, \bm u_2$ est un repère orthonormé du plan contenant le cercle. On a
+	\[
+	\dot c(\theta) = - r \sin(\theta) \bm u_1 + r \cos(\theta) \bm u_2,
+	\]
+	donc $V_c(\theta) = r$ et $\bm T_c(\theta) = - \sin(\theta) \bm u_1 + \cos(\theta) \bm u_2$. En dérivant le vecteur tangent, on a $\dot{\bm T}_c(\theta) = - \cos(\theta) \bm u_1 - \sin(\theta) \bm u_2$, donc
+	\[
+	\bm K_c(\theta) = \frac{1}{V_c(\theta)} \dot{\bm T}_c(\theta) = - \frac1r \big( \cos(\theta) \bm u_1 + \sin(\theta) \bm u_2 \big)
+	\]
+	et finalement $\kappa_c(\theta) = \norme{\bm K_c(\theta)} = \frac1r$. La courbure d'un cercle est donc l'inverse de son rayon. Remarquons aussi qu'on a la relation suivante exprimant le centre du cercle en fonction d'un point sur le cercle et de la courbure :
+	\begin{equation} \label{eq: Centre d'un cercle et vecteur de courbure}
+		c(\theta) + r^2 \bm K_c(\theta) = p.
+	\end{equation}
+\end{exemple}
 
 \begin{proposition}[Invariance de la courbure par reparamétrisation] \label{prop: Invariance de la courbure par reparamétrisation}
 	Le vecteur de courbure $\bm K_\gamma(t)$ et la courbure $\kappa_\gamma(t) = \norme{\bm K_\gamma(t)}$ sont des quantités géométriques.
@@ -389,6 +412,13 @@ De même dans le cas où $\alpha : J \to \Rn$ est une reparamétrisation indirec
 \end{proposition}
 
 \prf{C'est une conséquence directe du \autoref{lem: Décomposition du vecteur accélération}.}
+
+\begin{corollaire}[Contact d'ordre 2 entre deux cercles] \label{cor: Contact d'ordre 2 entre deux cercles}
+	Deux cercles de $\R^2$ parcourus à vitesse constante ont un contact d'ordre $2$ si et seulement si ces deux cercles coïncident.
+\end{corollaire}
+
+\prf{Par la \autoref{prop: Caractérisation du contact d'ordre 2}, les deux cercles ont le même vecteur vitesse et le même vecteur de courbure en leur point de contact. En particulier les deux cercles se situent dans le même plan, qui est le plan osculateur commun. On sait en outre par l'\autoref{ex: Courbure d'un cercle} que la courbure d'un cercle est égale à l'inverse de son rayon. Les deux cercles ont donc même rayon $r$. Mais on sait aussi par l'équation \eqref{eq: Centre d'un cercle et vecteur de courbure} que les deux cercles doivent avoir même centre, donc ils coïncident.
+}
 
 \begin{theoreme}[Cercle osculateur] \label{thm: Cercle osculateur}
 	Soit $\gamma : I \to \R^2$ une courbe de classe $C^2$ qui est birégulière en $t_0 \in I$. Alors il existe un cercle $c : I \to \R^2$ ayant un contact d'ordre $2$ avec $\gamma$ en $t_0$. Ce cercle est unique, son rayon est l'inverse de $|\kappa_\gamma(t_0)|$ et son centre est donné par
@@ -905,7 +935,7 @@ Alors $\gamma$ est clairement une courbe de classe $C^2$ car $s \mapsto \bm T(s)
 }
 \lecture{5 novembre}
 \begin{theoreme}[Théorème des quatre sommets] \label{thm: Théorème des quatre sommets}\index{theoreme@théorème!des quatre sommets}
-	Toute courbe fermée simple de classe $C^2$ dans le plan orienté possède au moins quatre sommets.
+	Toute courbe fermée simple de classe $C^3$ dans le plan orienté, qui n'est pas un cercle, possède au moins quatre sommets.
 \end{theoreme}
 
 

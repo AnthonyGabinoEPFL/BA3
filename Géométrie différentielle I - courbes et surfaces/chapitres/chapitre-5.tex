@@ -1,0 +1,436 @@
+\chapter{Les surfaces et leur courbure}
+\section{Courbure d'une courbe tracée sur une surface}
+\begin{definition}[Co-orientation] \label{def: Co-orientation}
+	On appelle \textbf{co-orientation}\index{co-orientation} d'une surface régulière $S \subset \R^3$ de classe $C^1$ la donnée d'un champ de vecteurs continu $\bs \nu : S \to \R^3$ tel que
+	\[
+	\norme{\bs\nu(p)} = 1 \et \bs \nu(p) \perp T_pS
+	\]
+	pour tout point $p \in S$. La surface $S$ est \textbf{co-orientable}\index{surface!co-orientable} si elle admet une co-orientation.
+\end{definition}
+
+\begin{remarque}[Propriétés de la co-orientation] \label{rmq: Propriétés de la co-orientation}
+	\begin{enumerate}[label=(\roman*)]
+		\item Si elle existe, une co-orientation $\bs \nu$ de la surface $S$ est unique au signe près. De plus, le champ $\bs \nu$ est de classe $C^{k-1}$ si la surface $S$ est de classe $C^k$.
+		\item Toute surface de classe $C^1$ est localement co-orientable, c'est-à-dire qu'elle admet une co-orientation au voisinage de chacun de ses points.
+		\item Un exemple de surface qui n'est pas co-orientable globalement est le \textbf{ruban de Möbius}\index{ruban de Möbius}. On peut d'ailleurs prouver que toute surface qui n'est pas co-orientable contient un ouvert qui est homéomorphe au ruban de Möbius.
+		\item Le choix d'une co-orientation d'une surface régulière $S$ permet de définir une orientation du plan tangent $T_pS$ pour tout $p \in S$ qui dépend continûment du point. On dit alors que la surface est \textbf{orientée} (les deux termes sont donc essentiellement synonymes).
+	\end{enumerate}
+\end{remarque}
+
+\begin{remarque}[Co-orientation en pratique et application de Gauss] \label{rmq: Co-orientation en pratique et application de Gauss}
+	Si la surface $S$ est définie par l'équation $f(x,y,z) =0$ ou si la surface $S$ est paramétrée de façon régulière par l'application injective $\psi : \Omega \to S \subset \R^3$, alors la co-orientation est donnée respectivement par
+	\[
+	\bs \nu (x) = \frac{\nabla f(x)}{\norme{\nabla f(x)}} \et \bs \nu = \frac{\partial_u \psi \times \partial_v \psi}{\norme{\partial_u \psi \times \partial_v \psi}}
+	\]
+	De plus $\bs \nu$ est souvent vu comme une application de la surface $S$ vers la sphère unité. Dans ce cas, l'application
+	\[
+	\bs \nu : S \to \su
+	\]
+	s'appelle l'\textbf{application de Gauss}\index{application de Gauss}.
+\end{remarque}
+
+\subsection{Géodésiques}
+
+\begin{definition}[Géodésique] \label{def: Géodésique}
+	Une courbe $\gamma : I \to S$ de classe $C^2$ tracée sur une surface régulière $S \subset \R^3$ est une \textbf{géodésique}\index{geodesique@géodésique} de cette surface si son accélération est normale à la surface :
+	\[
+	\ddot \gamma(t)	 \perp T_{\gamma(t)} S
+	\]
+	pour tout $t \in I$. Si la surface est co-orientée par le champ $\bs \nu$, alors $\gamma : I \to S$ est une géodésique si et seulement si elle vérifie l'équation différentielle suivante sur l'intervalle $I$ :
+	\[
+	\ddot \gamma(t) \times \bs \nu(\gamma(t)) = 0
+	\]
+\end{definition}
+
+\begin{lemme}[Les géodésiques sont parcourues à vitesse constante] \label{lem: Les géodésiques sont parcourues à vitesse constante}
+	Toute géodésique sur une surface régulière est parcourue à vitesse constante.
+\end{lemme}
+
+La preuve est laissée en exercice.
+
+\begin{exemple}[Géodésiques du plan et de la sphère] \label{ex: Géodésiques du plan et de la sphère}
+	\begin{enumerate}
+		\item Les géodésiques d'un plan sont les droites de ce plan paramétrées affinement (c'est-à-dire parcourues à vitesse constante).
+		\item Les géodésiques d'une sphère sont les grands cercles de cette sphère, paramétrés à vitesse constante.
+	\end{enumerate}
+\end{exemple}
+
+
+\subsection{Repère de Darboux, courbures normale et géodésique}
+
+\begin{definition}[Repère de Darboux, courbures normale et géodésique] \label{def: Repère de Darboux, courbures normale et géodésique}
+	Soit $\gamma : I \to S$ une courbe régulière de classe $C^2$ tracée sur une surface régulière co-orientée $S \subset \R^3$.
+	\begin{enumerate}
+		\item On appelle \textbf{repère de Darboux}\index{repere de Darboux@repère de Darboux} le long de $\gamma$ relatif à la surface $S$ le repère mobile orthonormé $\{\bs \nu(t), \bm T_\gamma(t),\bs \mu (t)\}$ où
+		\[
+		\bm T_\gamma(t) = \frac{1}{V_\gamma(t)} \dot \gamma(t) \et \bs \mu(t) = \bs \nu(t) \times \bm T_\gamma(t).
+		\]
+		\item La \textbf{courbure normale}\index{courbure!normale} et la \textbf{courbure géodésique}\index{courbure!géodésique} de $\gamma$ sont les fonctions du paramètre $t$ définies respectivement par
+		\[
+		\kappa_n(t) = \langle \bm K_\gamma(t), \bs \nu(t) \rangle \et \kappa_g(t) = \langle \bm K_\gamma (t), \bs \mu(t) \rangle,
+		\]
+		où $\bm K_\gamma(t)$ est le vecteur de courbure de $\gamma$. Ces courbures représentent les composantes normale et tangentielle de la courbure de $\gamma$.
+		\item La \textbf{torsion géodésique}\index{torsion!géodésique} de $\gamma$ est définie par
+		\[
+		\tau_g(t) = \frac1{V_\gamma(t)} \langle \dot{\bs \nu}(t), \bs \mu(t) \rangle
+		\]
+	\end{enumerate}
+\end{definition}
+
+\begin{remarque}[Décomposition du vecteur de courbure] \label{rmq: Décomposition du vecteur de courbure}
+	En tout point $p = \gamma(t)$ de la courbe, les vecteurs $\{\bm T_\gamma(t), \bs \mu(t)\}$ forment une base orthonormée du plan tangent $T_pS$. La courbe $\gamma$ est géodésique si et seulement si elle est paramétrée à vitesse constante et sa courbure géodésique est nulle. Il est par ailleurs clair que
+	\[
+	\bm K_\gamma(t) = \kappa_n(t) \bs \nu(t) + \kappa_g(t) \bs \mu(t) \et \kappa_n(t)^2 + \kappa_g(t)^2 = \kappa(t)^2 = \norme{\bm K_\gamma(t)}^2.
+	\]
+\end{remarque}
+
+\begin{proposition}[Équations de Darboux] \label{prop: Équations de Darboux}\index{equations de Darboux@équations de Darboux}
+	En posant $\bm D = (\bs \nu  \mid  \bm T \mid \bs \mu )$, le repère de Darboux vérifie les équations différentielles suivantes :
+	\[
+	\frac{1}{V_\gamma} \dot{\bm D} = \bm D \, \Omega, \where
+	\Omega = \begin{pmatrix}
+		0 & \kappa_n & -\tau_g \\
+		-\kappa_n & 0 & -\kappa_g \\
+		\tau_g & \kappa_g & 0
+	\end{pmatrix}
+	\]
+\end{proposition}
+
+\prf{Cf. série d'exercices.}
+
+\begin{definition}[Déformation d'une courbe sur une surface] \label{def: Déformation d'une courbe sur une surface}
+	Soit $\gamma : [a,b] \to S$ une courbe de classe $C^2$ sur une surface régulière $S$, que l'on suppose paramétrée naturellement. Une \textbf{déformation}\index{deformation@déformation d'une courbe} de $\gamma$ sur $S$ est la donnée d'une application
+	\[
+	\psi : [a,b] \times ]-\varepsilon, \varepsilon[ \to S \subset \R^3
+	\]
+	de classe $C^2$ telle que $\gamma(u) = \psi(u,0)$ pour tout $u \in [a,b]$. On note alors $\gamma_v(u) \coloneqq \psi(u,v)$, que l'on considère comme une famille à un paramètre de courbes tracées sur $S$ et qui déforment la courbe initiale $\gamma = \gamma_0$.
+\end{definition}
+
+\begin{theoreme}[Formule de variation première pour la longueur] \label{thm: Formule de variation première pour la longueur}\index{formule de variation première}
+	Dans les conditions de la \autoref{def: Déformation d'une courbe sur une surface}, la dérivée en $v = 0$ de la fonctionnelle longueur $v \mapsto \ell(\gamma_v)$ est donnée par
+	\[
+	\left.\frac{\partial}{\partial v} \right|_{v=0} \ell(\gamma_v) =  \left.\left \langle \frac{\partial \psi}{\partial v}, \dot \gamma(u) \right \rangle \right|_{u=a}^{u=b} - \int_a^b \kappa_g(u)\left\langle\frac{\partial \psi}{\partial v}(u,0), \bs \mu(u) \right \rangle \du
+	\]
+\end{theoreme}
+
+\prf{On a
+	\[
+	\left. \frac{\partial}{\partial v} \right|_{v=0} \ell(\gamma_v) = \int_a^b \left. \frac{\partial}{\partial v} \right|_{v=0} \sqrt{\Big\langle \frac{\partial \psi}{\partial u}, \frac{\partial \psi}{\partial u} \Big\rangle} \du.
+	\]
+	Pour simplifier cette intégrale, on observe que
+	\[
+	\frac{\partial}{\partial v} \sqrt{\Big\langle \frac{\partial \psi}{\partial u}, \frac{\partial \psi}{\partial u} \Big\rangle}
+	= \frac{\Big\langle \dfrac{\partial^2 \psi}{\partial v \partial u}, \dfrac{\partial \psi}{\partial u} \Big\rangle}{\sqrt{\Big\langle \dfrac{\partial \psi}{\partial u}, \dfrac{\partial \psi}{\partial u} \Big\rangle}}
+	= \frac{1}{\norme{\dfrac{\partial \psi}{\partial u}}} \Big\langle \frac{\partial^2 \psi}{\partial u \partial v}, \frac{\partial \psi}{\partial u} \Big\rangle.
+	\]
+	Nous avons supposé que pour $v = 0$, on a $\norme{\frac{\partial \psi}{\partial u}} = \norme{\dot \gamma(u)} = 1$, par conséquent
+	\[
+	\left. \frac{\partial}{\partial v} \right|_{v=0} \ell(\gamma_v)
+	= \int_a^b \Big\langle \frac{\partial^2 \psi}{\partial u \partial v}, \frac{\partial \psi}{\partial u} \Big\rangle \du
+	= \Big\langle \frac{\partial \psi}{\partial v}, \frac{\partial \psi}{\partial u} \Big\rangle \bigg|_{u=a}^{u=b} - \int_a^b \Big\langle \frac{\partial \psi}{\partial v}, \frac{\partial^2 \psi}{\partial u^2} \Big\rangle \du
+	\]
+	(on a intégré par parties). En $v = 0$, nous avons $\frac{\partial \psi}{\partial u} = \dot \gamma(u)$ et
+	\[
+	\Big\langle \frac{\partial \psi}{\partial v}, \frac{\partial^2 \psi}{\partial u^2} \Big\rangle
+	= \Big\langle \frac{\partial \psi}{\partial v}, \ddot \gamma(u) \Big\rangle
+	= \Big\langle \frac{\partial \psi}{\partial v}, \bm K_\gamma(u) \Big\rangle
+	= \Big\langle \frac{\partial \psi}{\partial v}, \kappa_g(u) \bs{\mu}(u) \Big\rangle
+	\]
+	car $\frac{\partial \psi}{\partial v}$ est un champ de vecteurs tangent à la surface. On a donc finalement
+	\[
+	\left. \frac{\partial}{\partial v} \right|_{v=0} \ell(\gamma_v)
+	= \Big\langle \frac{\partial \psi}{\partial v}(u,0), \dot \gamma(u) \Big\rangle \bigg|_{u=a}^{u=b} - \int_a^b \kappa_g(u) \Big\langle \frac{\partial \psi}{\partial v}, \bs{\mu}(u) \Big\rangle \du.
+	\]
+}
+
+\begin{corollaire}[Les plus courts chemins sont des géodésiques] \label{cor: Les plus courts chemins sont des géodésiques}
+	Soit $\gamma : [a,b] \to S$ une courbe de classe $C^2$ paramétrée à vitesse constante sur la surface $S$. Si la longueur de $\gamma$ est égale à la distance entre les points $p = \gamma(a)$ et $q = \gamma(b)$, alors $\gamma$ est une géodésique de $S$.
+\end{corollaire}
+
+\prf{Soit $\psi : [a,b] \times ]-\varepsilon, \varepsilon[ \to S \subset \R^3$ une déformation quelconque de classe $C^2$ de $\gamma$ dont les extrémités sont fixées, c'est-à-dire $\psi(a,v) = p$ et $\psi(b,v) = q$ pour tout $v \in ]-\varepsilon, \varepsilon[$. Alors $\frac{\partial \psi}{\partial v}$ s'annule lorsque $u = a$ et $u = b$. Le \autoref{thm: Formule de variation première pour la longueur} s'écrit donc
+	\[
+	\left. \frac{\partial}{\partial v} \right|_{v=0} \ell(\gamma_v) = - \int_a^b \kappa_g(u) \langle \bs{\xi}(u), \bs{\mu}(u) \rangle \du,
+	\]
+	où on a noté pour simplifier $\bs{\xi}(u) = \frac{\partial \psi}{\partial v}(u,0)$. Mais par hypothèse $\ell(\gamma_0) = d(p,q)$ est la longueur minimale parmi toutes les courbes sur $S$ qui relient $p$ à $q$, par conséquent
+	\[
+	\left. \frac{\partial}{\partial v} \right|_{v=0} \ell(\gamma_v) = 0
+	\]
+	et on a donc
+	\[
+	\int_a^b \kappa_g(u) \langle \bs{\xi}(u), \bs{\mu}(u) \rangle \du = 0.
+	\]
+	Dans cette égalité, $\bs{\xi}$ est un champ de vecteurs quelconque le long de $\gamma$ qui s'annule aux extrémités de la courbe (car nous avons considéré une déformation $\psi$ à extrémités fixes quelconque de $\gamma$). Cette condition implique que la courbure géodésique $\kappa_g$ de $\gamma$ est identiquement nulle et donc $\gamma$ est géodésique.
+}
+
+\begin{theoreme}[Caractérisation des géodésiques par les plus courts chemins] \label{thm: Caractérisation des géodésiques par les plus courts chemins}
+	Une courbe $\gamma : I \to S$ de classe $C^2$ sur une surface régulière $S$ est une géodésique de cette surface si et seulement si :
+	\begin{enumerate}[label=(\roman*)]
+		\item la vitesse $V_\gamma$ de $\gamma$ est constante ;
+		\item la courbe $\gamma$ réalise localement les distances minimales entre les points qu'elle parcourt. De façon plus précise, pour tout $t_0 \in I$ il existe $\varepsilon > 0$ tel que pour tous $t_1, t_2 \in [t_0 - \varepsilon, t_0 + \varepsilon]$, la distance $d_S(\gamma(t_1), \gamma(t_2))$ est égale à la longueur de l'arc $\gamma_{\mid_{[t_1,t_2]}}$, c'est-à-dire
+		\[
+		d_S(\gamma(t_1), \gamma(t_2)) = \ell\big(\gamma_{\mid_{[t_1,t_2]}}\big).
+		\]
+	\end{enumerate}
+\end{theoreme}
+
+Il suit du \autoref{cor: Les plus courts chemins sont des géodésiques} que si la courbe $\gamma$ vérifie les conditions (i) et (ii), alors c'est une géodésique. La preuve de la réciproque sort du cadre de ce cours.
+
+\begin{remarque}[Définition géométrique des géodésiques] \label{rmq: Définition géométrique des géodésiques}
+	La notion de géodésique est a priori une notion cinématique puisqu'elle fait intervenir l'accélération de la courbe. On définit parfois une géodésique comme une courbe qui réalise localement la distance entre les points de cette courbe. Cela revient à garder la condition (ii) et à oublier la condition (i). Avec cette définition alternative, la notion de géodésique devient une notion géométrique, équivalente à la condition que la courbure géodésique s'annule.
+\end{remarque}
+
+\subsection{Le théorème de Meusnier}
+
+\begin{theoreme}[Théorème de Meusnier] \label{thm: Théorème de Meusnier}\index{theoreme@théorème!de Meusnier}
+	Soit $\gamma : I \to S$ une courbe régulière de classe $C^2$ tracée sur une surface co-orientée $S$. Alors sa courbure normale en $t \in I$ ne dépend que de la direction de $\dot \gamma(t)$. Plus précisément, on a la formule suivante
+	\[
+	\kappa_n(t) = - \norme{\dot \gamma(t)}^{-2} \langle \dd \bs \nu (\dot \gamma(t)), \dot \gamma(t) \rangle
+	\]
+	En particulier la courbure normale ne dépend pas de l'accélération de la courbe.
+\end{theoreme}
+
+La surface étant de classe $C^2$, la co-orientation $\bs \nu$ est de classe $C^1$. Par ailleurs, la formule précédente peut aussi s'écrire
+\begin{equation} \label{eq: Formule de Meusnier avec le vecteur tangent}
+	\kappa_n(t) = - \langle \dd \bs \nu(\bm T_\gamma(t)), \bm T_\gamma(t) \rangle,
+\end{equation}
+où $\bm T_\gamma(t) = \frac{\dot \gamma(t)}{\norme{\dot \gamma(t)}}$ est le vecteur tangent à $\gamma$ en $t$. Pour alléger les notations, on note simplement $\dd \bs \nu$ pour $\dd \bs \nu_{\gamma(t)}$, la différentielle de $\bs \nu$ en $\gamma(t)$.
+
+\prf{On a clairement $\langle \bs \nu (\gamma(t)), \dot \gamma(t) \rangle = 0$ pour tout $t \in I$. En dérivant cette relation et en appliquant le \autoref{lem: Décomposition du vecteur accélération}, on obtient
+	\begin{align*}
+		0 = \dt{} \langle \bs{\nu}(\gamma(t)), \dot \gamma(t) \rangle
+		&= \Big\langle \dt{} \bs{\nu}(\gamma(t)), \dot \gamma(t) \Big\rangle + \langle \bs{\nu}(\gamma(t)), \ddot \gamma(t) \rangle \\
+		&= \Big\langle \dt{} \bs{\nu}(\gamma(t)), \dot \gamma(t) \Big\rangle + \dot V_\gamma(t) \langle \bs{\nu}(\gamma(t)), \bm T_\gamma(t) \rangle + V_\gamma(t)^2 \langle \bs{\nu}(\gamma(t)), \bm K_\gamma(t) \rangle,
+	\end{align*}
+où $V_\gamma(t) = \norme{\dot \gamma(t)}$. Or on sait que
+\[
+ \langle \bs{\nu}(\gamma(t)), \bm T_\gamma(t) \rangle = 0 \et \kappa_n(t) = \langle \bm K_\gamma(t), \bs \nu(t) \rangle
+\]
+De plus on note aussi que
+\[
+\dt{} \bs{\nu}(\gamma(t)) = \dd \bs \nu(\dot \gamma(t))
+\]
+Par conséquent le calcul précédent montre que
+\[
+\kappa_n(t) = - V_\gamma^{-2} \langle \dd \bs \nu (\dot \gamma(t)), \dot \gamma(t) \rangle
+\]
+}
+
+\begin{corollaire}[La courbure normale ne dépend que de la direction tangente] \label{cor: La courbure normale ne dépend que de la direction tangente}
+	Si $\gamma_1 : ]-\varepsilon, \varepsilon[ \to S$ et $\gamma_2 : ]-\varepsilon, \varepsilon[ \to S$ sont deux courbes régulières de classe $C^2$ sur une surface régulière co-orientée $S \subset \R^3$ de classe $C^2$ telles que $\gamma_1(0) = \gamma_2(0) = p$ et $\dot \gamma_1(0) = \lambda \dot \gamma_2(0)$ avec $\lambda \neq 0$, alors $\gamma_1$ et $\gamma_2$ ont même courbure normale en $t = 0$, c'est-à-dire
+	\[
+	\kappa_{n, \gamma_1}(0) = \kappa_{n, \gamma_2}(0).
+	\]
+\end{corollaire}
+
+\section{L'application de Weingarten et la deuxième forme fondamentale}
+
+\begin{definition}[Application de Weingarten] \label{def: Application de Weingarten}
+	On appelle \textbf{application de Weingarten}\index{application de Weingarten} en un point $p$ d'une surface $S \subset \R^3$ co-orientée, régulière de classe $C^2$, la différentielle en ce point de l'application de Gauss. On note cette application
+	\[
+	L_p = \dd \bs \nu_p : T_pS \to T_pS
+	\]
+\end{definition}
+
+\begin{remarque}[Sur l'application de Weingarten] \label{rmq: Sur l'application de Weingarten}
+	\begin{enumerate}
+		\item L'application de Weingarten s'appelle souvent \emph{the shape operator} dans les livres en anglais.
+		\item Certains livres définissent l'application de Weingarten avec le signe opposé (c'est-à-dire $L_p = - \dd \bs \nu_p$).
+		\item L'application de Weingarten est a priori une application linéaire entre le plan tangent en $p$ à la surface $S$ et le plan tangent en $\bs \nu(p)$ à la sphère unité $\su$. Cependant le vecteur $\bs \nu(p)$ est à la fois vecteur normal de $T_pS$ et vecteur normal à $T_{\bs \nu(p)} \su$, donc ces deux plans tangents coïncident, et on peut considérer que l'application de Weingarten au point $p \in S$ est un endomorphisme du plan tangent $T_pS$.
+	\end{enumerate}
+\end{remarque}
+
+\begin{definition}[Seconde forme fondamentale] \label{def: Seconde forme fondamentale}
+	La \textbf{seconde forme fondamentale}\index{seconde forme fondamentale} en un point $p$ d'une surface régulière de classe $C^2$ co-orientée $S \subset \R^3$ est l'application bilinéaire $\bm h_p : T_pS \times T_pS \to \R$ définie sur le plan tangent $T_pS$ par
+	\[
+	\bm h_p(\bm v, \bm w) = - \bm g_p(L_p(\bm v), \bm w)
+	\]
+	où $\bm g$ est le tenseur métrique associé à $\psi$.
+\end{definition}
+
+Le \autoref{thm: Théorème de Meusnier} nous dit que la courbure normale d'une courbe de classe $C^2$ sur la surface $S$ peut s'écrire
+\begin{equation} \label{eq: Courbure normale et seconde forme fondamentale}
+	\kappa_n(t) = \frac{\bm h_p(\dot \gamma(t), \dot \gamma(t))}{\bm g_p(\dot \gamma(t), \dot \gamma(t))} = - \frac{\bm g_p(L_p(\dot \gamma(t)), \dot \gamma(t))}{\bm g_p(\dot \gamma(t), \dot \gamma(t))}.
+\end{equation}
+
+\begin{proposition}[Coefficients de la seconde forme fondamentale] \label{prop: Coefficients de la seconde forme fondamentale}
+	Soit $\psi : \Omega \to S$ une surface paramétrée régulière de classe $C^2$ et notons $\bm b_i = \frac{\partial \psi}{\partial u_i}$. Alors les coefficients de la seconde forme fondamentale dans la base $\{\bm b_1(u), \bm b_2(u)\}$ de $T_pS$ adaptée à la paramétrisation $\psi$ en un point $p = \psi(u)$ sont donnés par
+	\[
+	h_{ij}(u) = \bm h_p(\bm b_i, \bm b_j) = \Big \langle \bs \nu(p), \frac{\partial^2 \psi}{\partial u_i \partial u_j}(u) \Big \rangle
+	\]
+\end{proposition}
+
+\prf{Pour simplifier la suite, on notera $\bs{\nu}(u)$ pour $\bs{\nu}(\psi(u))$. Pour tout $u \in \Omega$, nous avons $\langle \bs{\nu}(u), \bm b_j(u) \rangle = 0$, par conséquent
+	\[
+	\Big\langle \frac{\partial \bs{\nu}}{\partial u_i}, \bm b_j \Big\rangle + \Big\langle \bs{\nu}, \frac{\partial \bm b_j}{\partial u_i} \Big\rangle = 0.
+	\]
+	Or, par définition de l'application de Weingarten, on a
+	\[
+	L(\bm b_i) = \dd \bs{\nu}(\bm b_i) = \dd \bs{\nu} \Big( \frac{\partial \psi}{\partial u_i} \Big) = \frac{\partial (\bs{\nu} \circ \psi)}{\partial u_i}
+	\]
+	et
+	\[
+	\frac{\partial \bm b_j}{\partial u_i} = \frac{\partial}{\partial u_i} \frac{\partial \psi}{\partial u_j} = \frac{\partial^2 \psi}{\partial u_i \partial u_j}.
+	\]
+	Par conséquent :
+	\[
+	\bm h_p(\bm b_i, \bm b_j) = - \langle L(\bm b_i), \bm b_j \rangle = - \Big\langle \frac{\partial (\bs{\nu} \circ \psi)}{\partial u_i}, \bm b_j \Big\rangle = \Big\langle \bs{\nu}, \frac{\partial \bm b_j}{\partial u_i} \Big\rangle = \Big\langle \bs{\nu}, \frac{\partial^2 \psi}{\partial u_i \partial u_j} \Big\rangle.
+	\]
+}
+
+\begin{corollaire}[Symétrie de la seconde forme fondamentale] \label{cor: Symétrie de la seconde forme fondamentale}
+	Si $\psi : \Omega \to S$ est une surface paramétrée régulière de classe $C^2$, alors la seconde forme fondamentale $\bm h$ est une forme bilinéaire symétrique en tout point de $S$ : 
+	\[
+	\bm h_p(\bm v, \bm w) = \bm h_p(\bm w, \bm v)
+	\]
+	pour tous $\bm v, \bm w \in T_pS$. De façon équivalente, l'application de Weingarten $L$ est autoadjointe, c'est-à-dire on a
+	\[
+	\bm g_p(L_p(\bm v), \bm w) = \bm g_p(\bm v, L_p(\bm w))
+	\]
+\end{corollaire}
+
+\prf{Il suffit de vérifier que $\bm h_p(\bm b_1, \bm b_2) = \bm h_p(\bm b_2, \bm b_1)$, ce qui découle immédiatement de la \autoref{prop: Coefficients de la seconde forme fondamentale} car
+	\[
+	 \frac{\partial^2 \psi}{\partial u_i \partial u_j} =  \frac{\partial^2 \psi}{\partial u_j \partial u_i}
+	\]
+}
+\begin{proposition}[Seconde forme fondamentale et application de Weingarten] \label{prop: Seconde forme fondamentale et application de Weingarten}
+	Notons $\bm G$ la matrice du tenseur métrique dans la base $\{\bm b_1, \bm b_2\}$ en un point donné de la surface paramétrée $\psi : \Omega \to S$. Notons de même $\bm H$ la matrice de la seconde forme fondamentale et $\bm L$ la matrice de l'application de Weingarten. Alors on a
+	\[
+	\bm H = - \bm G \bm L = - \bm L^\top \bm G.
+	\]
+\end{proposition}
+
+Cette formule est utile en pratique car il est souvent plus facile de calculer la deuxième forme fondamentale que l'application de Weingarten. On peut donc calculer d'abord $\bm G$ et $\bm H$, puis
+\[
+\bm L = - \bm G^{-1} \bm H.
+\]
+
+\prf{Pour deux vecteurs tangents quelconques $\bm v = v_1 \bm b_1 + v_2 \bm b_2$ et $\bm w = w_1 \bm b_1 + w_2 \bm b_2$, nous avons
+	\[
+	\bm h(\bm v, \bm w) = - \bm g(L(\bm v), \bm w) = - \bm g(\bm v, L(\bm w)).
+	\]
+	En identifiant $\bm v$ et $\bm w$ à leurs vecteurs de coordonnées $(v_1, v_2)^\top$ et $(w_1, w_2)^\top$, cette relation s'écrit matriciellement
+	\[
+	\bm v^\top \bm H \bm w = - \bm v^\top \bm G (\bm L \bm w) = - \bm v^\top (\bm G \bm L) \bm w.
+	\]
+	Comme $\bm v$ et $\bm w$ sont quelconques, on doit avoir $\bm H = - \bm G \bm L$. On a également
+	\[
+	\bm v^\top \bm H \bm w = - (\bm L \bm v)^\top \bm G \bm w = - \bm v^\top (\bm L^\top \bm G) \bm w,
+	\]
+	qui entraîne $\bm H = - \bm L^\top \bm G$.
+}
+
+\section{Les différentes courbures d'une surface}
+
+\subsection{La courbure normale}
+
+\begin{definition}[Courbure normale dans une direction] \label{def: Courbure normale dans une direction}
+	Soit $p$ un point d'une surface régulière de classe $C^2$ co-orientée. La \textbf{courbure normale en direction du vecteur tangent}\index{courbure!normale!dans une direction} non nul $\bm v \in T_pS$ est définie par
+	\[
+	\kappa_n(\bm v) = \frac{\bm h_p(\bm v, \bm v)}{\bm g_p(\bm v, \bm v)} = - \frac{\bm g_p(L_p(\bm v), \bm v)}{\bm g_p(\bm v, \bm v)}
+	\]
+\end{definition}
+La preuve du théorème de Meusnier montre que la courbure normale d'une courbe régulière $\gamma$ tracée sur $S$ est précisément égale à $\kappa_n(\dot \gamma(t))$. En particulier, la courbure normale $\kappa_n(\bm v)$ en $p$ est la courbure de l'intersection de la surface $S$ avec le plan $\Pi_{\bm v}$ passant par $p$ et de directions $\bs \nu$ et $\bm v$. Une telle courbe est une \textbf{section normale}\index{section normale} de la surface $S$.
+
+\subsection{Courbures principales, moyenne et de Gauss}
+
+Rappelons que l'application de Weingarten $L_p$ en un point $p$ d'une surface régulière $S$ de classe $C^2$ est un endomorphisme autoadjoint du plan tangent $T_pS$ (\autoref{cor: Symétrie de la seconde forme fondamentale}). Par le théorème spectral, on sait donc que les valeurs propres de $L_p$ sont réelles et qu'il existe une base orthonormée de $T_pS$ formée de vecteurs propres de $L_p$.
+
+\begin{definition}[Courbures principales, de Gauss et moyenne] \label{def: Courbures principales, de Gauss et moyenne}
+	\begin{enumerate}
+		\item Les valeurs propres de $-L_p$ s'appellent les \textbf{courbures principales}\index{courbure!principale} de $S$ au point $p$. On les note 
+		\[
+		\kappa_1(p) \et \kappa_2(p)
+		\]
+		on supposera que $\kappa_1\leqslant \kappa_2$.
+		
+		\item Le déterminant de $L_p$ s'appelle la \textbf{courbure de Gauss}\index{courbure!de Gauss} de $S$ au point $p$. On note
+		\[
+		K(p)=\det L_p = \kappa_1(p) \kappa_2(p)
+		\]
+		\item Le point $p \in S$ est dit :
+		\begin{itemize}
+			\item \textbf{elliptique}\index{point!elliptique} si $K(p) > 0$, c'est-à-dire si les courbures principales en $p$ ont le même signe ;
+			\item \textbf{hyperbolique}\index{point!hyperbolique} si $K(p) < 0$, c'est-à-dire si les courbures principales en $p$ ont des signes opposés ;
+			\item \textbf{parabolique}\index{point!parabolique} si l'une (et une seule) des courbures principales en $p$ est nulle ;
+			\item \textbf{planaire}\index{point!planaire} si les deux courbures principales en $p$ sont nulles : $\kappa_1(p) = \kappa_2(p) = 0$ ;
+			\item \textbf{ombilique}\index{point!ombilique} si les deux courbures principales en $p$ sont égales : $\kappa_1(p) = \kappa_2(p)$ (de façon équivalente, le point $p$ est ombilique si $L_p$ est scalaire).
+		\end{itemize}
+		\item La \textbf{courbure moyenne}\index{courbure!moyenne} de $S$ en $p$ est la moyenne des courbures principales, on la note
+		\[
+		H(p)= \frac12 (\kappa_1(p) + \kappa_2(p)) = -\frac12 \trace L_p
+		\]
+		\item Les \textbf{directions principales}\index{direction principale} de $S$ en un point non ombilique sont les directions des vecteurs propres de $L_p$.
+		
+		\item Une courbe de classe $C^1$ tracée sur la surface $S$ est une \textbf{ligne de courbure}\index{ligne de courbure} de $S$ si elle est tangente en chaque point à une direction principale.
+	\end{enumerate}
+\end{definition}
+
+\begin{remarque}[Directions principales et courbure de Gauss] \label{rmq: Directions principales et courbure de Gauss}
+	\begin{enumerate}
+		\item Les directions principales en un point non ombilique $p$ sont orthogonales car ce sont des vecteurs propres de l'opérateur autoadjoint $L_p$.
+		\item Il suit immédiatement de la \autoref{prop: Seconde forme fondamentale et application de Weingarten} que la courbure de Gauss est donnée par
+		\[
+		K(p) = \frac{\det(\bm H(p))}{\det(\bm G(p))},
+		\]
+		où $\bm G$ et $\bm H$ sont les matrices de la première et de la seconde forme fondamentale de $S$.
+	\end{enumerate}
+\end{remarque}
+
+Le résultat suivant, dû à Euler, nous dit que la courbure normale d'une surface dans une direction non nulle s'exprime en fonction des courbures principales et de l'angle que fait la direction considérée avec les directions principales.
+
+\begin{proposition}[Formule d'Euler] \label{prop: Formule d'Euler}\index{formule d'Euler}
+	Soit $p$ un point non ombilique d'une surface régulière de classe $C^2$. On note $\bm v_1$ et $\bm v_2$ les vecteurs unités de $T_pS$ dans les directions principales. Alors la courbure normale du vecteur $\bm v_\theta = \cos(\theta) \bm v_1 + \sin(\theta) \bm v_2 \in T_pS$ est donnée par
+	\[
+	\kappa_n(\bm v_\theta) = \kappa_1 \cos(\theta)^2 + \kappa_2 \sin(\theta)^2,
+	\]
+	où $\kappa_1, \kappa_2$ sont les courbures principales de $S$ en $p$.
+\end{proposition}
+
+
+\begin{corollaire}[Courbures principales et extrema de la courbure normale] \label{cor: Courbures principales et extrema de la courbure normale}
+	Les courbures principales en un point $p$ d'une surface régulière $S$ de classe $C^2$ sont les valeurs minimale et maximale de la courbure normale de $S$ en ce point.
+\end{corollaire}
+
+\prf{Notons $\kappa_1$ et $\kappa_2$ les courbures principales de $p$ en $S$, et supposons que $\kappa_1 \leqslant \kappa_2$. La \autoref{prop: Formule d'Euler} peut aussi s'écrire
+	\[
+	\kappa_n(\bm v_\theta) = \kappa_1 + (\kappa_2 - \kappa_1) \sin(\theta)^2.
+	\]
+	Nous avons $0 \leqslant \sin(\theta)^2 \leqslant 1$, donc $\kappa_1 \leqslant \kappa_n(\bm v_\theta) \leqslant \kappa_2$ et on a $\kappa_n(\bm v_\theta) = \kappa_1$ lorsque $\sin(\theta) = 0$ et $\kappa_n(\bm v_\theta) = \kappa_2$ lorsque $\sin(\theta) = \pm 1$.
+}
+
+\subsection{Interprétation locale des courbures principales}
+
+Pour étudier la géométrie locale d'une surface $S$ de classe $C^2$ au voisinage d'un point régulier $p$, il est commode d'introduire un système de coordonnées cartésien $Oxyz$ dont l'origine $O$ coïncide avec le point $p$ et dont le plan tangent à $S$ en $O$ est le plan $Oxy$. On dit alors que le système de coordonnées cartésien est \textbf{adapté}\index{systeme de coordonnees adapte@système de coordonnées adapté} à la surface $S$ au point $p$. La surface est alors localement représentée comme le graphe $z = \varphi(x,y)$ d'une fonction $\varphi : \Omega \to \R$ de classe $C^2$, où $\Omega \subset \R^2$ est un voisinage de $(0,0)$, et on a
+\[
+\varphi(0,0) = 0, \quad \frac{\partial \varphi}{\partial x}(0,0) = \frac{\partial \varphi}{\partial y}(0,0) = 0.
+\]
+Une paramétrisation locale de la surface est donnée par $\psi(x,y) = (x, y, \varphi(x,y))$, et la base adaptée en $0$ est
+\[
+\bm b_1(0,0) = \frac{\partial \psi}{\partial x}(0,0) = (1,0,0) = \bm e_1, \quad \bm b_2(0,0) = \frac{\partial \psi}{\partial y}(0,0) = (0,1,0) = \bm e_2.
+\]
+On choisit la co-orientation définie par $\bs \nu = \bm b_1 \times \bm b_2 = \bm e_3$. Le tenseur métrique à l'origine vaut $\bm G = \bm I_2$, et les coefficients de la seconde forme fondamentale en $(0,0)$ sont, par la \autoref{prop: Coefficients de la seconde forme fondamentale},
+\[
+h_{11} = \langle \bs \nu, \psi_{xx} \rangle = \langle \bm e_3, \psi_{xx} \rangle = \varphi_{xx}, \quad h_{12} = \varphi_{xy}, \quad h_{22} = \varphi_{yy}.
+\]
+On a donc
+\[
+\bm H = \begin{pmatrix} \varphi_{xx} & \varphi_{xy} \\ \varphi_{xy} & \varphi_{yy} \end{pmatrix}
+\]
+(c'est la matrice hessienne de $\varphi$ en $(0,0)$). La matrice de l'application de Weingarten est alors $\bm L = - \bm G^{-1} \bm H = - \bm H$, et finalement
+\[
+K = \det(\bm L) = \varphi_{xx} \varphi_{yy} - \varphi_{xy}^2 \et H = - \frac12 \trace(\bm L) = \frac12 (\varphi_{xx} + \varphi_{yy}).
+\]
+Tous ces calculs sont valables en $0$, et a priori uniquement en $0$.
+
+Quitte à effectuer une rotation de notre système de coordonnées autour de l'axe $Oz$, on peut supposer que les directions principales de $S$ en $0$ sont les directions des vecteurs $\bm e_1$ et $\bm e_2$. On a donc le développement de Taylor
+\[
+\varphi(x,y) = \frac12 (a x^2 + b y^2) + o(x^2 + y^2),
+\]
+avec $a = \varphi_{xx}(0,0)$ et $b = \varphi_{yy}(0,0)$ (et $\varphi_{xy}(0,0) = 0$). Ainsi les courbures principales de $S$ en $0$ sont $\kappa_1 = a$ et $\kappa_2 = b$, la courbure de Gauss est $K = ab$ et la courbure moyenne est $H = \frac12 (a + b)$.
+
+Cette représentation locale nous permet d'interpréter facilement la géométrie des différents types de points : le point $0$ est elliptique si $a$ et $b$ ont le même signe (non nul), hyperbolique si $a$ et $b$ ont des signes opposés (non nuls), parabolique si $a$ ou $b$ est nul mais pas les deux, planaire si $a = b = 0$ et ombilique si $a = b$.
+
+\begin{remarque}[Orientation et signe des courbures] \label{rmq: Orientation et signe des courbures}
+	Si on change le signe de la co-orientation $\bs \nu$ de la surface $S$, alors l'application de Weingarten $L$ change de signe. Par conséquent, le signe des courbures principales et de la courbure moyenne dépend du choix de la co-orientation. Dans le cas de la sphère, ces courbures sont positives pour le choix de la normale intérieure et négatives pour le choix de la normale extérieure ; cela s'explique par le fait que l'accélération d'une courbe tracée sur une sphère pointe vers l'intérieur de cette sphère. D'une manière générale, si la surface $S$ est le bord d'un domaine de $\R^3$, il est préférable de choisir le champ normal $\bs \nu$ pointant du côté intérieur ; avec cette convention, le bord d'un domaine convexe de $\R^3$ est de courbure moyenne positive. En revanche, la courbure de Gauss $K = \det(L)$ ne dépend pas du choix de la co-orientation.
+\end{remarque}

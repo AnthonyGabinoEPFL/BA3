@@ -2,15 +2,15 @@
 
 \section{Distance extrinsèque et intrinsèque sur une sous-variété}
 
-\begin{definition}
+\begin{definition}[Distances extrinsèque et intrinsèque] \label{def: Distances extrinsèque et intrinsèque}
 	\begin{enumerate}
-		\item La \textbf{distance extrinsèque} entre deux points $p$ et $q$ sur une sous-variété $M \subset \Rn$ est la distance euclidienne $\norme{p -q}$ entre ces deux points.
+		\item La \textbf{distance extrinsèque}\index{distance!extrinsèque} entre deux points $p$ et $q$ sur une sous-variété $M \subset \Rn$ est la distance euclidienne $\norme{p -q}$ entre ces deux points.
 		
-		\item Tandis que la \textbf{distance intrinsèque} deux points $p$ et $q$ sur une sous-variété connexe $M \subset \Rn$ de classe $C^1$ est définie par
+		\item Tandis que la \textbf{distance intrinsèque}\index{distance!intrinsèque} entre deux points $p$ et $q$ sur une sous-variété connexe $M \subset \Rn$ de classe $C^1$ est définie par
 		\[
 		d_M(p,q) = \inf \Big\{\ell(\gamma) \mid \gamma : [a,b] \to M, \text{ $\gamma$ est $C^1$ par morceaux}, \gamma(a) = p, \gamma(b) = q \Big\}
 		\]
-		On dira que deux sous-variétés connexes $M_1 \subset \Rn$ et $M_2 \subset \R^d$ de classe $C^1$ sont \textbf{intrinsèquement isométrique} s'il existe une application bijective $f : M_1 \to M_2$ telle que
+		On dira que deux sous-variétés connexes $M_1 \subset \Rn$ et $M_2 \subset \R^d$ de classe $C^1$ sont \textbf{intrinsèquement isométriques}\index{isometrie@isométrie!intrinsèque} s'il existe une application bijective $f : M_1 \to M_2$ telle que
 		\[
 		\forall p,q \in M_1, \quad d_{M_1}(p,q) = d_{M_2}(f(p), f(q))
 		\]
@@ -18,12 +18,24 @@
 	\end{enumerate}
 \end{definition}
 
-\begin{lemme}
+\begin{remarque}[La distance intrinsèque est une distance] \label{rmq: La distance intrinsèque est une distance}
+	On vérifie sans difficulté que la distance intrinsèque satisfait aux propriétés habituelles d'une distance, et donc $(M, d_M)$ est un espace métrique. Remarquons aussi que
+	\[
+	d_M(p,q) \geqslant \norme{q - p}
+	\]
+	pour toute paire de points $p$ et $q$ de $M$.
+\end{remarque}
+
+\begin{exemple}[Distances sur la sphère] \label{ex: Distances sur la sphère}
+	La distance intrinsèque entre deux points $p$ et $q$ d'une sphère $S$ de centre $c$ et de rayon $R$ dans $\Rn$ est égale à $d_S(p,q) = R \alpha$, où $\alpha = \angle_c(p,q)$ est l'angle entre les vecteurs $(p - c)$ et $(q - c)$. La distance extrinsèque est égale à $\norme{q - p} = 2R \sin(\alpha/2)$. L'inégalité précédente est donc dans ce cas l'inégalité $\alpha \geqslant 2 \sin(\alpha/2)$, qui est vérifiée pour tout $\alpha \geqslant 0$.
+\end{exemple}
+
+\begin{lemme}[Les difféomorphismes préservant la norme sont des isométries] \label{lem: Les difféomorphismes préservant la norme sont des isométries}
 	Soit $f : M_1 \to M_2$ un difféomorphisme entre deux sous-variétés connexes de classe $C^1$. Supposons que pour tout $p \in M_1$ et tout vecteur tangent $\bm v \in T_p M_1$, on a
 	\[
-	\norme{\d f_p(\bm v)} = \norme{\bm v}
+	\norme{\dd f_p(\bm v)} = \norme{\bm v}
 	\]
-	Alors $f$ est une isométrique entre $M_1$ et $M_2$ pour les distances intrinsèques $d_{M_1}$ et $d_{M_2}$.
+	Alors $f$ est une isométrie entre $M_1$ et $M_2$ pour les distances intrinsèques $d_{M_1}$ et $d_{M_2}$.
 \end{lemme}
 
 \prf{
@@ -31,9 +43,9 @@ Soit $\gamma : [a,b] \to M_1$ un chemin de classe $C^1$ par morceaux reliant $p$
 \[
 \tilde \gamma = f \circ \gamma: [a,b] \to M_2
 \]
-est un chemin de classe $C^1$ par morceaux reliant $f(p)$ à $f(q)$. Or on a $\dot{\tilde \gamma}(t) = \d f_{\gamma(t)}(\dot \gamma(t))$, et donc
+est un chemin de classe $C^1$ par morceaux reliant $f(p)$ à $f(q)$. Or on a $\dot{\tilde \gamma}(t) = \dd f_{\gamma(t)}(\dot \gamma(t))$, et donc
 \[
-\norme{\dot{\tilde \gamma}(t)} = \norme{\d f_{\gamma(t)}(\dot \gamma(t))} = \norme{\dot \gamma(t)}
+\norme{\dot{\tilde \gamma}(t)} = \norme{\dd f_{\gamma(t)}(\dot \gamma(t))} = \norme{\dot \gamma(t)}
 \]
 pour tout $t \in [a,b]$. Par conséquent
 \[
@@ -41,36 +53,46 @@ pour tout $t \in [a,b]$. Par conséquent
 \]
 Ceci implique que
 \[
-d_{m_2}(f(p), f(q)) \leqslant \ell (\tilde \gamma) = \ell (\gamma)
+d_{M_2}(f(p), f(q)) \leqslant \ell (\tilde \gamma) = \ell (\gamma)
 \]
 En prenant l'infimum des chemins $\gamma$ qui relient $p$ à $q$ on conclut que
 \[
 d_{M_2}(f(p), f(q)) \leqslant d_{M_1} (p,q)
 \]
-Finalement, en remplaçant $f$ par le difféomorphisme $f^{-1}$ et en répétant le même argument, on a obtient aussi l'inégalité
+Finalement, en remplaçant $f$ par le difféomorphisme $f^{-1}$ et en répétant le même argument, on obtient aussi l'inégalité
 \[
 d_{M_1} (p,q) \leqslant d_{M_2}(f(p), f(q))
 \]
 Ce qui prouve bien que $f$ est une isométrie.
 }
 
-\begin{theoreme} \label{thm: Condition nécessaire et suffisante pour les isométries}
+Remarquons que l'hypothèse du \autoref{lem: Les difféomorphismes préservant la norme sont des isométries} signifie que $\dd f_p$ est une isométrie linéaire entre les espaces tangents $T_pM_1$ et $T_{f(p)}M_2$. En particulier on a $\langle \dd f_p(\bm v_1), \dd f_p(\bm v_2) \rangle = \langle \bm v_1, \bm v_2 \rangle$ pour tous $\bm v_1, \bm v_2 \in T_pM_1$. La réciproque de ce lemme est également vraie ; nous l'énonçons sous forme d'un théorème que nous admettons sans démonstration.
+
+\begin{theoreme}[Caractérisation des isométries intrinsèques (admis)] \label{thm: Caractérisation des isométries intrinsèques}
 	Une application $f : M_1 \to M_2$ entre deux sous-variétés connexes de classe $C^2$ est une isométrie entre $M_1$ et $M_2$ pour les distances intrinsèques $d_{M_1}$ et $d_{M_2}$ si et seulement si $f$ est un difféomorphisme de classe $C^1$ tel que
 	\[
-	\norme{\d f_p( \bm v)} = \norme{\bm v}
+	\norme{\dd f_p( \bm v)} = \norme{\bm v}
 	\]
 	pour tout $p \in M_1$ et $\bm v \in T_pM_1$.
 \end{theoreme}
 
+\begin{remarque}[Théorème de Myers-Steenrod] \label{rmq: Théorème de Myers-Steenrod}
+	La partie difficile de ce théorème est de prouver qu'une application $f$ qui préserve les distances (c'est-à-dire telle que $d_{M_2}(f(p), f(q)) = d_{M_1}(p,q)$ pour tous $p, q \in M_1$) est différentiable. Ce résultat a été démontré par S.~B.~Myers et N.~E.~Steenrod en 1939.
+\end{remarque}
+
+\begin{exemple}[Sous-variétés congruentes] \label{ex: Sous-variétés congruentes}
+	Deux sous-variétés $M_1$ et $M_2$ de $\Rn$ sont dites \textbf{congruentes}\index{sous-variétés congruentes} s'il existe une isométrie globale $f : \Rn \to \Rn$ telle que $f(M_1) = M_2$. Lorsque c'est le cas, la restriction $f_{\mid_{M_1}}$ est une isométrie de $M_1$ vers $M_2$ pour la distance intrinsèque, et aussi pour la distance extrinsèque (ce qui n'est en général pas le cas pour les isométries intrinsèques).
+\end{exemple}
+
 \section{Le tenseur métrique associé à une paramétrisation locale}
 
-\begin{definition}
-	Un \textbf{paramétrisation locale} d'une sous-variété $M \subset \Rn$ de classe $C^k$ est la donnée :
+\begin{definition}[Paramétrisation locale] \label{def: Paramétrisation locale}
+	Une \textbf{paramétrisation locale}\index{parametrisation locale@paramétrisation locale} d'une sous-variété $M \subset \Rn$ de classe $C^k$ est la donnée :
 	\begin{enumerate}
 		\item d'un domaine $\Omega \subset \Rm$, où $m = \dim M$,
-		\item et d'une application $\psi : \Omega \to M$, de classe, $C^k$, qui est un difféomorphisme sur son image $\psi (\Omega) \subset M$.
+		\item et d'une application $\psi : \Omega \to M$, de classe $C^k$, qui est un difféomorphisme sur son image $\psi (\Omega) \subset M$.
 	\end{enumerate}
-	Par la condition 2., on sait que $\psi$ est en particulier une immersion de $\Omega$ dans $\Rn$. Si on note $(u_1, \ldots, u_m)$ les coordonnées sur $\Omega$, alors pour tout $u \in \Omega$, les vecteurs
+	La condition 2. implique en particulier que $\psi$ est une immersion de $\Omega$ dans $\Rn$. En effet, en différentiant l'identité $\psi^{-1} \circ \psi = \mathrm{id}_\Omega$, on obtient, pour tout $u \in \Omega$, $\dd(\psi^{-1})_{\psi(u)} \circ \dd \psi_u = \mathrm{id}_{\Rm}$. Ainsi $\dd \psi_u$ admet un inverse à gauche et est donc injective. Si on note $(u_1, \ldots, u_m)$ les coordonnées sur $\Omega$, alors pour tout $u \in \Omega$, les vecteurs
 	\[
 	\bm b_1(u) = \frac{\partial \psi}{\partial u_1}(u), \ldots, \bm b_m(u) = \frac{\partial \psi}{\partial u_m}(u)
 	\]
@@ -81,68 +103,233 @@ Ce qui prouve bien que $f$ est une isométrie.
 	\end{figure}
 \end{definition}
 
-\begin{definition}
-	On dit que $\{b_1(u), \ldots, b_m(u)\}$ est la \textbf{base adaptée} à la paramétrisation de $\psi$ de l'espace tangent $T_pS$, où $p = \psi(u)$. La matrice de Gram $\bm G$ de cette base s'appelle le \textbf{tenseur métrique} de la sous-variété $M$ dans la paramétrisation $\psi$. Dont ses coefficient sont donnée par
+\begin{definition}[Base adaptée et tenseur métrique] \label{def: Base adaptée et tenseur métrique}
+	On dit que $\{\bm b_1(u), \ldots, \bm b_m(u)\}$ est la \textbf{base adaptée}\index{base adaptée} à la paramétrisation $\psi$ de l'espace tangent $T_pM$, où $p = \psi(u)$. La matrice de Gram $\bm G$ de cette base s'appelle le \textbf{tenseur métrique}\index{tenseur métrique} de la sous-variété $M$ dans la paramétrisation $\psi$. Ses coefficients sont donnés par
 	\[
-	g_{ij}(u) = \langle \bm b_i(u), \bm b_j(u) \rangle = \sum_{k=1}^m \frac{\partial \psi_k}{\partial u_i} \frac{\partial \psi_k}{\partial u_j}
+	g_{ij}(u) = \langle \bm b_i(u), \bm b_j(u) \rangle = \sum_{k=1}^n \frac{\partial \psi_k}{\partial u_i} \frac{\partial \psi_k}{\partial u_j}
 	\]
 \end{definition}
 
-\begin{remarque}
-	Comme les vecteurs $\bm b_i	= \frac{\partial \psi}{\partial u_i}(u)$ forment les colonnes de la matrice jacobienne $D \psi(u)$, par conséquent on a
+Puisque les vecteurs $\bm b_i$ dépendent de $u \in \Omega$, le tenseur métrique $\bm G = (g_{ij}) : \Omega \to M_m(\R)$ est une fonction à valeurs matricielles définie sur le domaine $\Omega$. C'est une fonction de classe $C^{k-1}$ à valeurs dans l'espace vectoriel des matrices symétriques $m \times m$. Le tenseur métrique est associé à la paramétrisation locale $\psi : \Omega \to M$ et non pas uniquement à la sous-variété $M \subset \Rn$. Il s'appelle aussi la \textbf{première forme fondamentale}\index{premiere forme fondamentale@première forme fondamentale} de $M$ associée à $\psi$.
+
+\begin{exemple}[Tenseur métrique d'un graphe] \label{ex: Tenseur métrique d'un graphe}
+	Considérons le graphe $S$ de la fonction $f : \Omega \to \R$, où $\Omega$ est un ouvert de $\R^2$. Une paramétrisation $\psi : \Omega \to S$ est donnée par $\psi(x,y) = (x, y, f(x,y))$. La base du plan tangent adaptée à cette paramétrisation est
 	\[
-	\bm G(u) = D \psi(u)^\top \cdot D \psi(u)
+	\bm b_1 = \frac{\partial \psi}{\partial x} = \begin{pmatrix} 1 \\ 0 \\ f_x \end{pmatrix}, \quad \bm b_2 = \frac{\partial \psi}{\partial y} = \begin{pmatrix} 0 \\ 1 \\ f_y \end{pmatrix},
+	\]
+	où on a noté $f_x = \frac{\partial f}{\partial x}$ et $f_y = \frac{\partial f}{\partial y}$. Les coefficients du tenseur métrique sont donc $g_{11} = 1 + f_x^2$, $g_{12} = f_x f_y$ et $g_{22} = 1 + f_y^2$, c'est-à-dire
+	\[
+	\bm G(x,y) = \begin{pmatrix} 1 + f_x^2 & f_x f_y \\ f_x f_y & 1 + f_y^2 \end{pmatrix}.
+	\]
+\end{exemple}
+
+\begin{exemple}[Tenseur métrique d'une surface de révolution] \label{ex: Tenseur métrique d'une surface de révolution}
+	Considérons une courbe régulière $\alpha(v) = (r(v), z(v))$ de classe $C^1$, où $v \in I \subset \R$, dans un plan muni de coordonnées $(r,z)$, et supposons que $r(v) > 0$ pour tout $v \in I$. On appelle \textbf{surface de révolution}\index{surface!de révolution} de profil $\alpha$ autour de l'axe $Oz$ la surface $S \subset \R^3$ paramétrée par $\psi : \Omega = [0, 2\pi] \times I \to S$,
+	\[
+	\psi(u,v) = \big( r(v) \cos(u), r(v) \sin(u), z(v) \big).
+	\]
+	La coordonnée $u$ s'appelle \textbf{longitude} et la coordonnée $v$ s'appelle \textbf{latitude}. Les courbes $u = \text{const.}$ sont les \textbf{méridiens} et les courbes $v = \text{const.}$ sont les \textbf{parallèles} de $S$. La base du plan tangent associée à cette paramétrisation est
+	\[
+	\bm b_1 = \frac{\partial \psi}{\partial u} = \begin{pmatrix} -r(v) \sin(u) \\ r(v) \cos(u) \\ 0 \end{pmatrix}, \quad \bm b_2 = \frac{\partial \psi}{\partial v} = \begin{pmatrix} r'(v) \cos(u) \\ r'(v) \sin(u) \\ z'(v) \end{pmatrix},
+	\]
+	donc $g_{11} = r(v)^2$, $g_{12} = 0$ et $g_{22} = r'(v)^2 + z'(v)^2$, c'est-à-dire
+	\[
+	\bm G(u,v) = \begin{pmatrix} r(v)^2 & 0 \\ 0 & \norme{\dot \alpha(v)}^2 \end{pmatrix}.
+	\]
+	Le réseau des coordonnées longitude-latitude est partout orthogonal puisque $g_{12} = 0$.
+
+	\emph{Application à la sphère.} La sphère $S_a$ de rayon $a$ centrée à l'origine est la surface de révolution dont le profil est le demi-cercle $\gamma(v) = (a \cos(v), a \sin(v))$, $-\frac\pi2 \leqslant v \leqslant \frac\pi2$. Sa paramétrisation est
+	\[
+	x = a \cos(u) \cos(v), \quad y = a \sin(u) \cos(v), \quad z = a \sin(v),
+	\]
+	où $(u,v)$ parcourt le domaine $0 \leqslant u \leqslant 2\pi$, $-\frac\pi2 \leqslant v \leqslant \frac\pi2$ (ce sont les \textbf{coordonnées géographiques} sur la sphère). On obtient le tenseur métrique
+	\begin{equation} \label{eq: Tenseur métrique de la sphère}
+		\bm G(u,v) = \begin{pmatrix} a^2 \cos^2(v) & 0 \\ 0 & a^2 \end{pmatrix}.
+	\end{equation}
+\end{exemple}
+
+\begin{exemple}[Tenseur métrique d'une surface réglée] \label{ex: Tenseur métrique d'une surface réglée}
+	Une surface est dite \textbf{réglée}\index{surface!réglée} si elle est une union de droites ou de segments de droites ; ces droites sont appelées les \textbf{génératrices}. Le plan, le cylindre et le cône sont les exemples les plus simples de surfaces réglées. Pour paramétrer une surface réglée, on se donne une courbe $\alpha : I \to \R^3$, appelée \textbf{directrice}, que l'on suppose transverse aux génératrices, ainsi qu'un champ de vecteurs $\bm w(u)$ le long de $\alpha$ qui indique la direction des génératrices. La surface est alors paramétrée par
+	\[
+	\psi(u,v) = \alpha(u) + v \, \bm w(u), \quad (u,v) \in \Omega \coloneqq I \times \R.
+	\]
+	On a $\bm b_1 = \dot \alpha(u) + v \dot{\bm w}(u)$ et $\bm b_2 = \bm w(u)$, et le tenseur métrique est donné par
+	\[
+	g_{11} = \norme{\dot \alpha}^2 + 2 \langle \dot \alpha, \dot{\bm w} \rangle v + v^2 \norme{\dot{\bm w}}^2, \quad g_{12} = \langle \dot \alpha, \bm w \rangle + v \langle \dot{\bm w}, \bm w \rangle, \quad g_{22} = \norme{\bm w}^2.
+	\]
+	Deux cas particuliers :
+	\begin{enumerate}
+		\item Si $\alpha$ est une courbe plane paramétrée naturellement et $\bm w$ est constant, unitaire et orthogonal au plan contenant $\alpha$, on dit que $S$ est un \textbf{cylindre généralisé}. On a alors $g_{11} = g_{22} = 1$ et $g_{12} = 0$, c'est-à-dire $\bm G = \bm I_2$.
+		\item La \textbf{surface des tangentes} à une courbe birégulière $\alpha : I \to \R^3$ paramétrée naturellement est la surface réglée obtenue en prenant $\bm w(u) = \bm T(u) = \dot \alpha(u)$. On a alors $g_{11} = 1 + (\kappa(u) v)^2$, $g_{12} = 1$ et $g_{22} = 1$, où $\kappa(u)$ est la courbure de $\alpha$, c'est-à-dire
+		\[
+		\bm G(u,v) = \begin{pmatrix} 1 + (\kappa(u) v)^2 & 1 \\ 1 & 1 \end{pmatrix}.
+		\]
+	\end{enumerate}
+\end{exemple}
+
+\begin{remarque}[Tenseur métrique et matrice jacobienne] \label{rmq: Tenseur métrique et matrice jacobienne}
+	Comme les vecteurs $\bm b_i = \frac{\partial \psi}{\partial u_i}(u)$ forment les colonnes de la matrice jacobienne $\D \psi(u)$, on a
+	\[
+	\bm G(u) = \D \psi(u)^\top \cdot \D \psi(u)
 	\]
 \end{remarque}
 
-\section{Signification géométrique du tenseur métrique}
-Si $\bm v, \bm w \in T_pM$ sont deux vecteurs tangents en un point $p \in \psi(u) \in M$, alors on peut écrire
+\begin{exemple}[Tenseur métrique d'un graphe en dimension quelconque] \label{ex: Tenseur métrique d'un graphe en dimension quelconque}
+	Soit $f \in C^k(\Omega, \R)$, où $\Omega$ est un ouvert de $\Rm$, et $M$ son graphe, paramétré par $\psi(x_1, \ldots, x_m) = (x_1, \ldots, x_m, f(x_1, \ldots, x_m))$. En notant $f_{x_i} = \frac{\partial f}{\partial x_i}$, la matrice jacobienne $\D \psi$ est formée de la matrice identité $\bm I_m$ complétée par la ligne $(f_{x_1}, \ldots, f_{x_m})$. Le tenseur métrique est donc
+	\[
+	\bm G = \D \psi^\top \cdot \D \psi = \begin{pmatrix}
+		1 + f_{x_1}^2 & f_{x_1} f_{x_2} & \cdots & f_{x_1} f_{x_m} \\
+		f_{x_2} f_{x_1} & 1 + f_{x_2}^2 & \cdots & f_{x_2} f_{x_m} \\
+		\vdots & \vdots & & \vdots \\
+		f_{x_m} f_{x_1} & f_{x_m} f_{x_2} & \cdots & 1 + f_{x_m}^2
+	\end{pmatrix},
+	\]
+	que l'on peut aussi écrire $g_{ij} = \delta_{ij} + f_{x_i} f_{x_j}$.
+\end{exemple}
+
+\subsection{Signification géométrique du tenseur métrique}
+Si $\bm v, \bm w \in T_pM$ sont deux vecteurs tangents en un point $p = \psi(u) \in M$, alors on peut écrire
 \[
 \bm v = \sum_{i=1}^m v_i \bm b_i \et \bm w = \sum_{i=1}^m w_i \bm b_i
 \]
 où $\{ \bm b_1, \ldots, \bm b_m\} \subset T_pM$ est la base de $T_pM$ adaptée à la paramétrisation $\psi$. Et donc on a
 \[
-\langle \bm v, \bm w \rangle = \sum_{i,j=1}^m v_i w_j \langle \bm b_i, \bm b_j \rangle = \sum_{i,j = 1}^m v_i w_i g_{ij}(u)
+\langle \bm v, \bm w \rangle = \sum_{i,j=1}^m v_i w_j \langle \bm b_i, \bm b_j \rangle = \sum_{i,j = 1}^m v_i w_j g_{ij}(u)
 \]
 où les $g_{ij}$ sont les coefficients du tenseur métrique. On notera souvent ce produit scalaire sous la forme
 \[
-\bm g_u(\bm v, \bm w) = \sum_{i,j =1}^m v_i w_i g_{ij}(u)
+\bm g_u(\bm v, \bm w) = \sum_{i,j =1}^m v_i w_j g_{ij}(u)
+\]
+En particulier la norme du vecteur $\bm v \in T_pM$ et l'angle $\theta$ entre les vecteurs non nuls $\bm v, \bm w \in T_pM$ sont donnés par
+\[
+\norme{\bm v} = \sqrt{\bm g_u(\bm v, \bm v)} = \sqrt{\sum_{i,j=1}^m g_{ij} v_i v_j} \et \cos(\theta) = \frac{\bm g_u(\bm v, \bm w)}{\sqrt{\bm g_u(\bm v, \bm v)} \sqrt{\bm g_u(\bm w, \bm w)}}.
 \]
 Ce qui nous permet de calculer la longueur d'une courbe $\alpha : [a,b] \to M$ de classe $C^1$ tracée dans l'image d'une paramétrisation $\psi : \Omega \to M$. La représentation de la courbe $\alpha$ dans la carte $\Omega$ s'écrit
 \[
 \underline \alpha(t) = \psi^{-1}(\alpha(t)) = (u_1, \ldots, u_m) \in \Omega, \quad t \in [a,b]
 \]
-Et donc le vecteur vitesse de $\alpha$ est donnée par
+Et donc le vecteur vitesse de $\alpha$ est donné par
 \[
-\dot \alpha(t) = \frac{\d}{\d t} \psi(\underline \alpha(t) = \sum_{i=1}^m \frac{\partial \psi}{\partial u_i} \frac{\d u_i}{\d t} = \sum_{i=1}^m \dot u_i(t) \bm b_i(u) 
+\dot \alpha(t) = \frac{\dd}{\dd t} \psi(\underline \alpha(t)) = \sum_{i=1}^m \frac{\partial \psi}{\partial u_i} \frac{\dd u_i}{\dd t} = \sum_{i=1}^m \dot u_i(t) \bm b_i(u) 
 \]
 et la longueur de $\alpha$ est finalement donnée par 
 \[
-\ell(\alpha) = \int_a^b \norme{\dot \alpha(t)} \idt = \int_a^b \sqrt{\bm g_{u(t)} (\dot u_i(t), \dot u_i(t))} \idt
+\ell(\alpha) = \int_a^b \norme{\dot \alpha(t)} \idt = \int_a^b \sqrt{\bm g_{u(t)} (\dot u(t), \dot u(t))} \idt
 \]
-De plus on sait que $\dt s = \norme{\dot \alpha(t)}$, alors on a
+De plus, en notant $\alpha = (x_1, \ldots, x_n)$, on sait que $\dt s = \norme{\dot \alpha(t)}$, alors on a
 \[
-\d s^2 = \sum_{i=1}^n \d x_i^2 = \sum_{i,j}^m g_{ij} \d {u_i} \d {u_j}
+\dd s^2 = \sum_{i=1}^n \dd x_i^2 = \sum_{i,j=1}^m g_{ij} \dd {u_i} \dd {u_j}
 \]
-Il suffit alors de calculer les $\d x_i = \sum_{j=1}^m \frac{\partial x_i}{\partial u_j} \d u_j$ pour trouver les coefficients $g_{ij}$ du tenseur métrique.
+Il suffit alors de calculer les $\dd x_i = \sum_{j=1}^m \frac{\partial x_i}{\partial u_j} \dd u_j$ pour trouver les coefficients $g_{ij}$ du tenseur métrique.
 
-\section{Sur les isométrie entre sous-variétés paramétrées}
+\subsection{Sur les isométries entre sous-variétés paramétrées}
 
 
-\begin{theoreme}
-	Soient $\psi_1 : \Omega_1 \to M_1$ et $\psi_2 : \Omega_2 \to M_2$ deux sous-variétés paramétrées de classe $C^1$. Alors il existe	une isométrie intrinsèque $f : M_1 \to M_2$ si et seulement s'il existe une difféomorphisme $h : \Omega_1 \to \Omega_2$ tel que
+\begin{theoreme}[Isométries et tenseurs métriques] \label{thm: Isométries et tenseurs métriques}
+	Soient $\psi_1 : \Omega_1 \to M_1$ et $\psi_2 : \Omega_2 \to M_2$ deux paramétrisations globales de classe $C^1$, c'est-à-dire $M_i = \psi_i(\Omega_i)$ pour $i = 1,2$. Alors il existe	une isométrie intrinsèque $f : M_1 \to M_2$ si et seulement s'il existe un difféomorphisme $h : \Omega_1 \to \Omega_2$ tel que, pour tout $u \in \Omega_1$,
 	\[
-	\bm G_1 = D h^\top \bm G_2 Dh,
+	\bm G_1(u) = \D h(u)^\top \bm G_2(h(u)) \D h(u),
 	\]
-	où $\bm G_i$ est le tenseur métrique de $\psi_i$ et $Dh$ est la matrice jacobienne du difféomorphisme $h$.
+	où $\bm G_i$ est le tenseur métrique de $\psi_i$ et $\D h$ est la matrice jacobienne du difféomorphisme $h$.
 \end{theoreme}
 
 \prf{
 \begin{enumerate}
-	\item[$\implies:$] Supposons qu'il existe une isométrie intrinsèque $f : M_1 \to M_2$ et on remarque que $f \circ \psi_1 : \Omega_1 \to M_2$ est une paramétrisation de $M_2$. De plus par le \autoref{thm: Condition nécessaire et suffisante pour les isométries}, on sait que $f$ est une isométrie si et seulement si
+	\item[$\implies:$] Supposons qu'il existe une isométrie intrinsèque $f : M_1 \to M_2$ et on remarque que $f \circ \psi_1 : \Omega_1 \to M_2$ est une paramétrisation de $M_2$. De plus par le \autoref{thm: Caractérisation des isométries intrinsèques}, on sait que $f$ est une isométrie si et seulement si
 	\[
-	\langle \d f_p(\bm v), \d f_p(\bm w) \rangle = \langle \bm v, \bm  w \rangle
+	\langle \dd f_p(\bm v), \dd f_p(\bm w) \rangle = \langle \bm v, \bm  w \rangle
 	\]
+	pour tout $p \in M_1$ et $\bm v, \bm w \in T_pM_1$. Ceci implique que pour tout $u \in \Omega_1$, les coefficients du tenseur métrique de $\psi_1$ vérifient
+	\begin{align*}
+		g_{ij}(u) &= \langle \dd (\psi_1)_u(\bm e_i), \dd (\psi_1)_u (\bm e_j) \rangle \\ &= \langle \dd f_{\psi_1(u)} (\dd (\psi_1)_u(\bm e_i)), \dd f_{\psi_1(u)}(\dd (\psi_1)_u(\bm e_j)) \rangle  \\ &= \langle \dd (f \circ \psi_1)_u (\bm e_i), \dd(f \circ \psi_1)_u (\bm e_j) \rangle 
+	\end{align*}
+	où $\bm e_1, \ldots, \bm e_m$ est la base canonique de $\Rm$. Ce qui, matriciellement, se récrit
+	\[
+	\bm G_1(u) = \D \psi_1(u)^\top \D \psi_1(u) = \D(f \circ \psi_1)(u)^\top \D(f \circ \psi_1)(u)
+	\]
+	On considère désormais l'application $h : \Omega_1 \to \Omega_2$ définie par $h = \psi_2^{-1} \circ f \circ \psi_1$. Cette application est un difféomorphisme de $\Omega_1$ vers $\Omega_2$. De plus on a $\psi_2 \circ h = f \circ \psi_1$, par conséquent
+	\begin{align*}
+		\bm G_1(u) &= \D(\psi_2 \circ h)(u)^\top \D(\psi_2 \circ h)(u) \\ &= \D h(u)^\top \D \psi_2(h(u))^\top \D \psi_2(h(u)) \D h(u) \\ &= \D h(u)^\top \bm G_2(h(u)) \D h(u)
+	\end{align*}
+	
+	\item[$\impliedby:$] Inversement, supposons qu'il existe un difféomorphisme $h: \Omega_1 \to \Omega_2$ tel que la condition
+	\[
+	\bm G_1(u) = \D h(u)^\top \bm G_2(h(u)) \D h(u)
+	\]
+	soit vérifiée. Alors on définit $f : M_1 \to M_2$ par $f = \psi_2 \circ h \circ \psi_1^{-1} : M_1 \to M_2$. Le calcul précédent, lu à l'envers, montre que $\langle \dd f_p(\bm v), \dd f_p(\bm w) \rangle = \langle \bm v, \bm w \rangle$ pour tout $p \in M_1$ et $\bm v, \bm w \in T_pM_1$, et donc en particulier $\norme{\dd f_p(\bm v)} = \norme{\bm v}$. Par le \autoref{thm: Caractérisation des isométries intrinsèques}, $f$ est une isométrie de $M_1$ vers $M_2$.
 \end{enumerate}
 }
 
+\begin{corollaire}[Paramétrisations de même tenseur métrique] \label{cor: Paramétrisations de même tenseur métrique}
+	Si les deux sous-variétés paramétrées de classe $C^1$ $\psi_1 : \Omega \to M_1$ et $\psi_2 : \Omega \to M_2$, avec même domaine de paramétrisation $\Omega \subset \Rm$, ont le même tenseur métrique, alors elles sont isométriques.
+\end{corollaire}
+
+\prf{Ce corollaire correspond au cas où $h : \Omega \to \Omega$ est l'identité dans le \autoref{thm: Isométries et tenseurs métriques}.}
+
+\begin{corollaire}[Deux paramétrisations d'une même sous-variété] \label{cor: Deux paramétrisations d'une même sous-variété}
+	Si $\psi_1 : \Omega_1 \to M$ et $\psi_2 : \Omega_2 \to M$ sont deux paramétrisations de la même sous-variété $M$, alors il existe un difféomorphisme $h : \Omega_1 \to \Omega_2$ tel que $\bm G_1(u) = \D h(u)^\top \bm G_2(h(u)) \D h(u)$ pour tout $u \in \Omega_1$.
+\end{corollaire}
+
+\prf{Ce corollaire correspond au cas où $f$ est l'identité dans le \autoref{thm: Isométries et tenseurs métriques}.}
+
+\section{Intégration sur une sous-variété}
+
+\begin{definition}[Volume d'une sous-variété] \label{def: Volume d'une sous-variété}
+	Si $M \subset \Rn$ est une sous-variété de dimension $m$ et $\psi : \Omega \to M$ est une paramétrisation régulière globale de classe $C^1$, alors l'intégrale
+	\[
+	\Vol_m(M) \coloneqq \int_{\Omega} \sqrt{\det \bm G(u)} \du
+	\]
+	s'appelle le \textbf{volume $m$-dimensionnel de la variété}\index{volume d'une sous-variété} $M$.
+\end{definition}
+
+\begin{remarque}[Aire et longueur] \label{rmq: Aire et longueur}
+	Lorsque $M$ est une surface, c'est-à-dire $m = 2$, on note $\Vol_2(M) = \aire(M)$ et on dit que c'est l'\textbf{aire}\index{aire d'une surface} de $M$. Lorsque $m = 1$, $\Vol_1(M)$ n'est rien d'autre que la longueur de la courbe $M$.
+\end{remarque}
+
+
+\begin{proposition}[Indépendance du volume vis-à-vis de la paramétrisation] \label{prop: Indépendance du volume vis-à-vis de la paramétrisation}
+	Soient $\psi_1 : \Omega_1 \to M$ et $\psi_2 : \Omega_2 \to M$ deux paramétrisations régulières globales de classe $C^1$ d'une même sous-variété $M \subset \Rn$ de dimension $m$, alors
+	\[
+	\int_{\Omega_1} \sqrt{\det \bm G_1(u)} \du  = \int_{\Omega_2} \sqrt{\det \bm G_2(u)} \du
+	\]
+\end{proposition}
+
+\prf{On applique le \autoref{thm: Isométries et tenseurs métriques} avec $M_1 = M_2 = M$ et $f = \mathrm{Id}$ : le difféomorphisme $h = \psi_2^{-1} \circ \psi_1 : \Omega_1 \to \Omega_2$ vérifie
+	\[
+	\bm G_1(u) = \D h(u)^\top \bm G_2(h(u)) \D h(u)
+	\]
+	pour tout $u \in \Omega_1$. En prenant le déterminant, on obtient $\det \bm G_1(u) = (\det \D h(u))^2 \det \bm G_2(h(u))$, et donc
+	\[
+	\sqrt{\det \bm G_1(u)} = |\det \D h(u)| \sqrt{\det \bm G_2(h(u))}.
+	\]
+	Par la formule du changement de variables $v = h(u)$, on conclut que
+	\[
+	\int_{\Omega_1} \sqrt{\det \bm G_1(u)} \du = \int_{\Omega_1} \sqrt{\det \bm G_2(h(u))}\, |\det \D h(u)| \du = \int_{\Omega_2} \sqrt{\det \bm G_2(v)} \, \mathrm dv.
+	\]
+}
+
+\begin{exemple}[Aire d'un graphe] \label{ex: Aire d'un graphe}
+	Si $S$ est le graphe de la fonction $f : \Omega \to \R$, alors par l'\autoref{ex: Tenseur métrique d'un graphe},
+	\[
+	\aire(S) = \iint_\Omega \sqrt{1 + f_x^2 + f_y^2} \, \mathrm dx \, \mathrm dy.
+	\]
+\end{exemple}
+
+\begin{exemple}[Aire de la sphère] \label{ex: Aire de la sphère}
+	La paramétrisation par longitude et latitude de la sphère $S_a \subset \R^3$ de rayon $a$ admet $\Omega = [0, 2\pi] \times [-\frac\pi2, \frac\pi2]$ comme domaine de paramétrisation et, par \eqref{eq: Tenseur métrique de la sphère}, on a $\sqrt{\det \bm G(u,v)} = a^2 \cos(v)$. L'aire de cette sphère est donc
+	\[
+	\aire(S_a) = \int_{v = -\frac\pi2}^{\frac\pi2} \int_{u=0}^{2\pi} a^2 \cos(v) \du \, \mathrm dv = 4 \pi a^2.
+	\]
+\end{exemple}
+
+\begin{definition}[Intégrale d'une fonction sur une sous-variété] \label{def: Intégrale d'une fonction sur une sous-variété}
+Plus généralement, si $\psi : \Omega \to M \subset \Rn$ est une paramétrisation régulière globale de classe $C^1$ d'une sous-variété $M$ et $\rho: M \to \R$ est une fonction continue, alors l'\textbf{intégrale de la fonction}\index{integrale@intégrale!sur une sous-variété} $\rho$ sur $M$ est définie par
+\[
+\int_M \rho(\bm x) \dd \bm x \coloneqq \int_\Omega (\rho \circ \psi)(u) \sqrt{\det \bm G(u)} \du
+\]	
+\end{definition}
+
+Nous pouvons aussi considérer le cas des fonctions à valeurs vectorielles. Par exemple, le \textbf{centre de gravité}\index{centre de gravité} de la variété $M$ (pour une distribution de masse homogène) est le point $C \in \Rn$ défini par
+\[
+C = \frac{1}{\Vol(M)} \int_M \bm x \dd \bm x = \frac{1}{\Vol(M)} \int_\Omega \psi(u) \sqrt{\det \bm G(u)} \du.
+\]
