@@ -1,40 +1,43 @@
-%==============================
+%=====================================================
 %	Importation des packages
-%==============================
-% --- Encodage & langue ---
+%=====================================================
+
+% --- Encodage et langue ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[french]{babel}
 
-% --- Maths ---
+% --- Mathématiques ---
 \usepackage{amsmath, amssymb, amsthm, amsfonts, mathtools}
 \usepackage{bm}
-\usepackage{stmaryrd}
+\usepackage{stmaryrd}               % \llbracket, \rrbracket
 \pdfmapfile{+esint.map}
-\usepackage{esint}
-\usepackage{bbm}
+\usepackage{esint}                  % intégrales curvilignes (\oint, ...)
+\usepackage{bbm}                    % \mathbbm{1} (indicatrice)
+\usepackage[mathcal]{eucal}         % \mathcal arrondi
+
+% --- Couleurs ---
+\usepackage{xcolor}
+\definecolor{principale}{HTML}{000066}  % bleu marine : titres, encadrés, étiquettes
+\definecolor{accent}{HTML}{C0501A}      % orange brûlé : liens cliquables
+\colorlet{bordeaux}{principale}         % ancien nom, encore utilisé dans certains chapitres
 
 % --- Mise en page ---
-\usepackage{xcolor} %couleur pero
-\definecolor{bordeaux}{RGB}{156,0,0}
+\usepackage[margin=1in]{geometry}   % marges
+\usepackage{fancyhdr}               % en-têtes et pieds de page
+\usepackage{titlesec}               % format des chapitres et sections
+\usepackage{enumitem}               % listes
+\usepackage{float}                  % figures placées avec [H]
+\usepackage{caption}                % légendes
+\usepackage{footnote}               % notes de bas de page
 
-\usepackage[margin=1in]{geometry} %marges
-\usepackage[colorlinks=true, linkcolor=bordeaux, urlcolor=bordeaux, citecolor=bordeaux]{hyperref} %gestion de lien cliquable
+% --- Figures et encadrés ---
+\usepackage{graphicx}               % images
+\usepackage{tikz-cd}                % diagrammes commutatifs
+\usepackage[most]{tcolorbox}        % encadrés des théorèmes
 
+% --- Notes de cours ---
+\usepackage{todonotes}              % marqueurs « Cours n° ... » dans la marge
 
-\usepackage{graphicx} %images
-\usepackage{todonotes} %lecture note
-\usepackage{fancyhdr} %en-tête
-\usepackage{titlesec} %format section
-
-\usepackage{tikz-cd} %diagramme commutatif
-\usepackage[most]{tcolorbox} %colorbox pour les théorèmes et définitions
-\usepackage{float} %positionnement des figure avec [H]
-\usepackage{footnote} %note en bas de page
-\usepackage{caption} %légende une figure
-\usepackage{enumitem}
-
-
-
-
-
+% --- Liens cliquables (chargé en dernier) ---
+\usepackage[colorlinks=true, linkcolor=accent, urlcolor=accent, citecolor=accent]{hyperref}

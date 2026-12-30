@@ -1,55 +1,50 @@
-\begin{titlepage}	
-	\thispagestyle{empty}
-	\vspace*{-2.5cm}
-	\mdseries{
-		
-		\begin{center}
-			\includegraphics[width=0.35\textwidth]{"../shared/images/logo-epfl.png"}
-			
-			{\Large
-				\textsc{École Polytechnique Fédérale de Lausanne }}\\
-			\rule{11cm}{1pt}
-			
-			
-			\vfill
-			
-			{\fontsize{25}{25} \selectfont \bfseries
-				\matiere}\\
-			\vspace*{0.5cm}
-			{\Large \identification}
-			
-			
-			\vspace{3cm} 
-			
-			{\small
-				Note de  
-			}
-			
-			{\large
-				\vspace*{0.3cm}
-				Anthony Gabino
-			}
-		\end{center}
-		\vspace{1.5cm}
-		\begin{tabular}{@{}ll}
-			\small
-			Professeur : 
-			\normalsize
-			\quad \nomprof & \hspace{3.1cm}%..............................\\[0.1cm]
-		\end{tabular}
-		
-		\vspace*{1.0truecm}
-		\begin{center}
-			\rule{3cm}{1pt}
-			\vspace*{0.5cm}
-			
-			\small
-			Dernière mise à jour \today\\
-			Bachelor Mathématique\\
-			Lausanne
-		\end{center} 
-		\vspace{2cm}
-		
-		\clearpage
-	}
+\begin{titlepage}
+\providecommand{\HRule}{\rule{\linewidth}{0.5mm}} % ligne horizontale (épaisseur réglable ici)
+
+\centering % centre tout le contenu de la page
+
+%----------------------------------------------------------------------------------------
+%   EN-TÊTE
+%----------------------------------------------------------------------------------------
+
+\vspace*{3cm}
+\textsc{\LARGE École polytechnique fédérale de Lausanne}\\[1.5cm]
+\textsc{\Large Notes de cours}\\[0.5cm]
+\textsc{\large \identification}\\[0.5cm]
+
+%----------------------------------------------------------------------------------------
+%   TITRE
+%----------------------------------------------------------------------------------------
+
+\HRule \\[0.4cm] % ligne au-dessus et en dessous du titre
+{ \huge \bfseries \matiere \par}
+\vspace{0.4cm}
+\HRule \\[1.5cm]
+
+%----------------------------------------------------------------------------------------
+%   AUTEUR ET PROFESSEUR
+%----------------------------------------------------------------------------------------
+
+\begin{minipage}[t]{0.4\textwidth}
+\begin{flushleft} \large
+\emph{Auteur :}\\
+Anthony \textsc{Gabino}
+\end{flushleft}
+\end{minipage}
+~
+\begin{minipage}[t]{0.4\textwidth}
+\begin{flushright} \large
+\emph{Professeur :} \\
+\nomprof
+\end{flushright}
+\end{minipage}
+
+%----------------------------------------------------------------------------------------
+%   LOGO
+%----------------------------------------------------------------------------------------
+
+\vfill % pousse le logo en bas de la page
+\includegraphics[width=0.4\linewidth]{"../shared/images/logo-epfl.png"}\\[1cm]
+{\small Dernière mise à jour -- \today}
+
 \end{titlepage}

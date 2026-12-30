@@ -1,15 +1,17 @@
-%importation des packages utilisés
-\input{../shared/packages}
+%=====================================================
+%	Préambule commun à tous les cours
+%=====================================================
 
-%importation des commandes personnelles
-\input{../shared/commands}
+\input{../shared/packages}   % packages et couleurs
+\input{../shared/commands}   % commandes personnelles
 
-%===================================
-%	Implémentation des lectures
-%===================================
+
+%=====================================================
+%	Marqueurs de cours (todonotes)
+%=====================================================
 \setlength{\marginparwidth}{2cm}
+\setuptodonotes{noline, color=principale!20, size=\tiny}
 
-\setuptodonotes{noline, color=bordeaux!20, size=\tiny}
 \makeatletter
 \@todonotes@SetTodoListName{Cours}
 \makeatother
@@ -17,24 +19,22 @@
 \newcounter{lecture}
 
 
-%========================================
-%	Implémentation des environnements
-%========================================
+%=====================================================
+%	Environnements (théorèmes, définitions, ...)
+%=====================================================
 
-%création de l'environnements pour les définitions
+% --- Style des définitions : titre en gras et en couleur ---
 \newtheoremstyle{coloreddef}
-{\topsep}                 % espace au-dessus
-{\topsep}                 % espace en dessous
-{\normalfont}             % police du corps (inchangée)
-{0pt}                     % indentation
-{\bfseries\color{bordeaux!85}} % police du titre : gras + couleur
-{.}                       % ponctuation après le titre
-{5pt plus 1pt minus 1pt}  % espace après le titre
-{}                        % spécification du titre (défaut)
+{\topsep}                          % espace au-dessus
+{\topsep}                          % espace en dessous
+{\normalfont}                      % police du corps
+{0pt}                              % indentation
+{\bfseries\color{principale!85}}   % police du titre
+{.}                                % ponctuation après le titre
+{5pt plus 1pt minus 1pt}           % espace après le titre
+{}                                 % spécification du titre (défaut)
 
-
-
-%déclaration des environnements
+% --- Déclaration (compteur commun : theoreme) ---
 \theoremstyle{plain}
 \newtheorem{theoreme}{Théorème}[chapter]
 \newtheorem{lemme}[theoreme]{Lemme}
@@ -43,21 +43,18 @@
 \theoremstyle{coloreddef}
 \newtheorem{definition}[theoreme]{Définition}
 
-
 \theoremstyle{definition}
-
 \newtheorem{exemple}[theoreme]{Exemple}
 \newtheorem{remarque}[theoreme]{Remarque}
 \newtheorem{corollaire}[theoreme]{Corollaire}
 
-%box pour les théorèmes et définitions
+% --- Encadré des théorèmes ---
 \tcolorboxenvironment{theoreme}{
-	enhanced, colback=bordeaux!3, colframe=bordeaux, arc=0pt, boxrule=0.8pt,leftrule=3pt, before skip=10pt, after skip=10pt
+	enhanced, colback=principale!3, colframe=principale, arc=0pt,
+	boxrule=0.8pt, leftrule=3pt, before skip=10pt, after skip=10pt
 }
 
-
-
-%définition des noms pour les autoref
+% --- Noms affichés par \autoref ---
 \newcommand{\theoremeautorefname}{Théorème}
 \newcommand{\lemmeautorefname}{Lemme}
 \newcommand{\definitionautorefname}{Définition}
@@ -66,39 +63,37 @@
 \newcommand{\propositionautorefname}{Proposition}
 \newcommand{\corollaireautorefname}{Corollaire}
 
-%=====================================
-%	  Mise en page et structure
-%=====================================
 
-%profodeur de la table des matières
+%=====================================================
+%	Mise en page
+%=====================================================
+
+% --- Table des matières : chapitres et sections ---
 \setcounter{tocdepth}{1}
 
-
+% --- En-têtes et pieds de page ---
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\chaptermark}[1]{\markboth{Chapitre \thechapter.\ #1}{}}
 \renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
-\fancyhead[LE]{\textsc{\leftmark}}
-\fancyhead[RO]{\textsc{\rightmark}}
-
-
-\fancyfoot[LE]{\thepage}  % Left Even  → page de gauche
-\fancyfoot[RO]{\thepage}  % Right Odd  → page de droite
-
+\fancyhead[LE]{\textsc{\leftmark}}    % page de gauche : chapitre
+\fancyhead[RO]{\textsc{\rightmark}}   % page de droite : section
+\fancyfoot[LE,RO]{\thepage}           % numéro côté extérieur
 \renewcommand{\headrulewidth}{0pt}
 
-%configuration de l'indentation des listes
+% --- Listes ---
 \setlist{leftmargin=1.5\leftmargini}
 \setlist[enumerate,1]{before=\leavevmode}
 
-%configuration de la numérotaion des équations
+% --- Numérotation des équations ---
 \numberwithin{equation}{section}
 
-%=====================================
-%	   Chapitres et Sections
-%=====================================
 
-%configuration des chapitres
+%=====================================================
+%	Chapitres et sections
+%=====================================================
+
+% --- Chapitres ---
 \titleformat{\chapter}[display]
 {\normalfont\raggedleft}
 {\scshape\Large\chaptertitlename\ \thechapter}
@@ -107,23 +102,20 @@
 [\vspace{0.5em}\hrule height 1pt]
 
 \titlespacing*{\chapter}
-{0pt}   % retrait gauche
-{-10pt} % espace AVANT le titre (c'est ce qu'on veut réduire)
-{40pt}  % espace APRÈS le titre
+{0pt}    % retrait à gauche
+{-10pt}  % espace avant le titre
+{40pt}   % espace après le titre
 
-
-%configuration des sections et sous-sections
-\titleformat{\section}[block]   % format "block"
-{\centering\large\bfseries}     % centrage + taille + gras
-{\thesection}                 % numéro de la sous-section
-{1em}                            % espace entre numéro et texte
+% --- Sections ---
+\titleformat{\section}[block]
+{\centering\large\bfseries}
+{\thesection}
+{1em}
 {}
 
+% --- Sous-sections ---
 \titleformat{\subsection}[block]
 {\large\bfseries}
 {\thesubsection}
 {1em}
-{}  
-
-
-
+{}
