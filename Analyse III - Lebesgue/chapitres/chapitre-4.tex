@@ -477,5 +477,174 @@ est un isomorphisme d'espaces de Hilbert.
 	\begin{align*}
 	u(t,x) - u_0(x) &= \sum_{|n| \leqslant \sqrt t^{-1}}\widehat{u_0}(n) \big[ e^{-4 \pi^2 k n^2 t} - 1 \big] e^{2 \pi i nx} + \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} - \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{2 \pi i nx} \\ &=: I_1 + I_2 + I_3
 	\end{align*}
+	
+	En vue de la \autoref{prop: Régularité et décroissance des coefficients de Fourier}, on a $|\widehat{u_0}(n)| \leqslant \frac1{2 \pi |n|} |\widehat{u'_0}(n)|$. Ainsi ;
+	\begin{enumerate}
+		\item Pour $I_1$ on a
+		\[
+		\left|\sum_{|n| \leqslant \sqrt t^{-1}}\widehat{u_0}(n) \big[ e^{-4 \pi^2 k n^2 t} - 1 \big] e^{2 \pi i nx} \right| \leqslant C \sum_{|n| \leqslant \sqrt t^{-1}} |n|^{-1} |e^{-4 \pi^2 k n^2 t} - 1| |\widehat{u'_0}(n)|
+		\]
+		Ensuite on observe que $\lim_{t \to 0^+} \sum_{|n| \leqslant \sqrt t^{-1}} |n|^{-1} |e^{-4 \pi^2 k n^2 t} - 1| |\widehat{u'_0}(n)| = 0$.
+		\item Pour $I_2$ on a
+		\begin{align*}
+			\Bigg| \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} \Bigg|
+			&\leqslant \sum_{|n| > \sqrt t^{-1}} |n|^{-1} e^{-4 \pi^2 k n^2 t} \big|\widehat{u_0'}(n)\big| \\
+			&\leqslant \sup_{|n| > \sqrt t^{-1}} \big|\widehat{u_0'}(n)\big| \sum_{|n| > \sqrt t^{-1}} |n|^{-1} e^{-4 \pi^2 k n^2 t}
+		\end{align*}
+		Ensuite on utilise que $\sup_{t > 0} \sum_{|n| > \sqrt t^{-1}} |n|^{-1} e^{-4 \pi^2 k n^2 t} < + \infty$. Il suit que
+		\[
+		\lim_{t \to 0^+} \Bigg| \sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{-4 \pi^2 k n^2 t} e^{2 \pi i nx} \Bigg| = 0.
+		\]
+		
+		\item Pour $I_3$ on a
+		\[
+		\sum_{|n| > \sqrt t^{-1}} \widehat{u_0}(n) e^{2 \pi i nx} = u_0(x) - \sum_{|n| \leqslant \sqrt t^{-1}} \widehat{u_0}(n) e^{2 \pi i nx}.
+		\]
+		D'après le \autoref{thm: Convergence de la série de Fourier pour les fonctions C1} on a
+		\[
+		\lim_{t \to 0^+} \Bigg[ u_0(x) - \sum_{|n| \leqslant \sqrt t^{-1}} \widehat{u_0}(n) e^{2 \pi i nx} \Bigg] = 0.
+		\]
+	\end{enumerate}
 }
 
+\begin{proposition}[Unicité de la solution de l'équation de la chaleur] \label{prop: Unicité de la solution de l'équation de la chaleur}
+	Sous les hypothèses du \autoref{thm: Solution de l'équation de la chaleur}, il existe une solution unique du problème de Cauchy avec les propriétés de $u$.
+\end{proposition}
+
+\prf{Supposons que $0 < t_1 < t_2 < + \infty$, multiplions l'équation par $u$, et prenons l'intégrale sur $[t_1, t_2] \times \To$. On voit que
+	\[
+	\int_{t_1}^{t_2} \int_{\To} u_t u \dx \idt = \frac12 \int_{t_1}^{t_2} \frac{\mathrm d}{\mathrm dt} \left( \int_{\To} u^2 \dx \right) \idt = \frac12 \int_{\To} u^2(t_2, x) \dx - \frac12 \int_{\To} u^2(t_1, x) \dx.
+	\]
+	Par contre, si on utilise l'équation et une intégration par parties, on déduit que
+	\[
+	\int_{t_1}^{t_2} \int_{\To} u_t u \dx \idt = \int_{t_1}^{t_2} \int_{\To} k u_{xx} u \dx \idt = - \int_{t_1}^{t_2} \int_{\To} k u_x^2 \dx \idt \leqslant 0.
+	\]
+	On conclut que la fonction
+	\[
+	t \longmapsto \int_{\To} u^2(t,x) \dx
+	\]
+	est décroissante et continue sur $]0, \infty[$. Si $u, v$ sont deux solutions comme dans le \autoref{thm: Solution de l'équation de la chaleur}, alors leur différence $u - v$ satisfait l'équation avec donnée initiale $u_0 = 0$, et ce qui précède implique que
+	\[
+	u - v = 0
+	\]
+	sur $[0, \infty[ \times \To$.
+}
+
+\begin{corollaire}[Comportement asymptotique de la solution de l'équation de la chaleur] \label{cor: Comportement asymptotique de la solution de l'équation de la chaleur}
+	Soit $u = u(t,x)$ la solution décrite dans le \autoref{thm: Solution de l'équation de la chaleur}. Alors on a la relation asymptotique
+	\[
+	\lim_{t \to + \infty} u(t,x) = \widehat{u_0}(0) = \int_0^1 u_0(y) \dy, \quad \forall x \in \To.
+	\]
+	En fait, on a
+	\[
+	\big| u(t,x) - \widehat{u_0}(0) \big| \leqslant C(k) \nf{u_0}1 e^{-4 \pi k t},
+	\]
+	pour une constante $C(k) > 0$, pourvu que $t > 1$.
+\end{corollaire}
+
+
+\section{La transformé de Fourier sur $\R$.}
+
+
+\subsection{Définition et propriétés basiques pour la transformé de Fourier sur $\R$}
+
+\begin{definition}
+	Soit $f \in L^1(\R)$, on définit sa transformé de Fourier par
+	\[
+	\hat f(x) = \int_{\R} f(y) e^{-2 \pi i y x} \dy
+	\]
+	Cette intégrale converge parce que $|f(y) e^{-2 \pi i y x}| = |f(y)|$, et donc la fonction $x \mapsto f(y) e^{-2 \pi i y x}$ est intégrable.
+\end{definition}
+
+\begin{proposition}
+	Si $f \in L^1(\R)$, alors
+	\[
+	\hat f \in C_0(\R) \coloneqq \{g \in C^0(\R) \mid \lim_{x \to \infty} |g(x)| = 0\}.
+	\]
+	En plus on a l'inégalité
+	\[
+	\nfi{\hat f} \leqslant \nfu f
+	\]
+\end{proposition}
+
+\prf{On commence avec l'inégalité de l'énoncé. Or on a
+	\[
+	\left| \int_{\R} f(y) e^{-2 \pi i y x} \dy \right| \leqslant \int_\R |f(y)| \dy = \nfu f
+	\]
+	et l'inégalité suit. Quant au fait que $\hat f \i C^0(\R)$, on considère la différence
+	\[
+	\hat f(x + h) -  \hat f(x) = \int_\R f(y)[ e^{-2 \pi i y (x + h)} - e^{-2 \pi i y x}] \dy,
+	\]
+	évidemment l'on a que
+	\[
+	\lim_{h \to 0} f(y)[ e^{-2 \pi i y (x + h)} - e^{-2 \pi i y x}] = 0 \, \mathrm{p.p}
+	\]
+	et de plus on a la borne supérieure
+	\[
+	|f(y)[ e^{-2 \pi i y (x + h)} - e^{-2 \pi i y x}]| \leqslant 2 f(y)|
+	\]
+	Le théorème de convergence dominée implique que
+	\[
+	\lim_{h \to 0} \hat f(x + h) -  \hat f(x) = 0
+	\]
+	Donc $\hat f \in C^0(\R)$.
+	
+	Soit $\varepsilon > 0$, par densité de $C_0^\infty \subset L^1(\R)$, il existe $g \in C^\infty_0(\R)$ telle que
+	\[
+	\nfu{f - g} < \frac\varepsilon2
+	\]
+	Et donc par l'inégalité montré, il suit que
+	\[
+	\nfi{\hat f - \hat g} \leqslant \nfu{f -g} < \frac\varepsilon2
+	\]
+	Enfin, par intégration par partie, on remarque
+	\[
+	\hat g(x) = \frac1{2 \pi i x} \int_\R g'(x) e^{-2 \pi i y x} \dy, \qquad x \neq 0
+	\]
+	ce qui entraîne que
+	\[
+	|\hat g(x)| < \frac\varepsilon2
+	\]
+	pour $|x|$ suffisamment grand. Il suit que
+	\[
+	|\hat f(x)| \leqslant |\hat f(x) - \hat g(x)| + |\hat g(x)| < \varepsilon
+	\] 
+	pour $|x|$ suffisamment grand, ce qui implique que $\lim_{|x| \to \infty} |\hat f(x)| = 0$.
+}
+
+\begin{remarque}
+	Malheureusement, on a $L^2(\R) \not \subset L^1(\R)$ contrairement au tore, et en fait si $f \in L^2(\R)$, il n'est même pas clair que
+	\[
+	\int_\R f(y) e^{-2 \pi i x y} \dy 
+	\]
+	converge.
+\end{remarque}
+
+\subsection{Un espace auxiliaire important : $\mathcal S(\R)$}
+
+\begin{definition}
+	On appelle l'espace des \textbf{fonctions de Schwartz} sur $\R$, noté par $\mathcal S(\R)$, l'ensemble de toutes les fonctions $f : \R \to \C$ telle que
+	\[
+	\sup_{x \in \R} (1 + |x|) |f^{(k)}(x)| < \infty
+	\]
+	pour tout $k, N \in \N$.
+\end{definition}
+
+\begin{remarque}
+	Il est facile de voir que $\mathcal S(\R) \subset L^1(\R)$, en effet
+	\[
+	\nfu f \leqslant \nfu{(1 + x^2)^{-1}} \nfi{(1 + x^2) f(x)} < \infty
+	\]
+	pour vu que $f \in \mathcal S(\R)$.
+\end{remarque}
+
+\begin{proposition}
+	Si $f \in \mathcal S(\R)$, alors $\hat f \in \mathcal S(\R)$.
+\end{proposition}
+
+\prf{On vérifie immédiatement que
+	\[
+	\hat f^{(k)}(x) = \mathcal F((-2 \pi iy)^k f)(x)
+	\]
+	où on note par $\mathcal F$ la transformé de Fourier.
+}
