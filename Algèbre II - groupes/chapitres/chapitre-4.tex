@@ -53,17 +53,17 @@
 	\end{enumerate}
 }
 
-\section{Suite sous-normale et suite de composition}
-\begin{definition}[Suite sous-normale et suite de composition] \label{def: Suite sous-normale et suite de composition}
-	Une \textbf{suite sous-normale}\index{suite!sous-normale} de \textbf{longueur} $k$ d'un groupe $G$ est une collection de sous-groupes
+\section{Suite de composition et suite de Jordan-Hölder}
+\begin{definition}[Suite de composition et suite de Jordan-Hölder] \label{def: Suite de composition et suite de Jordan-Hölder}
+	Une \textbf{suite de composition}\index{suite!de composition} de \textbf{longueur} $k$ d'un groupe $G$ est une collection de sous-groupes
 	\[
-	1 = G_0 \trianglelefteq G_1 \trianglelefteq \ldots \trianglelefteq G_{k-1} \trianglelefteq G_k = G
+	1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{k-1} \triangleleft G_k = G
 	\]
-	telle que $G_{i-1}$ est un sous-groupe normal de $G_i$. De plus si tous les quotients $G_1/G_0, \ldots, G_{k}/G_{k-1}$ sont des groupes simples, alors on dira que la suite sous-normale est une \textbf{suite de composition}\index{suite!de composition} de $G$.
+	telle que $G_{i-1}$ est un sous-groupe normal de $G_i$. De plus si tous les quotients $G_1/G_0, \ldots, G_{k}/G_{k-1}$ sont des groupes simples, alors on dira que la suite de composition est une \textbf{suite de Jordan-Hölder}\index{suite!de Jordan-Hölder} de $G$.
 \end{definition}
 
-\begin{proposition}[Existence d'une suite de composition] \label{prop: Existence d'une suite de composition}
-	Tout groupe fini possède une suite de composition.
+\begin{proposition}[Existence d'une suite de Jordan-Hölder] \label{prop: Existence d'une suite de Jordan-Hölder}
+	Tout groupe fini possède une suite de Jordan-Hölder.
 \end{proposition}
 
 \prf{On raisonne par récurrence sur $|G|$. On considère un sous-groupe normal maximal $H \trianglelefteq G$, qui existe puisque $G$ est fini. Alors on considère le morphisme de projection
@@ -74,15 +74,15 @@
 	\[
 	\pi^{-1}(A \triangleleft G/H)
 	\]
-	serait un sous-groupe normal de $G$ strictement contenu entre $H$ et $G$. Ce qui n'est pas possible, puisque $H$ est supposé maximal, donc on peut conclure que $G/H$ est simple. Ainsi par récurrence, $H$ possède une suite de composition, on rajoute alors $G$. Ce qui nous donne bien une suite de composition de $G$.
+	serait un sous-groupe normal de $G$ strictement contenu entre $H$ et $G$. Ce qui n'est pas possible, puisque $H$ est supposé maximal, donc on peut conclure que $G/H$ est simple. Ainsi par récurrence, $H$ possède une suite de Jordan-Hölder, on rajoute alors $G$. Ce qui nous donne bien une suite de Jordan-Hölder de $G$.
 }	
 
-\begin{proposition}[Suite de composition d'un sous-groupe normal] \label{prop: suite de composition d'un sous-groupe normal}
-	Si un groupe $G$ possède une suite de composition, alors pour tout $H \trianglelefteq G$ on peut former
+\begin{proposition}[Suite de Jordan-Hölder d'un sous-groupe normal] \label{prop: suite de Jordan-Hölder d'un sous-groupe normal}
+	Si un groupe $G$ possède une suite de Jordan-Hölder, alors pour tout $H \trianglelefteq G$ on peut former
 	\[
 	1 = H_0 \trianglelefteq H_1 \trianglelefteq \ldots \trianglelefteq H_{k-1} \trianglelefteq H_k = H
 	\]
-	où $H_i = H \cap G_i$. De plus si on enlève les redondances dans la suite ci-dessus, alors on obtient une suite de composition de $H$.
+	où $H_i = H \cap G_i$. De plus si on enlève les redondances dans la suite ci-dessus, alors on obtient une suite de Jordan-Hölder de $H$.
 \end{proposition}
 
 \prf{On commence par montrer que $H_{i-1}$ est un sous-groupe normal de $H_{i}$. Ainsi soit $g \in H_i$ et $h \in H_{i-1}$, alors
@@ -105,12 +105,12 @@
 	\]
 }
 
-\begin{proposition}[Suite de composition d'un quotient] \label{prop: suite de composition d'un quotient}
-	Si un groupe $G$ possède une suite de composition, alors pour tout $H \trianglelefteq G$, avec le groupe quotient correspondant $\bar G = G/H$, on peut former
+\begin{proposition}[Suite de Jordan-Hölder d'un quotient] \label{prop: suite de Jordan-Hölder d'un quotient}
+	Si un groupe $G$ possède une suite de Jordan-Hölder, alors pour tout $H \trianglelefteq G$, avec le groupe quotient correspondant $\bar G = G/H$, on peut former
 	\[
 	1 = \bar G_0 \trianglelefteq \bar G_1 \trianglelefteq \ldots \trianglelefteq \bar G_{k-1} \trianglelefteq \bar G_k = \bar G
 	\]
-	où $\bar G_i = H G_i/H$. De plus si on enlève les redondances dans la suite ci-dessus, alors on obtient une suite de composition de $\bar G$.
+	où $\bar G_i = H G_i/H$. De plus si on enlève les redondances dans la suite ci-dessus, alors on obtient une suite de Jordan-Hölder de $\bar G$.
 \end{proposition}
 
 \prf{On commence par montrer que $H G_{i-1}$ est normal dans $H G_i$. Ainsi soit $hg \in HG_i$ et $h'g' \in HG_{i-1}$, alors
@@ -145,23 +145,23 @@
 	Dans les deux cas, après une suppression des répétitions, les quotients restants sont simples.
 }
 
-\begin{proposition}[Suite de composition d'une extension] \label{prop: suite de composition d'une suite exacte courte}
+\begin{proposition}[Suite de Jordan-Hölder d'une extension] \label{prop: suite de Jordan-Hölder d'une suite exacte courte}
 	Si on suppose qu'on a une suite exacte courte
 	\[
 	1 \to K \to G \overset\pi\to L \to 1
 	\]
-	et que $K$ et $L$ possèdent des suites de composition
+	et que $K$ et $L$ possèdent des suites de Jordan-Hölder
 	\[
 	1 = K_0 \triangleleft K_1 \triangleleft \ldots \triangleleft K_{m-1} \triangleleft K_m = K \et 1 = L_0 \triangleleft L_1 \triangleleft \ldots \triangleleft L_{n-1} \triangleleft L_n = L
 	\]
-	Alors il existe une suite de composition
+	Alors il existe une suite de Jordan-Hölder
 	\[
 	1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{n+m -1} \triangleleft G_{n+m} = G
 	\]
 	avec $G_i \simeq K_i$ pour $i \leqslant m$ et $G_i \simeq \pi^{-1}(L_{i-m})$ pour $i > m$.
 \end{proposition}
 
-\prf{En premier lieu, il est clair que les $m$ premières inclusions sont bien des sous-groupes normaux, dont le quotient est isomorphe avec ceux de la suite de composition de $K$.
+\prf{En premier lieu, il est clair que les $m$ premières inclusions sont bien des sous-groupes normaux, dont le quotient est isomorphe avec ceux de la suite de Jordan-Hölder de $K$.
 	
 Pour les $n$ suivantes, on sait qu'il existe la correspondance exacte
 \[
@@ -171,24 +171,24 @@ explicitement donnée par $H = \pi^{-1} (\bar H)$. De là, on sait aussi que tou
 \[
 H' /H \simeq  \bar H'/ \bar H
 \]
-ce qui montre bien que les $n$ inclusions sont des sous-groupes normaux, et donc le quotient est isomorphe à ceux de la suite de composition de $L$.
+ce qui montre bien que les $n$ inclusions sont des sous-groupes normaux, et donc le quotient est isomorphe à ceux de la suite de Jordan-Hölder de $L$.
 }
 
 \begin{theoreme}[Théorème de Jordan-Hölder] \label{thm: Théorème de Jordan-Hölder}\index{Jordan-Hölder (théorème de)}
-	Pour tout groupe $G$, deux suites de composition
+	Pour tout groupe $G$, deux suites de Jordan-Hölder
 	\[
-	1 = G_0 \trianglelefteq G_1 \trianglelefteq \ldots \trianglelefteq G_{k-1} \trianglelefteq G_k = G \et 1 = G_0' \trianglelefteq G_1' \trianglelefteq \ldots \trianglelefteq G_{n-1}' \trianglelefteq G_n' = G
+	1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{k-1} \triangleleft G_k = G \et 1 = G_0' \triangleleft G_1' \triangleleft \ldots \triangleleft G_{n-1}' \triangleleft G_n' = G
 	\]
 	sont \textbf{équivalentes}, c'est-à-dire que les quotients
 	\[
 	\Big\{ G_1/G_0, \ldots, G_k/G_{k-1}\Big\} \et 	\Big\{ G_1'/G_0', \ldots, G_n'/G_{n-1}'\Big\}
 	\]
-	sont les mêmes à permutation et isomorphismes près. En particulier $k = n$. Les classes d'isomorphisme en question sont appelées les \textbf{facteurs de composition}\index{facteurs de composition} de $G$.
+	sont les mêmes à permutation et isomorphismes près. En particulier $k = n$. Les classes d'isomorphisme en question sont appelées les \textbf{quotients de Jordan-Hölder}\index{quotients de Jordan-Hölder} de $G$.
 \end{theoreme}
 
-\prf{On raisonne par récurrence sur $\min(k,n)$. Dans le cas où ce nombre est $1$; c'est trivial, car un groupe simple ne peut pas avoir de suite de composition de longueur $\geqslant 2$. 
+\prf{On raisonne par récurrence sur $\min(k,n)$. Dans le cas où ce nombre est $1$; c'est trivial, car un groupe simple ne peut pas avoir de suite de Jordan-Hölder de longueur $\geqslant 2$. 
 	
-Ainsi on considère le cas où $\min(k,n) \geqslant 2$. Si $G_{k-1} = G_{n-1}'$, on applique directement l'hypothèse de récurrence aux deux suites de composition de $G_{k-1}$ obtenues en enlevant $G$, ce qui conclut. On peut donc supposer que $G_{k-1} \neq G_{n-1}'$. Comme ils sont tous deux normaux dans $G$, on a que
+Ainsi on considère le cas où $\min(k,n) \geqslant 2$. Si $G_{k-1} = G_{n-1}'$, on applique directement l'hypothèse de récurrence aux deux suites de Jordan-Hölder de $G_{k-1}$ obtenues en enlevant $G$, ce qui conclut. On peut donc supposer que $G_{k-1} \neq G_{n-1}'$. Comme ils sont tous deux normaux dans $G$, on a que
 \[
 P := G_{k-1} G_{n-1}' \et H:= G_{k-1} \cap G_{n-1}'
 \]
@@ -200,11 +200,11 @@ Mais, on sait que $P/ G_{n-1}'$ est un sous-groupe normal de $G/G_{n-1}'$. Ainsi
 \[
 G_{k-1} /H \simeq G / G_{n-1}' \et G_{n-1}'/H \simeq G/G_{k-1}
 \]
-La \autoref{prop: suite de composition d'un sous-groupe normal} assure que $H$ hérite d'une suite de composition de $G_{k-1}$ et $G_{n-1}'$, dont les longueurs sont $\leq k-1$ et $\leq n-1$ respectivement. On note $m$ la longueur d'une telle suite de composition de $H$. Comme $G_{k-1}/H$ et $G_{n-1}'/H$ sont simples, l'hypothèse de récurrence appliquée à $G_{k-1}$ (resp. à $G_{n-1}'$) donne $m + 1 = k - 1$ (resp. $m + 1 = n - 1$), et donc $m = k-2 = n-2$. On peut alors étendre les deux suites de compositions comme suit
+La \autoref{prop: suite de Jordan-Hölder d'un sous-groupe normal} assure que $H$ hérite d'une suite de Jordan-Hölder de $G_{k-1}$ et $G_{n-1}'$, dont les longueurs sont $\leq k-1$ et $\leq n-1$ respectivement. On note $m$ la longueur d'une telle suite de Jordan-Hölder de $H$. Comme $G_{k-1}/H$ et $G_{n-1}'/H$ sont simples, l'hypothèse de récurrence appliquée à $G_{k-1}$ (resp. à $G_{n-1}'$) donne $m + 1 = k - 1$ (resp. $m + 1 = n - 1$), et donc $m = k-2 = n-2$. On peut alors étendre les deux suites de Jordan-Hölder comme suit
 \[
 1 \triangleleft H_1' \triangleleft \ldots \triangleleft H_{m-1}' \triangleleft H \triangleleft G_{k-1} \triangleleft G \et 1 \triangleleft H_1'' \triangleleft \ldots \triangleleft H_{m-1}'' \triangleleft H \triangleleft G_{n-1}' \triangleleft G
 \]
-Mais par les relations d'isomorphismes vues plus tôt, les suites de compositions sont alors équivalentes. De plus, l'hypothèse de récurrence pour soit $G_{k-1}$ ou $G_{n-1}'$ implique que la première suite de compositions est équivalentes à la premières parmi celle de base et que la deuxième est équivalente à la deuxième parmi celle de base. Ce qui conclut bien l'équivalence entre les deux suites de compositions initiales.
+Mais par les relations d'isomorphismes vues plus tôt, les suites de Jordan-Hölder sont alors équivalentes. De plus, l'hypothèse de récurrence pour soit $G_{k-1}$ ou $G_{n-1}'$ implique que la première suite de Jordan-Hölders est équivalentes à la premières parmi celle de base et que la deuxième est équivalente à la deuxième parmi celle de base. Ce qui conclut bien l'équivalence entre les deux suites de Jordan-Hölder initiales.
 }
 
 
@@ -212,7 +212,7 @@ Mais par les relations d'isomorphismes vues plus tôt, les suites de composition
 \lecture{4 novembre}
 
 \begin{definition}[Groupe résoluble] \label{def: Groupe résoluble}
-	Un groupe $G$ est dit \textbf{résoluble}\index{groupe!resoluble@résoluble} s'il possède une suite sous-normale
+	Un groupe $G$ est dit \textbf{résoluble}\index{groupe!resoluble@résoluble} s'il possède une suite de composition
 	\[
 	1 = G_0 \triangleleft G_1 \triangleleft \ldots \triangleleft G_{k-1} \triangleleft G_k = G
 	\]
@@ -223,11 +223,11 @@ Mais par les relations d'isomorphismes vues plus tôt, les suites de composition
 	Le groupe symétrique $\S_n$ n'est pas résoluble pour $n \geqslant 5$.
 \end{proposition}
 
-\prf{Supposons que $G = \S_n$ admet une suite sous-normale avec des quotients abéliens. Puisque $\S_n$ est fini, il en va de même pour les groupes quotients $G_i/G_{i-1}$. Supposons qu'il existe $i$ tel que $G_i/G_{i-1}$ ne soit pas isomorphe à $\zn p$ pour un nombre premier $p$, alors on pourrait trouver un sous-groupe propre $1 \triangleleft \bar H \triangleleft G_i/G_{i-1}$. Et donc par le théorème de correspondance, il existerait un sous-groupe
+\prf{Supposons que $G = \S_n$ admet une suite de composition avec des quotients abéliens. Puisque $\S_n$ est fini, il en va de même pour les groupes quotients $G_i/G_{i-1}$. Supposons qu'il existe $i$ tel que $G_i/G_{i-1}$ ne soit pas isomorphe à $\zn p$ pour un nombre premier $p$, alors on pourrait trouver un sous-groupe propre $1 \triangleleft \bar H \triangleleft G_i/G_{i-1}$. Et donc par le théorème de correspondance, il existerait un sous-groupe
 	\[
 	G_{i-1} \triangleleft H \triangleleft G_i
 	\]
-	et on pourrait raffiner la suite en y insérant $H$, les nouveaux quotients restant abéliens. Comme $\S_n$ est fini, on peut raffiner ainsi la suite jusqu'à ce que tous ses quotients soient de la forme $\zn p$. On conclut alors que $\S_n$ admet une suite de composition dont les facteurs sont $\zn p$ pour divers $p$ premiers. Cependant cela contredirait le \autoref{thm: Théorème de Jordan-Hölder} et le fait que $\S_n$ admette la suite de composition
+	et on pourrait raffiner la suite en y insérant $H$, les nouveaux quotients restant abéliens. Comme $\S_n$ est fini, on peut raffiner ainsi la suite jusqu'à ce que tous ses quotients soient de la forme $\zn p$. On conclut alors que $\S_n$ admet une suite de Jordan-Hölder dont les quotients sont $\zn p$ pour divers $p$ premiers. Cependant cela contredirait le \autoref{thm: Théorème de Jordan-Hölder} et le fait que $\S_n$ admette la suite de Jordan-Hölder
 	\[
 	1 \triangleleft A_n \triangleleft \S_n
 	\]
@@ -242,7 +242,7 @@ Mais par les relations d'isomorphismes vues plus tôt, les suites de composition
 	avec $K$ et $L$ résolubles. Alors $G$ l'est aussi.	
 \end{proposition}
 
-\prf{Analogue aux preuves de la \autoref{prop: suite de composition d'un sous-groupe normal}, de la \autoref{prop: suite de composition d'un quotient} et de la \autoref{prop: suite de composition d'une suite exacte courte}.
+\prf{Analogue aux preuves de la \autoref{prop: suite de Jordan-Hölder d'un sous-groupe normal}, de la \autoref{prop: suite de Jordan-Hölder d'un quotient} et de la \autoref{prop: suite de Jordan-Hölder d'une suite exacte courte}.
 }
 
 \begin{definition}[Sous-groupe dérivé] \label{def: Sous-groupe dérivé}
@@ -288,7 +288,7 @@ Mais par les relations d'isomorphismes vues plus tôt, les suites de composition
 \end{theoreme}
 
 \prf{\begin{enumerate}
-		\item[$"\impliedby"$ :] La \autoref{prop: Groupe quotient par le sous-groupe dérivé} garantit qu'elle fournit précisément le type de suite sous-normale avec des quotients abéliens, qui caractérisent les groupes résolubles.
+		\item[$"\impliedby"$ :] La \autoref{prop: Groupe quotient par le sous-groupe dérivé} garantit qu'elle fournit précisément le type de suite de composition avec des quotients abéliens, qui caractérisent les groupes résolubles.
 		
 		\item[$"\implies"$ :] Soit $G$ un groupe résoluble de suite 
 		\[
