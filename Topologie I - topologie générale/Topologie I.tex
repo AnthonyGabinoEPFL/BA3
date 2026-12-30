@@ -1,4 +1,4 @@
-\documentclass[11pt, a4paper]{book}
+\documentclass[a4paper]{book}
 \usepackage{lmodern}
 
 %Index (chargé avant hyperref pour avoir des liens cliquables)
@@ -21,8 +21,9 @@
 	\input{../shared/titlepage}
 	
 	\newpage
+	
 		
-	{\hypersetup{linkcolor=blue}
+	{\hypersetup{linkcolor=principale}
 	\tableofcontents
 	
 	\todototoc
@@ -31,6 +32,7 @@
 		
 	\newpage
 	
+	
 	\include{chapitres/chapitre-1}	
 	\include{chapitres/chapitre-2}
 	\include{chapitres/chapitre-3}
@@ -38,6 +40,7 @@
 	
 	\printindex[index-topologie]
 	
+
 	
 	
 \end{document}
